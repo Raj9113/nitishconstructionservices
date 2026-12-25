@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+/* Brand palette taken from the logo: gold on black */
+@theme {
+  --color-gold-50: #fdf8e8;
+  --color-gold-100: #faefc5;
+  --color-gold-200: #f4dd8a;
+  --color-gold-300: #eec94f;
+  --color-gold-400: #e5b52a;
+  --color-gold-500: #d4a017;
+  --color-gold-600: #b5850f;
+  --color-gold-700: #8f6510;
+  --color-gold-800: #6f4f13;
+  --color-gold-900: #5b4114;
+
+  --color-ink-950: #070707;
+  --color-ink-900: #0d0d0d;
+  --color-ink-800: #161616;
+  --color-ink-700: #1f1f1f;
+  --color-ink-600: #2a2a2a;
+
+  --color-cream: #faf7f0;
+
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-poppins);
+
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  @apply bg-cream font-sans text-ink-800 antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  @apply font-display;
+}
+
+.text-gold-gradient {
+  @apply bg-gradient-to-r from-gold-300 via-gold-500 to-gold-400 bg-clip-text text-transparent;
+}
+
+.btn-gold {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold-500 px-6 py-3 font-semibold text-ink-950 shadow-lg shadow-gold-500/20 transition hover:-translate-y-0.5 hover:bg-gold-400 hover:shadow-gold-500/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400;
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3 font-semibold text-white transition hover:-translate-y-0.5 hover:border-gold-400 hover:text-gold-300;
+}
+
+.eyebrow {
+  @apply inline-flex items-center gap-2 text-xs font-semibold tracking-[0.25em] text-gold-600 uppercase;
+}
+.eyebrow::before {
+  content: "";
+  @apply h-px w-8 bg-current;
+}
+
+/* Subtle blueprint grid used on dark sections */
+.bg-blueprint {
+  background-image:
+    linear-gradient(rgba(212, 160, 23, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212, 160, 23, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
