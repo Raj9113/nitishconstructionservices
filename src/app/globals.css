@@ -59,7 +59,7 @@ h4 {
 }
 
 .btn-gold {
-  @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold-500 px-6 py-3 font-semibold text-ink-950 shadow-lg shadow-gold-500/20 transition hover:-translate-y-0.5 hover:bg-gold-400 hover:shadow-gold-500/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400;
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-gold-500 bg-gold-500 px-6 py-3 font-semibold text-ink-950 shadow-lg shadow-gold-500/20 transition hover:-translate-y-0.5 hover:bg-gold-400 hover:shadow-gold-500/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400;
 }
 
 .btn-outline {

@@ -30,20 +30,20 @@ export default function Header() {
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="/#home" className="flex items-center gap-3" onClick={() => setOpen(false)}>
+        <Link href="/#home" className="flex min-w-0 items-center gap-2.5 sm:gap-3" onClick={() => setOpen(false)}>
           <Image
             src="/logo.png"
             alt={`${site.name} logo`}
             width={48}
             height={48}
-            className="h-11 w-11 rounded-full ring-1 ring-gold-500/40"
+            className="h-10 w-10 shrink-0 rounded-full ring-1 ring-gold-500/40 sm:h-11 sm:w-11"
             priority
           />
-          <span className="leading-tight">
-            <span className="block font-display text-base font-semibold text-white sm:text-lg">
+          <span className="min-w-0 leading-tight">
+            <span className="block truncate font-display text-[15px] font-semibold text-white sm:text-lg">
               {site.shortName}
             </span>
-            <span className="block text-[11px] font-medium tracking-[0.2em] text-gold-400 uppercase">
+            <span className="block truncate text-[9.5px] font-medium tracking-[0.18em] text-gold-400 uppercase sm:text-[11px] sm:tracking-[0.2em]">
               Construction Services
             </span>
           </span>
@@ -61,18 +61,28 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <a href={site.phoneHref} className="btn-gold hidden !px-5 !py-2.5 text-sm sm:inline-flex">
+        <div className="flex shrink-0 items-center gap-2">
+          <a
+            href={site.phoneHref}
+            className="btn-gold hidden !px-5 !py-2.5 text-sm whitespace-nowrap md:inline-flex"
+          >
             <Phone className="h-4 w-4" /> Call Now
+          </a>
+          <a
+            href={site.phoneHref}
+            aria-label="Call us"
+            className="grid h-10 w-10 place-items-center rounded-full bg-gold-500 text-ink-950 md:hidden"
+          >
+            <Phone className="h-4 w-4" />
           </a>
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
-            className="rounded-full p-2 text-white lg:hidden"
+            className="grid h-10 w-10 place-items-center rounded-full border border-white/15 text-white lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
           >
-            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>

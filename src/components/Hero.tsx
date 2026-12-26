@@ -38,15 +38,15 @@ export default function Hero({ images }: { images: GalleryImage[] }) {
             )}
           </ul>
 
-          <div className="mt-10 flex flex-wrap gap-4">
-            <Link href="/#contact" className="btn-gold">
+          <div className="mt-10 grid gap-3 sm:flex sm:flex-wrap sm:gap-4">
+            <Link href="/#contact" className="btn-gold min-h-[52px] sm:min-w-[200px]">
               Get a Free Quote <ArrowRight className="h-4 w-4" />
             </Link>
             <a
               href={whatsappLink("Hello, I'd like a quote for a construction project.")}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-outline"
+              className="btn-outline min-h-[52px] sm:min-w-[200px]"
             >
               <WhatsAppIcon className="h-5 w-5" /> WhatsApp Us
             </a>
@@ -91,8 +91,8 @@ export default function Hero({ images }: { images: GalleryImage[] }) {
 
 function BadgeCard() {
   return (
-    <div className="absolute -top-4 right-0 flex items-center gap-3 rounded-2xl border border-white/10 bg-ink-800/90 p-4 shadow-2xl backdrop-blur sm:-right-6">
-      <div className="grid h-12 w-12 place-items-center rounded-xl bg-gold-500 text-ink-950">
+    <div className="absolute -top-4 left-0 flex items-center gap-3 rounded-2xl border border-white/10 bg-ink-800/90 p-3 shadow-2xl backdrop-blur sm:right-[-1.5rem] sm:left-auto sm:p-4">
+      <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gold-500 text-ink-950 sm:h-12 sm:w-12">
         <RoofMark className="h-8 w-8" />
       </div>
       <div>
