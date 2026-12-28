@@ -55,6 +55,11 @@ import {
 
 type AnalyticsResult = ReturnType<typeof computeAnalytics>;
 
+const shortLabel = (val: unknown, max = 16) => {
+  const s = String(val ?? "");
+  return s.length > max ? `${s.slice(0, max - 1)}…` : s;
+};
+
 // ============================================================================
 // 1. MASTER DASHBOARD VIEW
 // ============================================================================
@@ -101,22 +106,22 @@ export function DashboardView({
   );
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 sm:space-y-6">
       {/* Cash Position Section */}
       <div>
-        <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-xs font-bold tracking-[0.2em] text-[#EAB308] uppercase">
-            1 · Cash Position (Actual Money In & Out)
+        <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 sm:mb-3">
+          <h2 className="text-[11px] sm:text-xs font-bold tracking-[0.16em] sm:tracking-[0.2em] text-[#EAB308] uppercase">
+            1 · Cash Position (Money In & Out)
           </h2>
           <button
             type="button"
             onClick={() => onNavigate("cash_flow")}
             className="text-xs font-medium text-zinc-400 hover:text-[#EAB308]"
           >
-            Open Cash Flow →
+            Cash Flow →
           </button>
         </div>
-        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:grid-cols-5">
           <KpiCard
             label="Total Received"
             value={formatINR(d.totalReceived)}
@@ -139,37 +144,39 @@ export function DashboardView({
             icon={<Coins className="h-4 w-4" />}
           />
           <KpiCard
-            label="Total Loans Outstanding"
+            label="Loans Outstanding"
             value={formatINR(d.totalLoansOutstanding)}
             subtext={`${analytics.loans.activeCount} active loans`}
             tone="gold"
             icon={<Landmark className="h-4 w-4" />}
           />
-          <KpiCard
-            label="Current Cash Balance"
-            value={formatINR(d.currentCashBalance)}
-            subtext="Per Monthly Cash Flow"
-            tone={d.currentCashBalance >= 0 ? "emerald" : "rose"}
-            icon={<Wallet className="h-4 w-4" />}
-          />
+          <div className="col-span-2 lg:col-span-1">
+            <KpiCard
+              label="Current Cash Balance"
+              value={formatINR(d.currentCashBalance)}
+              subtext="Per Monthly Cash Flow"
+              tone={d.currentCashBalance >= 0 ? "emerald" : "rose"}
+              icon={<Wallet className="h-4 w-4" />}
+            />
+          </div>
         </div>
       </div>
 
       {/* Business Profitability Section */}
       <div>
-        <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-xs font-bold tracking-[0.2em] text-[#EAB308] uppercase">
-            2 · Business Profitability (Contract Basis — Zero #REF! Errors)
+        <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 sm:mb-3">
+          <h2 className="text-[11px] sm:text-xs font-bold tracking-[0.16em] sm:tracking-[0.2em] text-[#EAB308] uppercase">
+            2 · Business Profitability (Contract Basis)
           </h2>
           <button
             type="button"
             onClick={() => onNavigate("site_pnl")}
             className="text-xs font-medium text-zinc-400 hover:text-[#EAB308]"
           >
-            Open Site P&L →
+            Site P&L →
           </button>
         </div>
-        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:grid-cols-4">
           <KpiCard
             label="Total Contract Value"
             value={formatINR(d.totalContractValue)}
@@ -180,7 +187,7 @@ export function DashboardView({
           <KpiCard
             label="Site-Tagged Expenses"
             value={formatINR(d.siteTaggedExpenses)}
-            subtext={`Untagged/Shared: ${formatINR(d.untaggedSharedExpenses)}`}
+            subtext={`Shared: ${formatINR(d.untaggedSharedExpenses)}`}
             tone="neutral"
           />
           <KpiCard
@@ -192,30 +199,36 @@ export function DashboardView({
           <KpiCard
             label="Net Business Profit"
             value={formatINR(d.netBusinessProfit)}
-            subtext={`50% Investor: ${formatINR(d.investorBusinessShare50)} · 50% Manager: ${formatINR(d.managerBusinessShare50)}`}
+            subtext={`50% Split: ${formatINR(d.investorBusinessShare50)} each`}
             tone={d.netBusinessProfit >= 0 ? "emerald" : "rose"}
           />
         </div>
       </div>
 
       {/* Charts Row */}
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid gap-4 sm:gap-5 lg:grid-cols-2">
         <ChartCard
           title="Monthly Cash Flow Trend"
           subtitle="Receipts vs. Expenses vs. Closing Cash Balance"
         >
-          <div className="h-72 w-full">
+          <div className="h-60 sm:h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart data={cashFlowChartData}>
+              <ComposedChart data={cashFlowChartData} margin={{ left: -8, right: 6 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
-                <XAxis dataKey="monthLabel" stroke="#A1A1AA" fontSize={11} />
+                <XAxis
+                  dataKey="monthLabel"
+                  stroke="#A1A1AA"
+                  fontSize={10}
+                  minTickGap={12}
+                />
                 <YAxis
                   stroke="#A1A1AA"
-                  fontSize={11}
+                  fontSize={10}
+                  width={52}
                   tickFormatter={formatCompactINR}
                 />
                 <Tooltip content={<DarkChartTooltip />} />
-                <Legend wrapperStyle={{ fontSize: 12 }} />
+                <Legend wrapperStyle={{ fontSize: 11 }} />
                 <Bar dataKey="receipts" name="Receipts" fill="#10B981" radius={[4, 4, 0, 0]} />
                 <Bar dataKey="expenses" name="Expenses" fill="#F43F5E" radius={[4, 4, 0, 0]} />
                 <Line
@@ -224,7 +237,7 @@ export function DashboardView({
                   name="Closing Balance"
                   stroke="#EAB308"
                   strokeWidth={2.5}
-                  dot={{ r: 3.5, fill: "#EAB308" }}
+                  dot={{ r: 3, fill: "#EAB308" }}
                 />
               </ComposedChart>
             </ResponsiveContainer>
@@ -233,13 +246,13 @@ export function DashboardView({
 
         <ChartCard
           title="Expense Breakdown by Category"
-          subtitle="Includes Equipment Maintenance & Repair + Material Assets"
+          subtitle="Includes Equipment Maintenance & Material Assets"
           rightSlot={
             <div className="flex rounded-lg border border-white/10 bg-[#0B0B0D] p-0.5 text-xs">
               <button
                 type="button"
                 onClick={() => setCatChartType("bar")}
-                className={`rounded-md px-2.5 py-1 font-medium ${
+                className={`rounded-md px-2.5 py-1 font-medium touch-manipulation ${
                   catChartType === "bar"
                     ? "bg-[#EAB308] text-black"
                     : "text-zinc-400 hover:text-white"
@@ -250,7 +263,7 @@ export function DashboardView({
               <button
                 type="button"
                 onClick={() => setCatChartType("donut")}
-                className={`rounded-md px-2.5 py-1 font-medium ${
+                className={`rounded-md px-2.5 py-1 font-medium touch-manipulation ${
                   catChartType === "donut"
                     ? "bg-[#EAB308] text-black"
                     : "text-zinc-400 hover:text-white"
@@ -261,27 +274,28 @@ export function DashboardView({
             </div>
           }
         >
-          <div className="h-72 w-full">
+          <div className="h-60 sm:h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               {catChartType === "bar" ? (
                 <BarChart
                   data={activeCategoryData}
                   layout="vertical"
-                  margin={{ left: 10, right: 16 }}
+                  margin={{ left: 0, right: 10 }}
                 >
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
                   <XAxis
                     type="number"
                     stroke="#A1A1AA"
-                    fontSize={11}
+                    fontSize={10}
                     tickFormatter={formatCompactINR}
                   />
                   <YAxis
                     type="category"
                     dataKey="category"
-                    width={150}
+                    width={108}
                     stroke="#D4D4D8"
-                    fontSize={11}
+                    fontSize={10}
+                    tickFormatter={(v) => shortLabel(v, 16)}
                   />
                   <Tooltip content={<DarkChartTooltip />} />
                   <Bar dataKey="total" name="Amount Spent" radius={[0, 6, 6, 0]}>
@@ -296,8 +310,8 @@ export function DashboardView({
                     data={activeCategoryData}
                     dataKey="total"
                     nameKey="category"
-                    innerRadius={58}
-                    outerRadius={95}
+                    innerRadius={48}
+                    outerRadius={82}
                     paddingAngle={2}
                   >
                     {activeCategoryData.map((_, i) => (
@@ -305,7 +319,7 @@ export function DashboardView({
                     ))}
                   </Pie>
                   <Tooltip content={<DarkChartTooltip />} />
-                  <Legend wrapperStyle={{ fontSize: 11 }} />
+                  <Legend wrapperStyle={{ fontSize: 10 }} />
                 </PieChart>
               )}
             </ResponsiveContainer>
@@ -314,7 +328,7 @@ export function DashboardView({
       </div>
 
       {/* Bottom Summary Tables: Pending Receivables & Active Loans */}
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid gap-4 sm:gap-5 lg:grid-cols-2">
         <TableShell
           title="Top Pending Site Receivables"
           count={topReceivables.length}
@@ -326,6 +340,32 @@ export function DashboardView({
             >
               + Log Receipt
             </button>
+          }
+          mobileCards={
+            topReceivables.length === 0 ? (
+              <p className="p-5 text-center text-xs text-zinc-500">
+                No pending receivables across sites.
+              </p>
+            ) : (
+              topReceivables.map((r) => (
+                <div key={r.siteId} className="p-3.5 space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-semibold text-sm text-zinc-100">
+                      {r.siteName}
+                    </span>
+                    <span className="font-bold tabular-nums text-sm text-[#EAB308]">
+                      Due: {formatINR(r.balanceReceivable)}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between text-xs text-zinc-400">
+                    <span>Contract: {formatINR(r.contractValue)}</span>
+                    <span className="text-emerald-400">
+                      Rec: {formatINR(r.totalReceived)}
+                    </span>
+                  </div>
+                </div>
+              ))
+            )
           }
         >
           <table className="w-full text-left text-xs sm:text-sm">
@@ -375,6 +415,33 @@ export function DashboardView({
             >
               + Log Repayment
             </button>
+          }
+          mobileCards={
+            activeLoans.length === 0 ? (
+              <p className="p-5 text-center text-xs text-zinc-500">No active loans.</p>
+            ) : (
+              activeLoans.map((l) => (
+                <div key={l.id} className="p-3.5 space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-sm font-semibold text-zinc-100">
+                      <span className="mr-1.5 font-mono text-xs text-[#EAB308]">
+                        {l.loan_id}
+                      </span>
+                      {l.lender}
+                    </span>
+                    <span className="font-bold tabular-nums text-sm text-rose-400">
+                      {formatINR(l.outstandingBalance)}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between text-xs text-zinc-400">
+                    <span>Taken: {formatINR(l.amount_taken)}</span>
+                    <span className="text-emerald-400">
+                      Repaid: {formatINR(l.repaidTillDate)}
+                    </span>
+                  </div>
+                </div>
+              ))
+            )
           }
         >
           <table className="w-full text-left text-xs sm:text-sm">
@@ -458,13 +525,13 @@ export function CashFlowView({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 sm:space-y-6">
       {/* Editable Config Bar */}
       <form
         onSubmit={saveAssumptions}
-        className="flex flex-wrap items-end justify-between gap-4 rounded-2xl border border-[#EAB308]/30 bg-[#141418] p-4"
+        className="flex flex-col gap-3.5 rounded-2xl border border-[#EAB308]/30 bg-[#141418] p-3.5 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:p-4"
       >
-        <div className="flex flex-wrap items-end gap-4">
+        <div className="grid grid-cols-1 gap-3 sm:flex sm:flex-wrap sm:items-end sm:gap-4">
           <label className="block">
             <span className="mb-1 block text-xs font-semibold text-[#EAB308]">
               Start Month (app_config)
@@ -473,7 +540,7 @@ export function CashFlowView({
               type="month"
               value={startMonth}
               onChange={(e) => setStartMonth(e.target.value)}
-              className="rounded-xl border border-white/15 bg-[#0B0B0D] px-3 py-2 text-sm text-zinc-100 outline-none focus:border-[#EAB308]"
+              className="min-h-10 w-full sm:w-auto rounded-xl border border-white/15 bg-[#0B0B0D] px-3 py-2 text-base sm:text-sm text-zinc-100 outline-none focus:border-[#EAB308]"
             />
           </label>
           <label className="block">
@@ -485,13 +552,13 @@ export function CashFlowView({
               step="any"
               value={openingBal}
               onChange={(e) => setOpeningBal(e.target.value)}
-              className="w-44 rounded-xl border border-white/15 bg-[#0B0B0D] px-3 py-2 text-sm text-zinc-100 outline-none focus:border-[#EAB308]"
+              className="min-h-10 w-full sm:w-44 rounded-xl border border-white/15 bg-[#0B0B0D] px-3 py-2 text-base sm:text-sm text-zinc-100 outline-none focus:border-[#EAB308]"
             />
           </label>
           <button
             type="submit"
             disabled={savingCfg}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#EAB308] px-4 py-2 text-xs font-semibold text-black hover:bg-[#FACC15] disabled:opacity-60"
+            className="inline-flex min-h-10 w-full sm:w-auto items-center justify-center gap-1.5 rounded-xl bg-[#EAB308] px-4 py-2 text-xs font-semibold text-black hover:bg-[#FACC15] disabled:opacity-60 touch-manipulation"
           >
             <Save className="h-3.5 w-3.5" />
             {savingCfg ? "Saving..." : "Save to Supabase"}
@@ -510,7 +577,7 @@ export function CashFlowView({
       </form>
 
       {/* KPIs */}
-      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:grid-cols-4">
         <KpiCard
           label="Opening Balance"
           value={formatINR(cf.openingCashBalance)}
@@ -539,17 +606,27 @@ export function CashFlowView({
 
       {/* Composed Chart */}
       <ChartCard
-        title="Monthly Inflows, Outflows & Closing Cash Balance"
-        subtitle="Automatically aggregated from Receipts, Expenses, Loans & Loan Repayments"
+        title="Monthly Inflows, Outflows & Closing Balance"
+        subtitle="Aggregated from Receipts, Expenses, Loans & Loan Repayments"
       >
-        <div className="h-72 w-full">
+        <div className="h-60 sm:h-72 w-full">
           <ResponsiveContainer width="100%" height="100%">
-            <ComposedChart data={visibleRows}>
+            <ComposedChart data={visibleRows} margin={{ left: -8, right: 6 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
-              <XAxis dataKey="monthLabel" stroke="#A1A1AA" fontSize={11} />
-              <YAxis stroke="#A1A1AA" fontSize={11} tickFormatter={formatCompactINR} />
+              <XAxis
+                dataKey="monthLabel"
+                stroke="#A1A1AA"
+                fontSize={10}
+                minTickGap={12}
+              />
+              <YAxis
+                stroke="#A1A1AA"
+                fontSize={10}
+                width={52}
+                tickFormatter={formatCompactINR}
+              />
               <Tooltip content={<DarkChartTooltip />} />
-              <Legend wrapperStyle={{ fontSize: 12 }} />
+              <Legend wrapperStyle={{ fontSize: 11 }} />
               <Bar dataKey="receipts" name="Receipts" fill="#10B981" radius={[3, 3, 0, 0]} />
               <Bar dataKey="loansReceived" name="Loans In" fill="#3B82F6" radius={[3, 3, 0, 0]} />
               <Bar dataKey="expenses" name="Expenses" fill="#F43F5E" radius={[3, 3, 0, 0]} />
@@ -566,8 +643,66 @@ export function CashFlowView({
         </div>
       </ChartCard>
 
-      {/* Monthly Statement Table */}
-      <TableShell title="Monthly Cash Flow Statement" count={visibleRows.length}>
+      {/* Monthly Statement Table + Mobile Cards */}
+      <TableShell
+        title="Monthly Cash Flow Statement"
+        count={visibleRows.length}
+        mobileCards={visibleRows.map((r) => (
+          <div key={r.monthKey} className="p-3.5 space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="font-display text-sm font-bold text-zinc-100">
+                {r.monthLabel}
+              </span>
+              <span className="text-xs text-zinc-400">
+                Closing:{" "}
+                <strong className="text-sm">
+                  <CurrencyText amount={r.closingBalance} colored />
+                </strong>
+              </span>
+            </div>
+            <div className="grid grid-cols-2 gap-x-3 gap-y-1 rounded-xl bg-[#0B0B0D]/70 p-2.5 text-xs">
+              <div className="flex justify-between">
+                <span className="text-zinc-500">Opening:</span>
+                <span className="tabular-nums text-zinc-300">
+                  {formatINR(r.openingBalance)}
+                </span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-zinc-500">Net Flow:</span>
+                <CurrencyText amount={r.netCashFlow} colored />
+              </div>
+              <div className="flex justify-between">
+                <span className="text-zinc-500">Receipts:</span>
+                <span className="tabular-nums text-emerald-400">
+                  {formatINR(r.receipts)}
+                </span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-zinc-500">Expenses:</span>
+                <span className="tabular-nums text-rose-400">
+                  {formatINR(r.expenses)}
+                </span>
+              </div>
+              {(r.loansReceived > 0 || r.loansRepaid > 0) && (
+                <>
+                  <div className="flex justify-between">
+                    <span className="text-zinc-500">Loans In:</span>
+                    <span className="tabular-nums text-sky-400">
+                      {formatINR(r.loansReceived)}
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-zinc-500">Repaid:</span>
+                    <span className="tabular-nums text-purple-400">
+                      {formatINR(r.loansRepaid)}
+                    </span>
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+        ))}
+      >
         <table className="w-full text-left text-xs sm:text-sm">
           <thead className="border-b border-white/[0.08] bg-[#0B0B0D]/60 text-xs text-zinc-400 uppercase">
             <tr>
@@ -584,7 +719,9 @@ export function CashFlowView({
           <tbody className="divide-y divide-white/[0.06]">
             {visibleRows.map((r) => (
               <tr key={r.monthKey} className="hover:bg-white/[0.02]">
-                <td className="px-4 py-3 font-semibold text-zinc-100">{r.monthLabel}</td>
+                <td className="px-4 py-3 font-semibold text-zinc-100 whitespace-nowrap">
+                  {r.monthLabel}
+                </td>
                 <td className="px-4 py-3 text-right">
                   <CurrencyText amount={r.openingBalance} />
                 </td>
@@ -638,9 +775,9 @@ export function SitePnlView({
   }, [sp.rows, search]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 sm:space-y-6">
       {/* KPIs */}
-      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:grid-cols-4">
         <KpiCard
           label="Total Contract Value"
           value={formatINR(sp.totalContractValue)}
@@ -662,56 +799,57 @@ export function SitePnlView({
         <KpiCard
           label="Site-Tagged Profit"
           value={formatINR(sp.totalTaggedProfit)}
-          subtext={`Tagged Expenses: ${formatINR(sp.siteTaggedExpenses)}`}
+          subtext={`Tagged Exp: ${formatINR(sp.siteTaggedExpenses)}`}
           tone={sp.totalTaggedProfit >= 0 ? "emerald" : "rose"}
         />
       </div>
 
       {/* Untagged / Shared Expenses Banner */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#EAB308]/30 bg-[#EAB308]/10 px-4 py-3.5 text-xs sm:text-sm">
-        <div className="flex items-center gap-2.5 text-zinc-200">
-          <AlertCircle className="h-5 w-5 shrink-0 text-[#EAB308]" />
-          <span>
-            <strong className="text-[#FACC15]">
-              Shared / Untagged Business Expenses: {formatINR(sp.untaggedSharedExpenses)}
-            </strong>{" "}
-            (shuttering stock, machinery, general labour). Whole-business Net Profit after shared
-            expenses is{" "}
-            <strong
-              className={
-                analytics.dashboard.netBusinessProfit >= 0
-                  ? "text-emerald-400"
-                  : "text-rose-400"
-              }
-            >
-              {formatINR(analytics.dashboard.netBusinessProfit)}
-            </strong>
-            .
-          </span>
+      <div className="flex items-start gap-2.5 rounded-2xl border border-[#EAB308]/30 bg-[#EAB308]/10 px-3.5 py-3 text-xs sm:px-4 sm:py-3.5 sm:text-sm">
+        <AlertCircle className="mt-0.5 h-4 w-4 sm:h-5 sm:w-5 shrink-0 text-[#EAB308]" />
+        <div className="min-w-0 leading-relaxed text-zinc-200">
+          <strong className="text-[#FACC15]">
+            Shared / Untagged Expenses: {formatINR(sp.untaggedSharedExpenses)}
+          </strong>{" "}
+          (shuttering stock, machinery, general crew). Whole-business Net Profit after
+          shared expenses is{" "}
+          <strong
+            className={
+              analytics.dashboard.netBusinessProfit >= 0
+                ? "text-emerald-400"
+                : "text-rose-400"
+            }
+          >
+            {formatINR(analytics.dashboard.netBusinessProfit)}
+          </strong>
+          .
         </div>
       </div>
 
       {/* Grouped Bar Chart */}
       <ChartCard
         title="Site-wise Contract vs. Received vs. Tagged Expenses"
-        subtitle="Compare collection progress and direct site cost across projects"
+        subtitle="Collection progress and direct site cost across projects"
       >
-        <div className="h-72 w-full">
+        <div className="h-60 sm:h-72 w-full">
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={filtered}>
+            <BarChart data={filtered} margin={{ left: -8, right: 6 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
               <XAxis
                 dataKey="siteName"
                 stroke="#A1A1AA"
                 fontSize={10}
-                interval={0}
-                angle={-22}
-                textAnchor="end"
-                height={55}
+                minTickGap={14}
+                tickFormatter={(v) => shortLabel(v, 12)}
               />
-              <YAxis stroke="#A1A1AA" fontSize={11} tickFormatter={formatCompactINR} />
+              <YAxis
+                stroke="#A1A1AA"
+                fontSize={10}
+                width={52}
+                tickFormatter={formatCompactINR}
+              />
               <Tooltip content={<DarkChartTooltip />} />
-              <Legend wrapperStyle={{ fontSize: 12 }} />
+              <Legend wrapperStyle={{ fontSize: 11 }} />
               <Bar dataKey="contractValue" name="Contract Value" fill="#EAB308" radius={[3, 3, 0, 0]} />
               <Bar dataKey="totalReceived" name="Received" fill="#10B981" radius={[3, 3, 0, 0]} />
               <Bar dataKey="totalExpenses" name="Tagged Expenses" fill="#F43F5E" radius={[3, 3, 0, 0]} />
@@ -720,8 +858,51 @@ export function SitePnlView({
         </div>
       </ChartCard>
 
-      {/* Site P&L Table */}
-      <TableShell title="Auto-Calculated Site Profit & Loss" count={filtered.length}>
+      {/* Site P&L Table + Mobile Cards */}
+      <TableShell
+        title="Auto-Calculated Site Profit & Loss"
+        count={filtered.length}
+        mobileCards={filtered.map((r) => (
+          <div key={r.siteId} className="p-3.5 space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-semibold text-sm text-zinc-100">{r.siteName}</span>
+              <StatusBadge status={r.status} />
+            </div>
+            <div className="grid grid-cols-2 gap-x-3 gap-y-1 rounded-xl bg-[#0B0B0D]/70 p-2.5 text-xs">
+              <div className="flex justify-between">
+                <span className="text-zinc-500">Contract:</span>
+                <span className="tabular-nums text-zinc-200">
+                  {formatINR(r.contractValue)}
+                </span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-zinc-500">Received:</span>
+                <span className="tabular-nums text-emerald-400">
+                  {formatINR(r.totalReceived)}
+                </span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-zinc-500">Expenses:</span>
+                <span className="tabular-nums text-rose-400">
+                  {formatINR(r.totalExpenses)}
+                </span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-zinc-500">Due:</span>
+                <CurrencyText amount={r.balanceReceivable} colored />
+              </div>
+              <div className="flex justify-between">
+                <span className="text-zinc-500">Profit:</span>
+                <CurrencyText amount={r.profitLoss} colored />
+              </div>
+              <div className="flex justify-between">
+                <span className="text-zinc-500">50% Split:</span>
+                <CurrencyText amount={r.investorShare50} colored />
+              </div>
+            </div>
+          </div>
+        ))}
+      >
         <table className="w-full text-left text-xs sm:text-sm">
           <thead className="border-b border-white/[0.08] bg-[#0B0B0D]/60 text-xs text-zinc-400 uppercase">
             <tr>
@@ -739,7 +920,9 @@ export function SitePnlView({
           <tbody className="divide-y divide-white/[0.06]">
             {filtered.map((r) => (
               <tr key={r.siteId} className="hover:bg-white/[0.02]">
-                <td className="px-4 py-3 font-semibold text-zinc-100">{r.siteName}</td>
+                <td className="px-4 py-3 font-semibold text-zinc-100 whitespace-nowrap">
+                  {r.siteName}
+                </td>
                 <td className="px-4 py-3 text-right tabular-nums text-zinc-200">
                   {formatINR(r.contractValue)}
                 </td>
@@ -836,13 +1019,13 @@ export function PartnerTrackerView({
   }, [state.fund_transfers, search]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 sm:space-y-6">
       {/* Top 4 KPIs */}
-      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:grid-cols-4">
         <KpiCard
           label="Net Operating Profit"
           value={formatINR(pt.netOperatingProfit)}
-          subtext={`Receipts (${formatINR(pt.totalClientReceipts)}) − Running (${formatINR(pt.runningExpensesTotal)})`}
+          subtext={`Receipts − Running (${formatINR(pt.runningExpensesTotal)})`}
           tone={pt.netOperatingProfit >= 0 ? "emerald" : "rose"}
         />
         <KpiCard
@@ -852,13 +1035,13 @@ export function PartnerTrackerView({
           tone="gold"
         />
         <KpiCard
-          label="Net Investment Outstanding"
+          label="Net Investment Out"
           value={formatINR(pt.netInvestmentOutstanding)}
           subtext={`Assets Memo: ${formatINR(pt.assetMaterialExpensesTotal)}`}
           tone="blue"
         />
         <KpiCard
-          label="Cash Balance With Manager"
+          label="Cash With Manager"
           value={formatINR(pt.cashBalanceWithManager, { accountingParens: true })}
           subtext={
             pt.cashBalanceWithManager < 0
@@ -870,26 +1053,26 @@ export function PartnerTrackerView({
       </div>
 
       {/* 3 Accounting Cards (Matching Sheet2 Sections 1, 2, 3) */}
-      <div className="grid gap-5 lg:grid-cols-3">
+      <div className="grid gap-4 sm:gap-5 lg:grid-cols-3">
         {/* Section 1 */}
-        <div className="rounded-2xl border border-white/[0.08] bg-[#141418] p-5">
+        <div className="min-w-0 rounded-2xl border border-white/[0.08] bg-[#141418] p-4 sm:p-5">
           <h3 className="text-xs font-bold tracking-[0.18em] text-[#EAB308] uppercase">
             1 · Profit & Manager Share
           </h3>
-          <div className="mt-4 space-y-2.5 text-sm">
-            <div className="flex justify-between">
+          <div className="mt-4 space-y-2.5 text-xs sm:text-sm">
+            <div className="flex justify-between gap-2">
               <span className="text-zinc-400">Total Client Receipts</span>
               <span className="font-semibold tabular-nums text-emerald-400">
                 {formatINR(pt.totalClientReceipts)}
               </span>
             </div>
-            <div className="flex justify-between">
+            <div className="flex justify-between gap-2">
               <span className="text-zinc-400">Less: Running Expenses (&apos;Yes&apos;)</span>
               <span className="tabular-nums text-rose-400">
                 {formatINR(pt.runningExpensesTotal)}
               </span>
             </div>
-            <div className="flex justify-between border-t border-white/10 pt-2 font-bold">
+            <div className="flex justify-between gap-2 border-t border-white/10 pt-2 font-bold">
               <span className="text-zinc-100">NET OPERATING PROFIT</span>
               <CurrencyText amount={pt.netOperatingProfit} colored />
             </div>
@@ -910,7 +1093,7 @@ export function PartnerTrackerView({
               className="flex items-center justify-between gap-2 rounded-xl border border-[#EAB308]/30 bg-[#0B0B0D] px-3 py-2"
             >
               <span className="text-xs font-semibold text-[#EAB308]">
-                Manager Profit Share %
+                Manager Share %
               </span>
               <div className="flex items-center gap-1.5">
                 <input
@@ -920,38 +1103,38 @@ export function PartnerTrackerView({
                   max="100"
                   value={pctInput}
                   onChange={(e) => setPctInput(e.target.value)}
-                  className="w-16 rounded-lg border border-white/15 bg-[#141418] px-2 py-1 text-right text-xs font-bold text-zinc-100 outline-none focus:border-[#EAB308]"
+                  className="h-9 w-16 rounded-lg border border-white/15 bg-[#141418] px-2 text-right text-base sm:text-xs font-bold text-zinc-100 outline-none focus:border-[#EAB308]"
                 />
                 <button
                   type="submit"
                   disabled={savingPct}
-                  className="rounded-lg bg-[#EAB308] px-2.5 py-1 text-xs font-semibold text-black hover:bg-[#FACC15]"
+                  className="h-9 rounded-lg bg-[#EAB308] px-3 text-xs font-semibold text-black hover:bg-[#FACC15] touch-manipulation"
                 >
                   {savingPct ? "..." : "Save"}
                 </button>
               </div>
             </form>
 
-            <div className="flex justify-between">
+            <div className="flex justify-between gap-2">
               <span className="text-zinc-400">Investor (Owner) Share</span>
               <span className="tabular-nums text-zinc-200">
                 {formatINR(pt.investorOperatingProfitShare)}
               </span>
             </div>
-            <div className="flex justify-between">
+            <div className="flex justify-between gap-2">
               <span className="text-zinc-400">Manager Profit Share</span>
               <span className="tabular-nums text-zinc-200">
                 {formatINR(pt.managerOperatingProfitShare)}
               </span>
             </div>
-            <div className="flex justify-between">
+            <div className="flex justify-between gap-2">
               <span className="text-zinc-400">Less: Manager Drawings</span>
               <span className="tabular-nums text-zinc-400">
                 {formatINR(pt.managerDrawings)}
               </span>
             </div>
-            <div className="flex justify-between rounded-xl bg-[#EAB308]/12 px-3 py-2.5 font-bold text-[#FACC15]">
-              <span>MANAGER BALANCE PAYABLE</span>
+            <div className="flex justify-between gap-2 rounded-xl bg-[#EAB308]/12 px-3 py-2.5 font-bold text-[#FACC15]">
+              <span>MANAGER PAYABLE</span>
               <span className="tabular-nums">
                 {formatINR(pt.managerProfitBalancePayable)}
               </span>
@@ -960,66 +1143,66 @@ export function PartnerTrackerView({
         </div>
 
         {/* Section 2 */}
-        <div className="rounded-2xl border border-white/[0.08] bg-[#141418] p-5">
+        <div className="min-w-0 rounded-2xl border border-white/[0.08] bg-[#141418] p-4 sm:p-5">
           <h3 className="text-xs font-bold tracking-[0.18em] text-[#EAB308] uppercase">
             2 · Investor Money Put Into Business
           </h3>
-          <div className="mt-4 space-y-2.5 text-sm">
-            <div className="flex justify-between">
+          <div className="mt-4 space-y-2.5 text-xs sm:text-sm">
+            <div className="flex justify-between gap-2">
               <span className="text-zinc-400">Direct Expenses by Investor</span>
               <span className="tabular-nums text-zinc-200">
                 {formatINR(pt.expensesPaidByInvestor)}
               </span>
             </div>
-            <div className="flex justify-between">
+            <div className="flex justify-between gap-2">
               <span className="text-zinc-400">Loan Repayments by Investor</span>
               <span className="tabular-nums text-zinc-200">
                 {formatINR(pt.loanRepaymentsByInvestor)}
               </span>
             </div>
-            <div className="flex justify-between">
+            <div className="flex justify-between gap-2">
               <span className="text-zinc-400">Cash Given to Manager</span>
               <span className="tabular-nums text-zinc-200">
                 {formatINR(pt.cashGivenToManager)}
               </span>
             </div>
-            <div className="flex justify-between border-t border-white/10 pt-2 font-semibold">
+            <div className="flex justify-between gap-2 border-t border-white/10 pt-2 font-semibold">
               <span className="text-zinc-200">TOTAL INVESTED</span>
               <span className="tabular-nums text-zinc-100">
                 {formatINR(pt.totalInvestedByInvestor)}
               </span>
             </div>
-            <div className="flex justify-between">
-              <span className="text-zinc-400">Less: Receipts Collected by Investor</span>
+            <div className="flex justify-between gap-2">
+              <span className="text-zinc-400">Less: Receipts by Investor</span>
               <span className="tabular-nums text-emerald-400">
                 {formatINR(pt.receiptsCollectedByInvestor)}
               </span>
             </div>
-            <div className="flex justify-between">
-              <span className="text-zinc-400">Less: Cash Returned by Manager</span>
+            <div className="flex justify-between gap-2">
+              <span className="text-zinc-400">Less: Returned by Manager</span>
               <span className="tabular-nums text-zinc-400">
                 {formatINR(pt.cashReturnedByManager)}
               </span>
             </div>
-            <div className="flex justify-between">
+            <div className="flex justify-between gap-2">
               <span className="text-zinc-400">Less: Investor Drawings</span>
               <span className="tabular-nums text-zinc-400">
                 {formatINR(pt.investorDrawings)}
               </span>
             </div>
-            <div className="flex justify-between rounded-xl bg-sky-500/12 px-3 py-2.5 font-bold text-sky-300">
-              <span>NET INVESTMENT OUTSTANDING</span>
+            <div className="flex justify-between gap-2 rounded-xl bg-sky-500/12 px-3 py-2.5 font-bold text-sky-300">
+              <span>NET INVESTMENT OUT</span>
               <span className="tabular-nums">{formatINR(pt.netInvestmentOutstanding)}</span>
             </div>
             <div className="border-t border-white/[0.06] pt-2 text-xs text-zinc-400 space-y-1">
-              <div className="flex justify-between">
-                <span>Memo: Material & Equipment Assets</span>
+              <div className="flex justify-between gap-2">
+                <span>Memo: Material & Equipment</span>
                 <span className="font-semibold text-zinc-200">
                   {formatINR(pt.assetMaterialExpensesTotal)}
                 </span>
               </div>
-              <div className="flex justify-between">
-                <span>Memo: Capital Introduced (Ledger)</span>
+              <div className="flex justify-between gap-2">
+                <span>Memo: Capital Introduced</span>
                 <span className="font-semibold text-zinc-200">
                   {formatINR(pt.investorCapitalIntroduced)}
                 </span>
@@ -1029,55 +1212,55 @@ export function PartnerTrackerView({
         </div>
 
         {/* Section 3 */}
-        <div className="rounded-2xl border border-white/[0.08] bg-[#141418] p-5">
+        <div className="min-w-0 rounded-2xl border border-white/[0.08] bg-[#141418] p-4 sm:p-5">
           <h3 className="text-xs font-bold tracking-[0.18em] text-[#EAB308] uppercase">
             3 · Cash With Manager
           </h3>
-          <div className="mt-4 space-y-2.5 text-sm">
-            <div className="flex justify-between">
-              <span className="text-zinc-400">Client Receipts Collected by Manager</span>
+          <div className="mt-4 space-y-2.5 text-xs sm:text-sm">
+            <div className="flex justify-between gap-2">
+              <span className="text-zinc-400">Receipts Collected by Manager</span>
               <span className="tabular-nums text-emerald-400">
                 {formatINR(pt.receiptsCollectedByManager)}
               </span>
             </div>
-            <div className="flex justify-between">
+            <div className="flex justify-between gap-2">
               <span className="text-zinc-400">Cash Received from Investor</span>
               <span className="tabular-nums text-zinc-200">
                 {formatINR(pt.cashGivenToManager)}
               </span>
             </div>
-            <div className="flex justify-between border-t border-white/10 pt-2 font-semibold">
+            <div className="flex justify-between gap-2 border-t border-white/10 pt-2 font-semibold">
               <span className="text-zinc-200">TOTAL CASH RECEIVED</span>
               <span className="tabular-nums text-zinc-100">
                 {formatINR(pt.totalCashReceivedByManager)}
               </span>
             </div>
-            <div className="flex justify-between">
+            <div className="flex justify-between gap-2">
               <span className="text-zinc-400">Less: Expenses Paid by Manager</span>
               <span className="tabular-nums text-rose-400">
                 {formatINR(pt.expensesPaidByManager)}
               </span>
             </div>
-            <div className="flex justify-between">
-              <span className="text-zinc-400">Less: Cash Returned to Investor</span>
+            <div className="flex justify-between gap-2">
+              <span className="text-zinc-400">Less: Returned to Investor</span>
               <span className="tabular-nums text-zinc-400">
                 {formatINR(pt.cashReturnedByManager)}
               </span>
             </div>
-            <div className="flex justify-between">
+            <div className="flex justify-between gap-2">
               <span className="text-zinc-400">Less: Profit Taken by Manager</span>
               <span className="tabular-nums text-zinc-400">
                 {formatINR(pt.managerDrawings)}
               </span>
             </div>
             <div
-              className={`flex justify-between rounded-xl px-3 py-2.5 font-bold ${
+              className={`flex justify-between gap-2 rounded-xl px-3 py-2.5 font-bold ${
                 pt.cashBalanceWithManager < 0
                   ? "border border-rose-500/30 bg-rose-500/15 text-rose-300"
                   : "bg-emerald-500/15 text-emerald-300"
               }`}
             >
-              <span>CASH BALANCE WITH MANAGER</span>
+              <span>CASH WITH MANAGER</span>
               <span className="tabular-nums">
                 {formatINR(pt.cashBalanceWithManager, { accountingParens: true })}
               </span>
@@ -1094,11 +1277,44 @@ export function PartnerTrackerView({
       </div>
 
       {/* Chart + Category Deduction Table */}
-      <div className="grid gap-5 lg:grid-cols-12">
-        <div className="lg:col-span-7">
+      <div className="grid gap-4 sm:gap-5 lg:grid-cols-12">
+        <div className="min-w-0 lg:col-span-7">
           <TableShell
-            title="Expenses by Category & Profit Deduction Toggle"
+            title="Expenses by Category & Profit Deduction"
             count={pt.categoryBreakdown.length}
+            mobileCards={pt.categoryBreakdown.map((c) => (
+              <div key={c.category} className="p-3.5 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-medium text-sm text-zinc-100">{c.category}</span>
+                  <button
+                    type="button"
+                    onClick={() => onToggleCategoryDeduct(c.category, !c.deductFromProfit)}
+                    className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-3 py-1 text-xs font-semibold touch-manipulation ${
+                      c.deductFromProfit
+                        ? "border-emerald-500/35 bg-emerald-500/15 text-emerald-300"
+                        : "border-rose-500/35 bg-rose-500/15 text-rose-300"
+                    }`}
+                  >
+                    {c.deductFromProfit ? (
+                      <>
+                        <Check className="h-3 w-3" /> Deduct: Yes
+                      </>
+                    ) : (
+                      "Asset (No)"
+                    )}
+                  </button>
+                </div>
+                <div className="flex items-center justify-between text-xs text-zinc-400">
+                  <span>
+                    Inv: {c.paidByInvestor ? formatINR(c.paidByInvestor) : "₹0"} · Mgr:{" "}
+                    {c.paidByManager ? formatINR(c.paidByManager) : "₹0"}
+                  </span>
+                  <span className="font-bold tabular-nums text-zinc-100">
+                    {formatINR(c.total)}
+                  </span>
+                </div>
+              </div>
+            ))}
           >
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="border-b border-white/[0.08] bg-[#0B0B0D]/60 text-xs text-zinc-400 uppercase">
@@ -1168,19 +1384,24 @@ export function PartnerTrackerView({
           </TableShell>
         </div>
 
-        <div className="lg:col-span-5 space-y-5">
+        <div className="min-w-0 lg:col-span-5 space-y-4 sm:space-y-5">
           <ChartCard
             title="Monthly Partner Spend"
             subtitle="Investor vs. Manager monthly expenditure"
           >
-            <div className="h-60 w-full">
+            <div className="h-56 sm:h-60 w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={pt.partnerMonthlyExpenses}>
+                <BarChart data={pt.partnerMonthlyExpenses} margin={{ left: -8, right: 6 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
-                  <XAxis dataKey="monthLabel" stroke="#A1A1AA" fontSize={11} />
-                  <YAxis stroke="#A1A1AA" fontSize={11} tickFormatter={formatCompactINR} />
+                  <XAxis dataKey="monthLabel" stroke="#A1A1AA" fontSize={10} />
+                  <YAxis
+                    stroke="#A1A1AA"
+                    fontSize={10}
+                    width={52}
+                    tickFormatter={formatCompactINR}
+                  />
                   <Tooltip content={<DarkChartTooltip />} />
-                  <Legend wrapperStyle={{ fontSize: 12 }} />
+                  <Legend wrapperStyle={{ fontSize: 11 }} />
                   <Bar dataKey="paidByInvestor" name="Paid by Investor" stackId="a" fill="#EAB308" />
                   <Bar dataKey="paidByManager" name="Paid by Manager" stackId="a" fill="#3B82F6" />
                 </BarChart>
@@ -1205,7 +1426,9 @@ export function PartnerTrackerView({
               <tbody className="divide-y divide-white/[0.06]">
                 {pt.partnerMonthlyExpenses.map((m) => (
                   <tr key={m.monthKey}>
-                    <td className="px-3 py-2 font-medium text-zinc-200">{m.monthLabel}</td>
+                    <td className="px-3 py-2 font-medium text-zinc-200 whitespace-nowrap">
+                      {m.monthLabel}
+                    </td>
                     <td className="px-3 py-2 text-right tabular-nums text-zinc-300">
                       {formatINR(m.runningExpenses)}
                     </td>
@@ -1228,16 +1451,56 @@ export function PartnerTrackerView({
 
       {/* Fund Transfer Log */}
       <TableShell
-        title="Fund Transfer Log (Cash Handed Between Investor & Manager)"
+        title="Fund Transfer Log (Investor ↔ Manager)"
         count={filteredTransfers.length}
         rightSlot={
           <button
             type="button"
             onClick={() => onOpenModal({ entity: "fund_transfer" })}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#EAB308] px-3.5 py-1.5 text-xs font-semibold text-black hover:bg-[#FACC15]"
+            className="inline-flex min-h-9 w-full sm:w-auto items-center justify-center gap-1.5 rounded-xl bg-[#EAB308] px-3.5 py-1.5 text-xs font-semibold text-black hover:bg-[#FACC15] touch-manipulation"
           >
             <Plus className="h-3.5 w-3.5" /> Add Transfer
           </button>
+        }
+        mobileCards={
+          filteredTransfers.length === 0 ? (
+            <p className="p-6 text-center text-xs text-zinc-500">
+              No fund transfers logged yet.
+            </p>
+          ) : (
+            filteredTransfers.map((ft) => (
+              <div key={ft.id} className="p-3.5 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5">
+                    <PartnerBadge partner={ft.from_partner} />
+                    <ArrowRightLeft className="h-3.5 w-3.5 text-zinc-500" />
+                    <PartnerBadge partner={ft.to_partner} />
+                  </div>
+                  <span className="font-bold tabular-nums text-sm text-[#EAB308]">
+                    {formatINR(ft.amount)}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between gap-2 text-xs text-zinc-400">
+                  <span>
+                    {formatDateDisplay(ft.date)} · {ft.payment_mode || "Cash"}
+                    {ft.notes ? ` · ${ft.notes}` : ""}
+                  </span>
+                  <RowActions
+                    onEdit={() =>
+                      onOpenModal({ entity: "fund_transfer", initialData: ft })
+                    }
+                    onDelete={() =>
+                      onDeleteRow(
+                        "fund_transfers",
+                        ft,
+                        `Transfer ${ft.from_partner} → ${ft.to_partner} (${formatINR(ft.amount)})`
+                      )
+                    }
+                  />
+                </div>
+              </div>
+            ))
+          )
         }
       >
         <table className="w-full text-left text-xs sm:text-sm">

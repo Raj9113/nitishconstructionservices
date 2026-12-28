@@ -28,7 +28,7 @@ export const ENTITY_LABELS: Array<{ type: ModalEntityType; label: string }> = [
 ];
 
 const INPUT_CLS =
-  "w-full rounded-xl border border-white/12 bg-[#0B0B0D] px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 outline-none transition focus:border-[#EAB308] focus:ring-2 focus:ring-[#EAB308]/20";
+  "w-full min-h-11 rounded-xl border border-white/12 bg-[#0B0B0D] px-3.5 py-2.5 text-base sm:text-sm text-zinc-100 placeholder:text-zinc-500 outline-none transition focus:border-[#EAB308] focus:ring-2 focus:ring-[#EAB308]/20";
 const LABEL_CLS = "mb-1.5 block text-xs font-medium text-zinc-300";
 
 export function EntryModal({
@@ -424,23 +424,24 @@ export function EntryModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 sm:p-5 backdrop-blur-sm">
-      <div className="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#141418] shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 p-0 sm:items-center sm:p-5 backdrop-blur-sm">
+      <div className="flex max-h-[92dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl border border-white/15 bg-[#141418] shadow-2xl sm:rounded-2xl">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
-          <div>
-            <h2 className="font-display text-lg font-bold text-zinc-100">
+        <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-4 py-3.5 sm:px-5 sm:py-4">
+          <div className="min-w-0 pr-2">
+            <h2 className="truncate font-display text-base font-bold text-zinc-100 sm:text-lg">
               {isEditing ? "Edit" : "Add"}{" "}
               {ENTITY_LABELS.find((e) => e.type === entity)?.label}
             </h2>
-            <p className="text-xs text-zinc-400">
-              Persists directly to Supabase & updates all live analytics immediately.
+            <p className="truncate text-[11px] text-zinc-400 sm:text-xs">
+              Saves directly to Supabase & updates analytics live.
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 text-zinc-400 hover:bg-white/5 hover:text-white"
+            aria-label="Close modal"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-white/10 text-zinc-400 hover:bg-white/5 hover:text-white touch-manipulation"
           >
             <X className="h-4 w-4" />
           </button>
@@ -448,7 +449,7 @@ export function EntryModal({
 
         {/* Quick Entity Switcher (when adding new entries) */}
         {!isEditing && (
-          <div className="flex gap-1.5 overflow-x-auto border-b border-white/[0.07] bg-[#0B0B0D]/60 px-5 py-2.5">
+          <div className="flex shrink-0 gap-1.5 overflow-x-auto overscroll-x-contain border-b border-white/[0.07] bg-[#0B0B0D]/60 px-4 py-2.5 sm:px-5 [-webkit-overflow-scrolling:touch]">
             {ENTITY_LABELS.map((item) => {
               const active = item.type === entity;
               return (
@@ -456,7 +457,7 @@ export function EntryModal({
                   key={item.type}
                   type="button"
                   onClick={() => onChangeEntity(item.type)}
-                  className={`shrink-0 rounded-full px-3 py-1 text-xs font-medium transition ${
+                  className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-medium transition touch-manipulation ${
                     active
                       ? "bg-[#EAB308] text-black font-semibold"
                       : "border border-white/10 bg-white/[0.03] text-zinc-300 hover:border-white/25"
@@ -470,7 +471,10 @@ export function EntryModal({
         )}
 
         {/* Form Body */}
-        <form onSubmit={handleSubmit} className="overflow-y-auto p-5 space-y-4">
+        <form
+          onSubmit={handleSubmit}
+          className="flex-1 overflow-y-auto overscroll-y-contain p-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-5 space-y-4"
+        >
           {err && (
             <div className="flex items-center gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-300">
               <AlertTriangle className="h-4 w-4 shrink-0" />
@@ -1382,18 +1386,18 @@ export function EntryModal({
           )}
 
           {/* Footer Buttons */}
-          <div className="flex items-center justify-end gap-3 border-t border-white/10 pt-4">
+          <div className="flex flex-col-reverse gap-2.5 border-t border-white/10 pt-4 sm:flex-row sm:items-center sm:justify-end sm:gap-3">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl border border-white/12 px-4 py-2.5 text-sm font-medium text-zinc-300 hover:bg-white/5"
+              className="min-h-11 w-full rounded-xl border border-white/12 px-4 py-2.5 text-sm font-medium text-zinc-300 hover:bg-white/5 sm:w-auto touch-manipulation"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#EAB308] px-5 py-2.5 text-sm font-semibold text-black shadow-lg shadow-[#EAB308]/20 transition hover:bg-[#FACC15] disabled:opacity-60"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#EAB308] px-5 py-2.5 text-sm font-semibold text-black shadow-lg shadow-[#EAB308]/20 transition hover:bg-[#FACC15] disabled:opacity-60 sm:w-auto touch-manipulation"
             >
               {saving ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -1422,29 +1426,29 @@ export function ConfirmDeleteModal({
   if (!item) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-md rounded-2xl border border-rose-500/30 bg-[#141418] p-6 shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 p-0 sm:items-center sm:p-4 backdrop-blur-sm">
+      <div className="w-full max-w-md rounded-t-3xl border border-rose-500/30 bg-[#141418] p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl sm:rounded-2xl sm:p-6">
         <div className="flex items-start gap-3.5">
           <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-rose-500/15 text-rose-400">
             <AlertTriangle className="h-5 w-5" />
           </div>
-          <div>
+          <div className="min-w-0">
             <h3 className="font-display text-base font-bold text-zinc-100">
               Confirm Deletion
             </h3>
-            <p className="mt-1 text-sm text-zinc-400">
+            <p className="mt-1 break-words text-sm text-zinc-400">
               Are you sure you want to permanently delete{" "}
               <span className="font-semibold text-zinc-200">{item.label}</span> from
               Supabase?
             </p>
           </div>
         </div>
-        <div className="mt-6 flex justify-end gap-2.5">
+        <div className="mt-6 flex flex-col-reverse gap-2.5 sm:flex-row sm:justify-end">
           <button
             type="button"
             disabled={busy}
             onClick={onCancel}
-            className="rounded-xl border border-white/12 px-4 py-2 text-sm font-medium text-zinc-300 hover:bg-white/5"
+            className="min-h-11 w-full rounded-xl border border-white/12 px-4 py-2 text-sm font-medium text-zinc-300 hover:bg-white/5 sm:w-auto touch-manipulation"
           >
             Cancel
           </button>
@@ -1459,7 +1463,7 @@ export function ConfirmDeleteModal({
                 setBusy(false);
               }
             }}
-            className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-500 disabled:opacity-60"
+            className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-500 disabled:opacity-60 sm:w-auto touch-manipulation"
           >
             {busy && <Loader2 className="h-4 w-4 animate-spin" />}
             Delete Permanently

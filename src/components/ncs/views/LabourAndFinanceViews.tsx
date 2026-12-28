@@ -42,6 +42,11 @@ import {
 
 type AnalyticsResult = ReturnType<typeof computeAnalytics>;
 
+const shortLabel = (val: unknown, max = 11) => {
+  const s = String(val ?? "");
+  return s.length > max ? `${s.slice(0, max - 1)}…` : s;
+};
+
 // ============================================================================
 // 1. LABOUR WAGES VIEW
 // ============================================================================
@@ -85,44 +90,36 @@ export function LabourWagesView({
   const quickMonths = ["2026-09", "2026-10", "2026-11", "2026-12"];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 sm:space-y-6">
       {/* Month Bar & Quick Actions */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/[0.08] bg-[#141418] p-4">
+      <div className="flex flex-col gap-3 rounded-2xl border border-white/[0.08] bg-[#141418] p-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:p-4">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-semibold text-zinc-400 uppercase mr-1">
-            Payroll Month:
-          </span>
+          <span className="text-xs font-semibold text-zinc-400 uppercase">Month:</span>
           <input
             type="month"
             value={selectedMonth}
             onChange={(e) => e.target.value && onChangeMonth(e.target.value)}
-            className="rounded-xl border border-[#EAB308]/40 bg-[#0B0B0D] px-3 py-1.5 text-sm font-semibold text-[#FACC15] outline-none"
+            className="min-h-10 rounded-xl border border-[#EAB308]/40 bg-[#0B0B0D] px-3 py-1.5 text-base sm:text-sm font-semibold text-[#FACC15] outline-none"
           />
-          {quickMonths.map((mk) => (
-            <button
-              key={mk}
-              type="button"
-              onClick={() => onChangeMonth(mk)}
-              className={`rounded-full px-3 py-1 text-xs font-medium transition ${
-                selectedMonth === mk
-                  ? "bg-[#EAB308] text-black font-semibold"
-                  : "border border-white/10 bg-white/[0.03] text-zinc-300 hover:border-white/25"
-              }`}
-            >
-              {formatMonthLabel(mk)}
-            </button>
-          ))}
+          <div className="flex flex-wrap gap-1.5">
+            {quickMonths.map((mk) => (
+              <button
+                key={mk}
+                type="button"
+                onClick={() => onChangeMonth(mk)}
+                className={`rounded-full px-3 py-1.5 text-xs font-medium transition touch-manipulation ${
+                  selectedMonth === mk
+                    ? "bg-[#EAB308] text-black font-semibold"
+                    : "border border-white/10 bg-white/[0.03] text-zinc-300 hover:border-white/25"
+                }`}
+              >
+                {formatMonthLabel(mk)}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setShowDailyGrid((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.03] px-3 py-2 text-xs font-medium text-zinc-200 hover:border-white/25"
-          >
-            <Grid className="h-3.5 w-3.5 text-[#EAB308]" />
-            {showDailyGrid ? "Hide Daily Grid" : "Show Daily Grid"}
-          </button>
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
           <button
             type="button"
             onClick={() =>
@@ -136,22 +133,30 @@ export function LabourWagesView({
                 },
               })
             }
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#EAB308] px-3.5 py-2 text-xs font-semibold text-black hover:bg-[#FACC15]"
+            className="col-span-2 sm:col-span-1 inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl bg-[#EAB308] px-3.5 py-2 text-xs font-semibold text-black hover:bg-[#FACC15] touch-manipulation"
           >
             <CalendarDays className="h-3.5 w-3.5" /> Log Attendance / Advance
           </button>
           <button
             type="button"
             onClick={() => onOpenModal({ entity: "labour_worker" })}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#EAB308]/40 bg-[#EAB308]/12 px-3.5 py-2 text-xs font-semibold text-[#FACC15] hover:bg-[#EAB308]/20"
+            className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl border border-[#EAB308]/40 bg-[#EAB308]/12 px-3 py-2 text-xs font-semibold text-[#FACC15] hover:bg-[#EAB308]/20 touch-manipulation"
           >
             <UserPlus className="h-3.5 w-3.5" /> Add Worker
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowDailyGrid((v) => !v)}
+            className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.03] px-3 py-2 text-xs font-medium text-zinc-200 hover:border-white/25 touch-manipulation"
+          >
+            <Grid className="h-3.5 w-3.5 text-[#EAB308]" />
+            {showDailyGrid ? "Hide Grid" : "Daily Grid"}
           </button>
         </div>
       </div>
 
       {/* KPIs */}
-      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:grid-cols-4">
         <KpiCard
           label="Total Workers"
           value={`${labour.totals.totalWorkers}`}
@@ -161,7 +166,7 @@ export function LabourWagesView({
         <KpiCard
           label="Wages Earned"
           value={formatINR(labour.totals.wagesEarned)}
-          subtext={`${labour.totals.presentDays} Present Days + ${labour.totals.otHours} OT hrs`}
+          subtext={`${labour.totals.presentDays} Days + ${labour.totals.otHours} OT hrs`}
           tone="emerald"
         />
         <KpiCard
@@ -181,16 +186,27 @@ export function LabourWagesView({
       {/* Chart */}
       <ChartCard
         title={`Worker Wages vs. Advances (${formatMonthLabel(selectedMonth)})`}
-        subtitle="Formula: Present Days = (Total Hrs − OT Hrs)/8 · OT = SUM(max(0, hrs − 8))"
+        subtitle="Present Days = (Total Hrs − OT Hrs)/8 · OT = SUM(max(0, hrs − 8))"
       >
-        <div className="h-64 w-full">
+        <div className="h-56 sm:h-64 w-full">
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={filteredWorkers}>
+            <BarChart data={filteredWorkers} margin={{ left: -8, right: 6 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
-              <XAxis dataKey="name" stroke="#A1A1AA" fontSize={11} />
-              <YAxis stroke="#A1A1AA" fontSize={11} tickFormatter={formatCompactINR} />
+              <XAxis
+                dataKey="name"
+                stroke="#A1A1AA"
+                fontSize={10}
+                minTickGap={10}
+                tickFormatter={(v) => shortLabel(v, 10)}
+              />
+              <YAxis
+                stroke="#A1A1AA"
+                fontSize={10}
+                width={52}
+                tickFormatter={formatCompactINR}
+              />
               <Tooltip content={<DarkChartTooltip />} />
-              <Legend wrapperStyle={{ fontSize: 12 }} />
+              <Legend wrapperStyle={{ fontSize: 11 }} />
               <Bar dataKey="wagesEarned" name="Wages Earned" fill="#10B981" radius={[4, 4, 0, 0]} />
               <Bar dataKey="advanceTaken" name="Advance Taken" fill="#F43F5E" radius={[4, 4, 0, 0]} />
               <Bar dataKey="netPayable" name="Net Payable" fill="#EAB308" radius={[4, 4, 0, 0]} />
@@ -199,10 +215,74 @@ export function LabourWagesView({
         </div>
       </ChartCard>
 
-      {/* Worker Monthly Summary Table */}
+      {/* Worker Monthly Summary Table + Mobile Cards */}
       <TableShell
         title={`Labour Monthly Summary — ${formatMonthLabel(selectedMonth)}`}
         count={filteredWorkers.length}
+        mobileCards={filteredWorkers.map((w) => {
+          const raw = rawWorkerMap.get(w.workerId);
+          return (
+            <div key={w.workerId} className="p-3.5 space-y-2">
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <p className="font-semibold text-sm text-zinc-100">
+                    <span className="mr-1.5 font-mono text-xs text-zinc-500">
+                      #{w.sNo}
+                    </span>
+                    {w.name}
+                  </p>
+                  <p className="text-xs text-zinc-400">
+                    {w.designation || "Worker"} · Rate: {formatINR(w.dailyRate)}/day
+                  </p>
+                </div>
+                <div className="text-right">
+                  <p className="text-[11px] text-zinc-400">Net Payable</p>
+                  <p className="font-bold text-sm">
+                    <CurrencyText amount={w.netPayable} colored />
+                  </p>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-2 rounded-xl bg-[#0B0B0D]/70 p-2.5 text-xs">
+                <div className="flex justify-between">
+                  <span className="text-zinc-500">Present:</span>
+                  <span className="tabular-nums text-zinc-200">{w.presentDays}d</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-zinc-500">OT Hours:</span>
+                  <span className="tabular-nums text-[#EAB308]">{w.otHours}h</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-zinc-500">Wages:</span>
+                  <span className="tabular-nums text-emerald-400">
+                    {formatINR(w.wagesEarned)}
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-zinc-500">Advance:</span>
+                  <span className="tabular-nums text-rose-400">
+                    {formatINR(w.advanceTaken)}
+                  </span>
+                </div>
+              </div>
+              {raw && (
+                <div className="flex justify-end">
+                  <RowActions
+                    onEdit={() =>
+                      onOpenModal({ entity: "labour_worker", initialData: raw })
+                    }
+                    onDelete={() =>
+                      onDeleteWorker(
+                        "labour_workers",
+                        raw,
+                        `Worker "${raw.name}" and all attendance`
+                      )
+                    }
+                  />
+                </div>
+              )}
+            </div>
+          );
+        })}
       >
         <table className="w-full text-left text-xs sm:text-sm">
           <thead className="border-b border-white/[0.08] bg-[#0B0B0D]/60 text-xs text-zinc-400 uppercase">
@@ -225,7 +305,9 @@ export function LabourWagesView({
               return (
                 <tr key={w.workerId} className="hover:bg-white/[0.02]">
                   <td className="px-4 py-3 font-mono text-xs text-zinc-400">{w.sNo}</td>
-                  <td className="px-4 py-3 font-semibold text-zinc-100">{w.name}</td>
+                  <td className="px-4 py-3 font-semibold text-zinc-100 whitespace-nowrap">
+                    {w.name}
+                  </td>
                   <td className="px-4 py-3 text-zinc-300">{w.designation || "—"}</td>
                   <td className="px-4 py-3 text-right tabular-nums text-zinc-200">
                     {formatINR(w.dailyRate)}
@@ -291,24 +373,27 @@ export function LabourWagesView({
         </table>
       </TableShell>
 
-      {/* Interactive 31-Day Daily Grid */}
+      {/* Interactive 31-Day Daily Grid (Touch-scrollable on mobile & desktop) */}
       {showDailyGrid && (
         <TableShell
-          title={`Interactive Daily Hours & Cash Advances Grid — ${formatMonthLabel(selectedMonth)}`}
+          title={`Daily Hours & Advances Grid — ${formatMonthLabel(selectedMonth)}`}
           rightSlot={
-            <span className="text-xs text-zinc-400">
-              Click any day cell to edit Hours (top) & Advance ₹ (bottom)
+            <span className="block text-[11px] sm:text-xs text-zinc-400">
+              Swipe sideways · Tap any day cell to edit Hours & Advance ₹
             </span>
           }
         >
           <table className="w-full border-collapse text-center text-xs">
             <thead className="border-b border-white/[0.08] bg-[#0B0B0D]/80 text-zinc-400">
               <tr>
-                <th className="sticky left-0 z-10 bg-[#0F0F13] px-3 py-2.5 text-left font-semibold text-zinc-200 min-w-36">
+                <th className="sticky left-0 z-10 bg-[#0F0F13] px-2.5 sm:px-3 py-2.5 text-left font-semibold text-zinc-200 min-w-28 sm:min-w-36">
                   Worker
                 </th>
                 {daysArr.map((d) => (
-                  <th key={d} className="min-w-11 border-l border-white/[0.05] px-1.5 py-2">
+                  <th
+                    key={d}
+                    className="min-w-11 border-l border-white/[0.05] px-1.5 py-2"
+                  >
                     {d}
                   </th>
                 ))}
@@ -317,8 +402,8 @@ export function LabourWagesView({
             <tbody className="divide-y divide-white/[0.07]">
               {filteredWorkers.map((w) => (
                 <tr key={w.workerId} className="hover:bg-white/[0.02]">
-                  <td className="sticky left-0 z-10 bg-[#141418] px-3 py-2 text-left font-medium text-zinc-100 border-r border-white/[0.08]">
-                    <div>{w.name}</div>
+                  <td className="sticky left-0 z-10 bg-[#141418] px-2.5 sm:px-3 py-2 text-left font-medium text-zinc-100 border-r border-white/[0.08]">
+                    <div className="truncate max-w-28 sm:max-w-none">{w.name}</div>
                     <div className="text-[10px] text-zinc-500">
                       {w.designation} · ₹{w.dailyRate}
                     </div>
@@ -342,7 +427,7 @@ export function LabourWagesView({
                           })
                         }
                         title={`${w.name} on ${cell.workDate}: ${cell.hours}h, Advance ₹${cell.advance}`}
-                        className="cursor-pointer border-l border-white/[0.05] px-1 py-1.5 transition hover:bg-[#EAB308]/15"
+                        className="cursor-pointer border-l border-white/[0.05] px-1 py-2 transition active:bg-[#EAB308]/25 hover:bg-[#EAB308]/15 touch-manipulation"
                       >
                         <div
                           className={`text-[11px] font-semibold tabular-nums ${
@@ -401,8 +486,8 @@ export function LoansView({
   }, [ln.rows, search]);
 
   return (
-    <div className="space-y-6">
-      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="space-y-5 sm:space-y-6">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:grid-cols-4">
         <KpiCard
           label="Total Borrowed"
           value={formatINR(ln.totalLoansBorrowed)}
@@ -412,11 +497,11 @@ export function LoansView({
         <KpiCard
           label="Total Repaid"
           value={formatINR(ln.totalLoansRepaid)}
-          subtext="Rolled up from Loan Repayments"
+          subtext="From Loan Repayments"
           tone="emerald"
         />
         <KpiCard
-          label="Outstanding Liability"
+          label="Outstanding Due"
           value={formatINR(ln.totalLoansOutstanding)}
           subtext="Remaining principal due"
           tone="rose"
@@ -424,7 +509,7 @@ export function LoansView({
         <KpiCard
           label="Active vs. Closed"
           value={`${ln.activeCount} Active`}
-          subtext={`${ln.closedCount} Closed · Next ID: ${ln.nextLoanId}`}
+          subtext={`${ln.closedCount} Closed · Next: ${ln.nextLoanId}`}
           tone="blue"
         />
       </div>
@@ -433,14 +518,25 @@ export function LoansView({
         title="Loan Principal Taken vs. Repaid vs. Outstanding"
         subtitle="Real-time liability progress across every lender"
       >
-        <div className="h-64 w-full">
+        <div className="h-56 sm:h-64 w-full">
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={filtered}>
+            <BarChart data={filtered} margin={{ left: -8, right: 6 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
-              <XAxis dataKey="lender" stroke="#A1A1AA" fontSize={11} />
-              <YAxis stroke="#A1A1AA" fontSize={11} tickFormatter={formatCompactINR} />
+              <XAxis
+                dataKey="lender"
+                stroke="#A1A1AA"
+                fontSize={10}
+                minTickGap={10}
+                tickFormatter={(v) => shortLabel(v, 10)}
+              />
+              <YAxis
+                stroke="#A1A1AA"
+                fontSize={10}
+                width={52}
+                tickFormatter={formatCompactINR}
+              />
               <Tooltip content={<DarkChartTooltip />} />
-              <Legend wrapperStyle={{ fontSize: 12 }} />
+              <Legend wrapperStyle={{ fontSize: 11 }} />
               <Bar dataKey="repaidTillDate" name="Repaid" stackId="a" fill="#10B981" />
               <Bar dataKey="outstandingBalance" name="Outstanding" stackId="a" fill="#F43F5E" />
             </BarChart>
@@ -448,7 +544,99 @@ export function LoansView({
         </div>
       </ChartCard>
 
-      <TableShell title="Loans & Liabilities Register" count={filtered.length}>
+      <TableShell
+        title="Loans & Liabilities Register"
+        count={filtered.length}
+        mobileCards={filtered.map((l) => (
+          <div key={l.id} className="p-3.5 space-y-2.5">
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <p className="font-semibold text-sm text-zinc-100">
+                  <span className="mr-1.5 font-mono text-xs font-bold text-[#EAB308]">
+                    {l.loan_id}
+                  </span>
+                  {l.lender}
+                </p>
+                <p className="text-xs text-zinc-400">
+                  {l.loan_type || "Loan"} · {formatDateDisplay(l.date_taken)} ·{" "}
+                  {l.interest_rate}%
+                </p>
+              </div>
+              <StatusBadge status={l.status} />
+            </div>
+
+            <div className="grid grid-cols-3 gap-2 rounded-xl bg-[#0B0B0D]/70 p-2.5 text-xs">
+              <div>
+                <p className="text-[10px] text-zinc-500">Taken</p>
+                <p className="font-semibold tabular-nums text-zinc-200">
+                  {formatINR(l.amount_taken)}
+                </p>
+              </div>
+              <div>
+                <p className="text-[10px] text-zinc-500">Repaid</p>
+                <p className="font-semibold tabular-nums text-emerald-400">
+                  {formatINR(l.repaidTillDate)}
+                </p>
+              </div>
+              <div>
+                <p className="text-[10px] text-zinc-500">Balance</p>
+                <p className="font-bold tabular-nums text-rose-400">
+                  {formatINR(l.outstandingBalance)}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/10">
+                <div
+                  className="h-full rounded-full bg-emerald-500"
+                  style={{ width: `${l.repaidPct}%` }}
+                />
+              </div>
+              <span className="text-[11px] tabular-nums text-zinc-400">
+                {l.repaidPct}%
+              </span>
+            </div>
+
+            <div className="flex items-center justify-between gap-2">
+              <span className="truncate text-xs text-zinc-500">{l.notes || ""}</span>
+              <RowActions
+                extra={
+                  l.status === "Active" ? (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onOpenModal({
+                          entity: "loan_repayment",
+                          initialData: {
+                            date: new Date().toISOString().slice(0, 10),
+                            loan_id: l.loan_id,
+                            amount_paid: "",
+                            paid_by: "Investor",
+                            payment_mode: "UPI",
+                            notes: "",
+                          },
+                        })
+                      }
+                      className="min-h-9 rounded-lg border border-[#EAB308]/40 bg-[#EAB308]/12 px-2.5 py-1 text-xs font-semibold text-[#FACC15] hover:bg-[#EAB308]/25 whitespace-nowrap touch-manipulation"
+                    >
+                      Log Repayment
+                    </button>
+                  ) : null
+                }
+                onEdit={() => onOpenModal({ entity: "loan", initialData: l })}
+                onDelete={() =>
+                  onDeleteRow(
+                    "loans",
+                    l,
+                    `Loan ${l.loan_id} (${l.lender}) and its repayments`
+                  )
+                }
+              />
+            </div>
+          </div>
+        ))}
+      >
         <table className="w-full text-left text-xs sm:text-sm">
           <thead className="border-b border-white/[0.08] bg-[#0B0B0D]/60 text-xs text-zinc-400 uppercase">
             <tr>
@@ -471,7 +659,7 @@ export function LoansView({
                 <td className="px-4 py-3 font-mono text-xs font-bold text-[#EAB308]">
                   {l.loan_id}
                 </td>
-                <td className="px-4 py-3 font-semibold text-zinc-100">
+                <td className="px-4 py-3 font-semibold text-zinc-100 whitespace-nowrap">
                   <div>{l.lender}</div>
                   {l.notes && <div className="text-[11px] text-zinc-500">{l.notes}</div>}
                 </td>
@@ -600,8 +788,8 @@ export function LoanRepaymentsView({
   );
 
   return (
-    <div className="space-y-6">
-      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="space-y-5 sm:space-y-6">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:grid-cols-4">
         <KpiCard
           label="Total Repaid"
           value={formatINR(analytics.loans.totalLoansRepaid)}
@@ -629,12 +817,23 @@ export function LoanRepaymentsView({
       </div>
 
       <ChartCard title="Loan Repayment Timeline" subtitle="Chronological principal repayments">
-        <div className="h-60 w-full">
+        <div className="h-56 sm:h-60 w-full">
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={chartData}>
+            <BarChart data={chartData} margin={{ left: -8, right: 6 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
-              <XAxis dataKey="label" stroke="#A1A1AA" fontSize={10} />
-              <YAxis stroke="#A1A1AA" fontSize={11} tickFormatter={formatCompactINR} />
+              <XAxis
+                dataKey="label"
+                stroke="#A1A1AA"
+                fontSize={10}
+                minTickGap={16}
+                tickFormatter={(v) => shortLabel(v, 12)}
+              />
+              <YAxis
+                stroke="#A1A1AA"
+                fontSize={10}
+                width={52}
+                tickFormatter={formatCompactINR}
+              />
               <Tooltip content={<DarkChartTooltip />} />
               <Bar dataKey="amount" name="Amount Paid" fill="#10B981" radius={[5, 5, 0, 0]} />
             </BarChart>
@@ -642,7 +841,50 @@ export function LoanRepaymentsView({
         </div>
       </ChartCard>
 
-      <TableShell title="Loan Repayments Log" count={filtered.length}>
+      <TableShell
+        title="Loan Repayments Log"
+        count={filtered.length}
+        mobileCards={filtered.map((r) => (
+          <div key={r.id} className="p-3.5 space-y-2">
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <p className="font-semibold text-sm text-zinc-100">
+                  <span className="mr-1.5 font-mono text-xs font-bold text-[#EAB308]">
+                    {r.loan_id}
+                  </span>
+                  {lenderByLoanId.get(r.loan_id) || "Loan"}
+                </p>
+                <p className="text-xs text-zinc-400">
+                  {formatDateDisplay(r.date)} · {r.payment_mode || "UPI"}
+                </p>
+              </div>
+              <span className="font-bold tabular-nums text-sm text-emerald-400">
+                {formatINR(r.amount_paid)}
+              </span>
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <PartnerBadge partner={r.paid_by} />
+                {r.notes && (
+                  <span className="truncate text-xs text-zinc-400">{r.notes}</span>
+                )}
+              </div>
+              <RowActions
+                onEdit={() =>
+                  onOpenModal({ entity: "loan_repayment", initialData: r })
+                }
+                onDelete={() =>
+                  onDeleteRow(
+                    "loan_repayments",
+                    r,
+                    `Repayment ${formatINR(r.amount_paid)} on ${r.loan_id}`
+                  )
+                }
+              />
+            </div>
+          </div>
+        ))}
+      >
         <table className="w-full text-left text-xs sm:text-sm">
           <thead className="border-b border-white/[0.08] bg-[#0B0B0D]/60 text-xs text-zinc-400 uppercase">
             <tr>
@@ -659,7 +901,9 @@ export function LoanRepaymentsView({
           <tbody className="divide-y divide-white/[0.06]">
             {filtered.map((r) => (
               <tr key={r.id} className="hover:bg-white/[0.02]">
-                <td className="px-4 py-3 text-zinc-300">{formatDateDisplay(r.date)}</td>
+                <td className="px-4 py-3 text-zinc-300 whitespace-nowrap">
+                  {formatDateDisplay(r.date)}
+                </td>
                 <td className="px-4 py-3 font-mono text-xs font-bold text-[#EAB308]">
                   {r.loan_id}
                 </td>
@@ -730,16 +974,16 @@ export function PartnerLedgerView({
   }, [state.partner_ledger, search]);
 
   return (
-    <div className="space-y-6">
-      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="space-y-5 sm:space-y-6">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:grid-cols-4">
         <KpiCard
-          label="Total Capital Introduced"
+          label="Capital Introduced"
           value={formatINR(totalCapital)}
           subtext="Combined partner capital"
           tone="emerald"
         />
         <KpiCard
-          label="Total Partner Drawings"
+          label="Partner Drawings"
           value={formatINR(totalDrawings)}
           subtext="Withdrawals taken out"
           tone="rose"
@@ -747,7 +991,7 @@ export function PartnerLedgerView({
         <KpiCard
           label="Total Business Profit"
           value={formatINR(pl.totalBusinessProfit)}
-          subtext="Contract Value minus All Expenses"
+          subtext="Contract minus All Expenses"
           tone={pl.totalBusinessProfit >= 0 ? "emerald" : "rose"}
         />
         <KpiCard
@@ -759,9 +1003,37 @@ export function PartnerLedgerView({
       </div>
 
       {/* Top 50-50 Summary Table + Chart */}
-      <div className="grid gap-5 lg:grid-cols-12">
-        <div className="lg:col-span-7">
-          <TableShell title="50-50 Partner Equity & Profit Split Summary">
+      <div className="grid gap-4 sm:gap-5 lg:grid-cols-12">
+        <div className="min-w-0 lg:col-span-7">
+          <TableShell
+            title="50-50 Partner Equity & Profit Split"
+            mobileCards={pl.summaries.map((s) => (
+              <div key={s.partner} className="p-3.5 space-y-2">
+                <div className="flex items-center justify-between">
+                  <PartnerBadge partner={s.partner} />
+                  <span className="text-xs text-zinc-400">
+                    Net: <CurrencyText amount={s.netPosition} colored />
+                  </span>
+                </div>
+                <div className="grid grid-cols-3 gap-2 rounded-xl bg-[#0B0B0D]/70 p-2.5 text-xs">
+                  <div>
+                    <p className="text-[10px] text-zinc-500">Capital</p>
+                    <p className="tabular-nums text-emerald-400">
+                      {formatINR(s.capitalIntroduced)}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-[10px] text-zinc-500">Drawings</p>
+                    <p className="tabular-nums text-rose-400">{formatINR(s.drawings)}</p>
+                  </div>
+                  <div>
+                    <p className="text-[10px] text-zinc-500">50% Profit</p>
+                    <CurrencyText amount={s.profitShare50} colored />
+                  </div>
+                </div>
+              </div>
+            ))}
+          >
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="border-b border-white/[0.08] bg-[#0B0B0D]/60 text-xs text-zinc-400 uppercase">
                 <tr>
@@ -814,14 +1086,19 @@ export function PartnerLedgerView({
           </TableShell>
         </div>
 
-        <div className="lg:col-span-5">
+        <div className="min-w-0 lg:col-span-5">
           <ChartCard title="Partner Position Breakdown" subtitle="Capital vs. 50% Profit Share">
             <div className="h-52 w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={pl.summaries}>
+                <BarChart data={pl.summaries} margin={{ left: -8, right: 6 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
-                  <XAxis dataKey="partner" stroke="#A1A1AA" fontSize={12} />
-                  <YAxis stroke="#A1A1AA" fontSize={11} tickFormatter={formatCompactINR} />
+                  <XAxis dataKey="partner" stroke="#A1A1AA" fontSize={11} />
+                  <YAxis
+                    stroke="#A1A1AA"
+                    fontSize={10}
+                    width={52}
+                    tickFormatter={formatCompactINR}
+                  />
                   <Tooltip content={<DarkChartTooltip />} />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
                   <Bar dataKey="capitalIntroduced" name="Capital" fill="#10B981" />
@@ -835,7 +1112,45 @@ export function PartnerLedgerView({
       </div>
 
       {/* Transaction Log */}
-      <TableShell title="Partner Capital & Drawings Transaction Log" count={filtered.length}>
+      <TableShell
+        title="Partner Capital & Drawings Transaction Log"
+        count={filtered.length}
+        mobileCards={filtered.map((p) => (
+          <div key={p.id} className="p-3.5 space-y-2">
+            <div className="flex items-start justify-between gap-2">
+              <div className="space-y-0.5">
+                <div className="flex items-center gap-2">
+                  <PartnerBadge partner={p.partner} />
+                  <span className="font-semibold text-xs text-zinc-200">
+                    {p.transaction_type}
+                  </span>
+                </div>
+                <p className="text-xs text-zinc-400">
+                  {formatDateDisplay(p.date)} · {p.payment_mode || "Cash"}
+                </p>
+              </div>
+              <span className="font-bold tabular-nums text-sm text-[#EAB308]">
+                {formatINR(p.amount)}
+              </span>
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              <span className="truncate text-xs text-zinc-400">{p.notes || "—"}</span>
+              <RowActions
+                onEdit={() =>
+                  onOpenModal({ entity: "partner_ledger", initialData: p })
+                }
+                onDelete={() =>
+                  onDeleteRow(
+                    "partner_ledger",
+                    p,
+                    `${p.partner} ${p.transaction_type} (${formatINR(p.amount)})`
+                  )
+                }
+              />
+            </div>
+          </div>
+        ))}
+      >
         <table className="w-full text-left text-xs sm:text-sm">
           <thead className="border-b border-white/[0.08] bg-[#0B0B0D]/60 text-xs text-zinc-400 uppercase">
             <tr>
@@ -851,7 +1166,9 @@ export function PartnerLedgerView({
           <tbody className="divide-y divide-white/[0.06]">
             {filtered.map((p) => (
               <tr key={p.id} className="hover:bg-white/[0.02]">
-                <td className="px-4 py-3 text-zinc-300">{formatDateDisplay(p.date)}</td>
+                <td className="px-4 py-3 text-zinc-300 whitespace-nowrap">
+                  {formatDateDisplay(p.date)}
+                </td>
                 <td className="px-4 py-3">
                   <PartnerBadge partner={p.partner} />
                 </td>
@@ -912,16 +1229,16 @@ export function OtherReceivedView({
   const sumParty = state.party_balances.reduce((a, p) => a + p.amount, 0);
 
   return (
-    <div className="space-y-6">
-      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="space-y-5 sm:space-y-6">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:grid-cols-4">
         <KpiCard
-          label="Total Other Received"
+          label="Other Received"
           value={formatINR(sumOther)}
           subtext={`${state.other_received.length} non-client inflows`}
           tone="emerald"
         />
         <KpiCard
-          label="Party / Worker Net Balances"
+          label="Party Net Balances"
           value={formatINR(sumParty)}
           subtext={`Across ${state.party_balances.length} records`}
           tone="gold"
@@ -945,12 +1262,23 @@ export function OtherReceivedView({
       </div>
 
       <ChartCard title="Party & Worker Balances Overview" subtitle="Side-by-side comparison">
-        <div className="h-56 w-full">
+        <div className="h-52 sm:h-56 w-full">
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={filteredParty}>
+            <BarChart data={filteredParty} margin={{ left: -8, right: 6 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
-              <XAxis dataKey="name" stroke="#A1A1AA" fontSize={11} />
-              <YAxis stroke="#A1A1AA" fontSize={11} tickFormatter={formatCompactINR} />
+              <XAxis
+                dataKey="name"
+                stroke="#A1A1AA"
+                fontSize={10}
+                minTickGap={10}
+                tickFormatter={(v) => shortLabel(v, 10)}
+              />
+              <YAxis
+                stroke="#A1A1AA"
+                fontSize={10}
+                width={52}
+                tickFormatter={formatCompactINR}
+              />
               <Tooltip content={<DarkChartTooltip />} />
               <Bar dataKey="amount" name="Balance Amount" fill="#EAB308" radius={[5, 5, 0, 0]} />
             </BarChart>
@@ -958,7 +1286,7 @@ export function OtherReceivedView({
         </div>
       </ChartCard>
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid gap-4 sm:gap-5 lg:grid-cols-2">
         {/* Table 1: Other Received */}
         <TableShell
           title="Other Received Amounts"
@@ -967,11 +1295,36 @@ export function OtherReceivedView({
             <button
               type="button"
               onClick={() => onOpenModal({ entity: "other_received" })}
-              className="inline-flex items-center gap-1 rounded-xl bg-[#EAB308] px-3 py-1.5 text-xs font-semibold text-black hover:bg-[#FACC15]"
+              className="inline-flex min-h-9 w-full sm:w-auto items-center justify-center gap-1 rounded-xl bg-[#EAB308] px-3 py-1.5 text-xs font-semibold text-black hover:bg-[#FACC15] touch-manipulation"
             >
               <Plus className="h-3.5 w-3.5" /> Add Other Received
             </button>
           }
+          mobileCards={filteredOther.map((o) => (
+            <div key={o.id} className="flex items-center justify-between gap-2 p-3.5">
+              <div>
+                <p className="font-semibold text-sm text-zinc-100">{o.source}</p>
+                <p className="text-xs text-zinc-400">{formatDateDisplay(o.date)}</p>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <span className="font-bold tabular-nums text-sm text-emerald-400">
+                  {formatINR(o.amount)}
+                </span>
+                <RowActions
+                  onEdit={() =>
+                    onOpenModal({ entity: "other_received", initialData: o })
+                  }
+                  onDelete={() =>
+                    onDeleteOther(
+                      "other_received",
+                      o,
+                      `Other Received from ${o.source} (${formatINR(o.amount)})`
+                    )
+                  }
+                />
+              </div>
+            </div>
+          ))}
         >
           <table className="w-full text-left text-xs sm:text-sm">
             <thead className="border-b border-white/[0.08] bg-[#0B0B0D]/60 text-xs text-zinc-400 uppercase">
@@ -1018,11 +1371,34 @@ export function OtherReceivedView({
             <button
               type="button"
               onClick={() => onOpenModal({ entity: "party_balance" })}
-              className="inline-flex items-center gap-1 rounded-xl border border-[#EAB308]/40 bg-[#EAB308]/15 px-3 py-1.5 text-xs font-semibold text-[#FACC15] hover:bg-[#EAB308]/25"
+              className="inline-flex min-h-9 w-full sm:w-auto items-center justify-center gap-1 rounded-xl border border-[#EAB308]/40 bg-[#EAB308]/15 px-3 py-1.5 text-xs font-semibold text-[#FACC15] hover:bg-[#EAB308]/25 touch-manipulation"
             >
               <Plus className="h-3.5 w-3.5" /> Add Party Balance
             </button>
           }
+          mobileCards={filteredParty.map((p) => (
+            <div key={p.id} className="flex items-center justify-between gap-2 p-3.5">
+              <div className="min-w-0">
+                <p className="font-semibold text-sm text-zinc-100">{p.name}</p>
+                {p.notes && <p className="truncate text-xs text-zinc-400">{p.notes}</p>}
+              </div>
+              <div className="flex shrink-0 items-center gap-2.5">
+                <CurrencyText amount={p.amount} colored />
+                <RowActions
+                  onEdit={() =>
+                    onOpenModal({ entity: "party_balance", initialData: p })
+                  }
+                  onDelete={() =>
+                    onDeleteParty(
+                      "party_balances",
+                      p,
+                      `Party balance "${p.name}" (${formatINR(p.amount)})`
+                    )
+                  }
+                />
+              </div>
+            </div>
+          ))}
         >
           <table className="w-full text-left text-xs sm:text-sm">
             <thead className="border-b border-white/[0.08] bg-[#0B0B0D]/60 text-xs text-zinc-400 uppercase">

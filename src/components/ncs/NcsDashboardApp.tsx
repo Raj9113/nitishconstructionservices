@@ -333,6 +333,15 @@ export default function NcsDashboardApp({
     void loadData(false);
   }, [loadData]);
 
+  // Lock background scroll when mobile drawer is open
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
   const analytics = useMemo(() => computeAnalytics(dbState), [dbState]);
   const activeMeta = useMemo(
     () => ALL_SHEETS.find((s) => s.key === activeSheet) ?? ALL_SHEETS[0],
@@ -502,42 +511,46 @@ export default function NcsDashboardApp({
     }
   }
 
+  const showSidebarLabels = !collapsed || mobileOpen;
+
   return (
-    <div className="min-h-screen bg-[#0B0B0D] text-zinc-100 flex">
+    <div className="min-h-dvh w-full max-w-full overflow-x-clip bg-[#0B0B0D] text-zinc-100 flex">
       {/* Mobile Backdrop */}
       {mobileOpen && (
         <div
           onClick={() => setMobileOpen(false)}
-          className="fixed inset-0 z-40 bg-black/70 backdrop-blur-xs lg:hidden"
+          className="fixed inset-0 z-40 bg-black/75 backdrop-blur-xs lg:hidden"
         />
       )}
 
       {/* ====================================================================
-          LEFT SIDEBAR PANEL (Fixed & Collapsible)
+          LEFT SIDEBAR PANEL (Fixed & Collapsible on Desktop, Full-Height dvh Drawer on Mobile/Tablet)
          ==================================================================== */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex flex-col border-r border-white/[0.08] bg-[#101014] transition-all duration-200 ${
+        className={`fixed top-0 left-0 z-50 flex h-dvh max-h-dvh flex-col border-r border-white/[0.08] bg-[#101014] transition-all duration-200 ${
           collapsed ? "lg:w-20" : "lg:w-68"
-        } w-72 ${mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`}
+        } w-[min(18.5rem,85vw)] ${
+          mobileOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full lg:translate-x-0"
+        }`}
       >
         {/* Brand Header */}
-        <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] px-4 py-4">
+        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-white/[0.08] px-4 py-3.5 sm:py-4">
           <div className="flex min-w-0 items-center gap-3">
             <Image
               src="/logo.png"
               alt="NCS Logo"
               width={40}
               height={40}
-              className="h-10 w-10 shrink-0 rounded-xl ring-1 ring-[#EAB308]/40"
+              className="h-9 w-9 sm:h-10 sm:w-10 shrink-0 rounded-xl ring-1 ring-[#EAB308]/40"
             />
-            {!collapsed && (
+            {showSidebarLabels && (
               <div className="min-w-0">
                 <p className="truncate font-display text-sm font-bold text-zinc-100">
                   Nitish Construction
                 </p>
                 <div className="mt-0.5 flex items-center gap-1.5">
                   <span
-                    className={`h-2 w-2 rounded-full ${
+                    className={`h-2 w-2 shrink-0 rounded-full ${
                       connectionMode === "connected"
                         ? "bg-emerald-400 shadow-[0_0_8px_#10B981]"
                         : "bg-amber-400"
@@ -546,7 +559,7 @@ export default function NcsDashboardApp({
                   <span className="truncate text-[11px] font-medium text-zinc-400">
                     {connectionMode === "connected"
                       ? "NCS Account · Live DB"
-                      : "NCS Account · Preview"}
+                      : "NCS Account · Setup"}
                   </span>
                 </div>
               </div>
@@ -557,7 +570,7 @@ export default function NcsDashboardApp({
             type="button"
             onClick={() => setCollapsed((c) => !c)}
             title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-            className="hidden h-7 w-7 shrink-0 place-items-center rounded-lg border border-white/10 text-zinc-400 hover:bg-white/5 hover:text-white lg:grid"
+            className="hidden h-8 w-8 shrink-0 place-items-center rounded-lg border border-white/10 text-zinc-400 hover:bg-white/5 hover:text-white lg:grid"
           >
             {collapsed ? (
               <ChevronRight className="h-4 w-4" />
@@ -569,17 +582,18 @@ export default function NcsDashboardApp({
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
-            className="grid h-7 w-7 place-items-center rounded-lg border border-white/10 text-zinc-400 lg:hidden"
+            aria-label="Close navigation"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-white/10 text-zinc-300 lg:hidden touch-manipulation"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Sheet Navigation List */}
-        <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-5">
+        <nav className="flex-1 overflow-y-auto overscroll-y-contain px-3 py-3 space-y-4">
           {SIDEBAR_GROUPS.map((group) => (
             <div key={group.group}>
-              {!collapsed && (
+              {showSidebarLabels && (
                 <p className="mb-1.5 px-2.5 text-[10px] font-bold tracking-[0.18em] text-zinc-500 uppercase">
                   {group.group}
                 </p>
@@ -596,13 +610,13 @@ export default function NcsDashboardApp({
                     <button
                       key={item.key}
                       type="button"
-                      title={collapsed ? item.label : undefined}
+                      title={!showSidebarLabels ? item.label : undefined}
                       onClick={() => {
                         setActiveSheet(item.key);
                         setSearch("");
                         setMobileOpen(false);
                       }}
-                      className={`group flex w-full items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-left text-xs font-medium transition sm:text-[13px] ${
+                      className={`group flex min-h-10 w-full items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-left text-[13px] font-medium transition touch-manipulation ${
                         active
                           ? "bg-[#EAB308] text-black font-semibold shadow-md shadow-[#EAB308]/15"
                           : "text-zinc-300 hover:bg-white/[0.05] hover:text-white"
@@ -616,11 +630,13 @@ export default function NcsDashboardApp({
                               : "text-zinc-400 group-hover:text-[#EAB308]"
                           }`}
                         />
-                        {!collapsed && <span className="truncate">{item.label}</span>}
+                        {showSidebarLabels && (
+                          <span className="truncate">{item.label}</span>
+                        )}
                       </span>
-                      {!collapsed && badge !== null && (
+                      {showSidebarLabels && badge !== null && (
                         <span
-                          className={`rounded-full px-2 py-0.5 text-[10px] font-bold tabular-nums ${
+                          className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold tabular-nums ${
                             active
                               ? "bg-black/15 text-black"
                               : "bg-white/[0.06] text-zinc-400"
@@ -638,8 +654,8 @@ export default function NcsDashboardApp({
         </nav>
 
         {/* Footer: Signed-in Admin + Public Website + Sign Out */}
-        <div className="border-t border-white/[0.08] p-3 space-y-2">
-          {!collapsed && adminEmail && (
+        <div className="shrink-0 border-t border-white/[0.08] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] space-y-2">
+          {showSidebarLabels && adminEmail && (
             <div className="rounded-xl border border-white/[0.06] bg-[#0B0B0D] px-3 py-2">
               <p className="text-[10px] font-semibold tracking-wider text-zinc-500 uppercase">
                 Signed in as
@@ -649,14 +665,14 @@ export default function NcsDashboardApp({
               </p>
             </div>
           )}
-          <div className={`flex ${collapsed ? "flex-col" : "items-center"} gap-2`}>
+          <div className={`flex ${!showSidebarLabels ? "flex-col" : "items-center"} gap-2`}>
             <Link
               href="/"
               title="Public Website"
-              className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] px-2.5 py-2 text-xs font-medium text-zinc-300 transition hover:border-[#EAB308]/40 hover:text-[#EAB308]"
+              className="flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] px-2.5 py-2 text-xs font-medium text-zinc-300 transition hover:border-[#EAB308]/40 hover:text-[#EAB308] touch-manipulation"
             >
               <ExternalLink className="h-3.5 w-3.5 shrink-0" />
-              {!collapsed && <span>Website</span>}
+              {showSidebarLabels && <span>Website</span>}
             </Link>
             <button
               type="button"
@@ -675,14 +691,14 @@ export default function NcsDashboardApp({
                   window.location.replace("/");
                 }
               }}
-              className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-rose-500/30 bg-rose-500/10 px-2.5 py-2 text-xs font-semibold text-rose-300 transition hover:border-rose-500/60 hover:bg-rose-500/20 disabled:opacity-50"
+              className="flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border border-rose-500/30 bg-rose-500/10 px-2.5 py-2 text-xs font-semibold text-rose-300 transition hover:border-rose-500/60 hover:bg-rose-500/20 disabled:opacity-50 touch-manipulation"
             >
               {signingOut ? (
                 <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin" />
               ) : (
                 <LogOut className="h-3.5 w-3.5 shrink-0" />
               )}
-              {!collapsed && <span>Sign Out</span>}
+              {showSidebarLabels && <span>Sign Out</span>}
             </button>
           </div>
         </div>
@@ -692,30 +708,30 @@ export default function NcsDashboardApp({
           MAIN CONTENT AREA
          ==================================================================== */}
       <div
-        className={`flex min-w-0 flex-1 flex-col transition-all duration-200 ${
+        className={`flex min-w-0 max-w-full flex-1 flex-col transition-all duration-200 ${
           collapsed ? "lg:pl-20" : "lg:pl-68"
         }`}
       >
         {/* Top Header Bar */}
-        <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#0B0B0D]/90 px-4 py-3.5 backdrop-blur-xl sm:px-6">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+        <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#0B0B0D]/92 px-3.5 py-2.5 backdrop-blur-xl sm:px-6 sm:py-3.5">
+          <div className="flex items-center justify-between gap-2 sm:gap-3">
             {/* Title + Summary */}
-            <div className="flex min-w-0 items-center gap-3">
+            <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
               <button
                 type="button"
                 onClick={() => setMobileOpen(true)}
-                className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-white/12 text-zinc-300 lg:hidden"
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/12 bg-[#141418] text-zinc-200 active:scale-95 lg:hidden touch-manipulation"
                 aria-label="Open navigation"
               >
                 <Menu className="h-5 w-5" />
               </button>
-              <div className="min-w-0">
-                <div className="flex items-center gap-2.5">
-                  <h1 className="truncate font-display text-lg font-bold text-zinc-100 sm:text-xl">
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2">
+                  <h1 className="truncate font-display text-base font-bold text-zinc-100 sm:text-xl">
                     {activeMeta.label}
                   </h1>
                   {loading && (
-                    <Loader2 className="h-4 w-4 animate-spin text-[#EAB308]" />
+                    <Loader2 className="h-4 w-4 shrink-0 animate-spin text-[#EAB308]" />
                   )}
                 </div>
                 <p className="hidden truncate text-xs text-zinc-400 md:block">
@@ -724,16 +740,16 @@ export default function NcsDashboardApp({
               </div>
             </div>
 
-            {/* Search + Refresh + Export .xlsx + Primary + Add Entry CTA */}
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="relative">
+            {/* Desktop Search + Refresh + Export .xlsx + Primary Add Entry CTA */}
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+              <div className="relative hidden sm:block">
                 <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" />
                 <input
                   type="search"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder={`Search ${activeMeta.label}...`}
-                  className="w-40 rounded-xl border border-white/12 bg-[#141418] py-2 pr-3 pl-8 text-xs text-zinc-100 placeholder:text-zinc-500 outline-none transition focus:w-56 focus:border-[#EAB308] sm:w-52"
+                  className="w-44 rounded-xl border border-white/12 bg-[#141418] py-2 pr-3 pl-8 text-xs text-zinc-100 placeholder:text-zinc-500 outline-none transition focus:w-60 focus:border-[#EAB308] md:w-52"
                 />
               </div>
 
@@ -742,12 +758,15 @@ export default function NcsDashboardApp({
                 onClick={() => loadData(true)}
                 disabled={refreshing}
                 title="Refresh from Supabase"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-white/12 bg-[#141418] px-3 py-2 text-xs font-medium text-zinc-200 transition hover:border-white/25 hover:bg-white/[0.05] disabled:opacity-50"
+                aria-label="Refresh from Supabase"
+                className="inline-flex h-10 w-10 sm:h-9 sm:w-auto items-center justify-center gap-1.5 rounded-xl border border-white/12 bg-[#141418] sm:px-3 text-xs font-medium text-zinc-200 transition active:scale-95 hover:border-white/25 hover:bg-white/[0.05] disabled:opacity-50 touch-manipulation"
               >
                 <RefreshCw
-                  className={`h-3.5 w-3.5 ${refreshing ? "animate-spin text-[#EAB308]" : ""}`}
+                  className={`h-4 w-4 sm:h-3.5 sm:w-3.5 ${
+                    refreshing ? "animate-spin text-[#EAB308]" : ""
+                  }`}
                 />
-                <span className="hidden sm:inline">Refresh</span>
+                <span className="hidden md:inline">Refresh</span>
               </button>
 
               <button
@@ -757,10 +776,11 @@ export default function NcsDashboardApp({
                   pushToast("success", "Downloaded multi-sheet .xlsx backup!");
                 }}
                 title="Export full workbook backup (.xlsx)"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-white/12 bg-[#141418] px-3 py-2 text-xs font-medium text-zinc-200 transition hover:border-[#EAB308]/50 hover:text-[#EAB308]"
+                aria-label="Export Excel backup"
+                className="inline-flex h-10 w-10 sm:h-9 sm:w-auto items-center justify-center gap-1.5 rounded-xl border border-white/12 bg-[#141418] sm:px-3 text-xs font-medium text-zinc-200 transition active:scale-95 hover:border-[#EAB308]/50 hover:text-[#EAB308] touch-manipulation"
               >
-                <Download className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">Export .xlsx</span>
+                <Download className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
+                <span className="hidden md:inline">Export .xlsx</span>
               </button>
 
               <button
@@ -768,12 +788,61 @@ export default function NcsDashboardApp({
                 onClick={() =>
                   setModalReq({ entity: activeMeta.defaultEntity, initialData: null })
                 }
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#EAB308] px-4 py-2 text-xs font-bold text-black shadow-lg shadow-[#EAB308]/20 transition hover:bg-[#FACC15]"
+                className="inline-flex h-10 sm:h-9 items-center justify-center gap-1.5 rounded-xl bg-[#EAB308] px-3 sm:px-4 text-xs font-bold text-black shadow-lg shadow-[#EAB308]/20 transition active:scale-95 hover:bg-[#FACC15] touch-manipulation"
               >
                 <Plus className="h-4 w-4 stroke-[2.5]" />
-                <span>+ Add Entry</span>
+                <span className="sm:hidden">Add</span>
+                <span className="hidden sm:inline">Add Entry</span>
               </button>
             </div>
+          </div>
+
+          {/* Mobile Search Input (16px font-size prevents iOS Safari auto-zoom) */}
+          <div className="relative mt-2.5 sm:hidden">
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder={`Search ${activeMeta.label}...`}
+              className="h-10 w-full rounded-xl border border-white/12 bg-[#141418] pr-8 pl-9 text-base text-zinc-100 placeholder:text-zinc-500 outline-none transition focus:border-[#EAB308]"
+            />
+            {search && (
+              <button
+                type="button"
+                onClick={() => setSearch("")}
+                aria-label="Clear search"
+                className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-md p-1 text-zinc-400 hover:text-white"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
+
+          {/* Mobile & Tablet Quick Sheet Switcher Pill Strip (< lg) */}
+          <div className="-mx-3.5 mt-2.5 flex gap-1.5 overflow-x-auto overscroll-x-contain border-t border-white/[0.06] px-3.5 pt-2.5 sm:-mx-6 sm:px-6 lg:hidden [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {ALL_SHEETS.map((item) => {
+              const Icon = item.icon;
+              const active = item.key === activeSheet;
+              return (
+                <button
+                  key={item.key}
+                  type="button"
+                  onClick={() => {
+                    setActiveSheet(item.key);
+                    setSearch("");
+                  }}
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition touch-manipulation ${
+                    active
+                      ? "bg-[#EAB308] text-black font-semibold shadow-sm"
+                      : "border border-white/10 bg-[#141418] text-zinc-300"
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5 shrink-0" />
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
           </div>
         </header>
 
@@ -829,7 +898,7 @@ export default function NcsDashboardApp({
         )}
 
         {/* Active Sheet Content */}
-        <main className="flex-1 p-4 sm:p-6">
+        <main className="min-w-0 max-w-full flex-1 p-3.5 pb-16 sm:p-6">
           {activeSheet === "dashboard" && (
             <DashboardView
               analytics={analytics}
@@ -991,7 +1060,7 @@ export default function NcsDashboardApp({
       />
 
       {/* Toast Notifications */}
-      <div className="fixed right-4 bottom-4 z-50 flex flex-col gap-2 max-w-sm">
+      <div className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 flex flex-col gap-2 sm:inset-x-auto sm:right-4 sm:bottom-4 sm:max-w-sm">
         {toasts.map((t) => (
           <div
             key={t.id}

@@ -58,7 +58,7 @@ export default function VaultLoginForm() {
   }
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center bg-[#0B0B0D] px-4 py-12 text-zinc-100">
+    <div className="relative flex min-h-dvh items-center justify-center bg-[#0B0B0D] px-4 py-8 sm:py-12 text-zinc-100 overflow-x-clip">
       {/* Subtle dark ambient glow */}
       <div
         aria-hidden="true"
@@ -119,7 +119,7 @@ export default function VaultLoginForm() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@example.com"
-                className="w-full rounded-xl border border-white/12 bg-[#0B0B0D] py-3 pr-4 pl-10 text-sm text-zinc-100 placeholder:text-zinc-600 outline-none transition focus:border-[#EAB308] focus:ring-2 focus:ring-[#EAB308]/20"
+                className="w-full min-h-12 rounded-xl border border-white/12 bg-[#0B0B0D] py-3 pr-4 pl-10 text-base sm:text-sm text-zinc-100 placeholder:text-zinc-600 outline-none transition focus:border-[#EAB308] focus:ring-2 focus:ring-[#EAB308]/20"
               />
             </div>
           </label>
@@ -138,7 +138,7 @@ export default function VaultLoginForm() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••••••"
-                className="w-full rounded-xl border border-white/12 bg-[#0B0B0D] py-3 pr-10 pl-10 text-sm text-zinc-100 placeholder:text-zinc-600 outline-none transition focus:border-[#EAB308] focus:ring-2 focus:ring-[#EAB308]/20"
+                className="w-full min-h-12 rounded-xl border border-white/12 bg-[#0B0B0D] py-3 pr-11 pl-10 text-base sm:text-sm text-zinc-100 placeholder:text-zinc-600 outline-none transition focus:border-[#EAB308] focus:ring-2 focus:ring-[#EAB308]/20"
               />
               <button
                 type="button"
@@ -159,7 +159,7 @@ export default function VaultLoginForm() {
           <button
             type="submit"
             disabled={submitting}
-            className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#EAB308] px-5 py-3 text-sm font-bold text-black shadow-lg shadow-[#EAB308]/20 transition hover:bg-[#FACC15] disabled:opacity-60"
+            className="mt-2 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#EAB308] px-5 py-3 text-sm font-bold text-black shadow-lg shadow-[#EAB308]/20 transition hover:bg-[#FACC15] disabled:opacity-60 touch-manipulation"
           >
             {submitting ? (
               <>

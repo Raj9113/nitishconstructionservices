@@ -104,10 +104,10 @@ export function SettingsView({
   ).length;
 
   return (
-    <div className="space-y-6">
-      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="space-y-5 sm:space-y-6">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:grid-cols-4">
         <KpiCard
-          label="Total Dropdown Options"
+          label="Dropdown Options"
           value={String(state.settings_options.length)}
           subtext="Across 6 live lists in Supabase"
           tone="gold"
@@ -115,7 +115,7 @@ export function SettingsView({
         <KpiCard
           label="Expense Categories"
           value={String(catCount)}
-          subtext={`${runningCatCount} Running · ${catCount - runningCatCount} Asset/Capital`}
+          subtext={`${runningCatCount} Running · ${catCount - runningCatCount} Asset`}
           tone="emerald"
         />
         <KpiCard
@@ -137,18 +137,18 @@ export function SettingsView({
       </div>
 
       {/* Chart + Seed Utility Card */}
-      <div className="grid gap-5 lg:grid-cols-12">
-        <div className="lg:col-span-7">
+      <div className="grid gap-4 sm:gap-5 lg:grid-cols-12">
+        <div className="min-w-0 lg:col-span-7">
           <ChartCard
             title="Configured Options per Dropdown List"
             subtitle="Every option added below immediately populates pop-up form dropdowns"
           >
             <div className="h-48 w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={countsChart}>
+                <BarChart data={countsChart} margin={{ left: -12, right: 6 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
-                  <XAxis dataKey="list" stroke="#A1A1AA" fontSize={11} />
-                  <YAxis stroke="#A1A1AA" fontSize={11} allowDecimals={false} />
+                  <XAxis dataKey="list" stroke="#A1A1AA" fontSize={10} minTickGap={8} />
+                  <YAxis stroke="#A1A1AA" fontSize={10} width={36} allowDecimals={false} />
                   <Tooltip content={<DarkChartTooltip isCurrency={false} />} />
                   <Bar dataKey="count" name="Options" fill="#EAB308" radius={[5, 5, 0, 0]} />
                 </BarChart>
@@ -157,11 +157,11 @@ export function SettingsView({
           </ChartCard>
         </div>
 
-        <div className="lg:col-span-5">
-          <div className="flex h-full flex-col justify-between rounded-2xl border border-[#EAB308]/30 bg-[#141418] p-5">
+        <div className="min-w-0 lg:col-span-5">
+          <div className="flex h-full flex-col justify-between rounded-2xl border border-[#EAB308]/30 bg-[#141418] p-4 sm:p-5">
             <div>
               <div className="flex items-center gap-2 text-[#EAB308]">
-                <Database className="h-5 w-5" />
+                <Database className="h-5 w-5 shrink-0" />
                 <h3 className="font-display text-base font-bold">
                   Excel → Supabase Sync Utility
                 </h3>
@@ -177,7 +177,7 @@ export function SettingsView({
               type="button"
               disabled={seeding || connectionMode !== "connected"}
               onClick={onSeedFromExcel}
-              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#EAB308] px-4 py-2.5 text-xs font-bold text-black transition hover:bg-[#FACC15] disabled:opacity-50"
+              className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#EAB308] px-4 py-2.5 text-xs font-bold text-black transition hover:bg-[#FACC15] disabled:opacity-50 touch-manipulation"
             >
               <RefreshCw className={`h-4 w-4 ${seeding ? "animate-spin" : ""}`} />
               {seeding
@@ -189,7 +189,7 @@ export function SettingsView({
       </div>
 
       {/* 6 Dropdown Lists Grid */}
-      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-3">
         {LIST_GROUPS.map((group) => {
           const items = state.settings_options.filter(
             (o) =>
@@ -200,10 +200,10 @@ export function SettingsView({
           return (
             <div
               key={group.type}
-              className="flex flex-col rounded-2xl border border-white/[0.08] bg-[#141418]"
+              className="min-w-0 flex flex-col rounded-2xl border border-white/[0.08] bg-[#141418]"
             >
-              <div className="flex items-start justify-between gap-2 border-b border-white/[0.08] p-4">
-                <div>
+              <div className="flex items-start justify-between gap-2 border-b border-white/[0.08] p-3.5 sm:p-4">
+                <div className="min-w-0">
                   <h3 className="text-sm font-bold text-zinc-100">{group.title}</h3>
                   <p className="mt-0.5 text-xs text-zinc-400">{group.desc}</p>
                 </div>
@@ -219,7 +219,7 @@ export function SettingsView({
                       },
                     })
                   }
-                  className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#EAB308]/15 px-2.5 py-1 text-xs font-semibold text-[#FACC15] hover:bg-[#EAB308]/25"
+                  className="inline-flex min-h-8 shrink-0 items-center gap-1 rounded-lg bg-[#EAB308]/15 px-3 py-1.5 text-xs font-semibold text-[#FACC15] hover:bg-[#EAB308]/25 touch-manipulation"
                 >
                   <Plus className="h-3.5 w-3.5" /> Add
                 </button>
@@ -241,7 +241,7 @@ export function SettingsView({
                           onClick={() =>
                             onToggleDeduct(opt.value, !opt.deduct_from_profit)
                           }
-                          className={`mt-1 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                          className={`mt-1 inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold touch-manipulation ${
                             opt.deduct_from_profit
                               ? "bg-emerald-500/15 text-emerald-300"
                               : "bg-rose-500/15 text-rose-300"
@@ -299,10 +299,10 @@ export function ReadMeView({ state }: { state: NcsDatabaseState }) {
     state.party_balances.length;
 
   return (
-    <div className="space-y-6">
-      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="space-y-5 sm:space-y-6">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:grid-cols-4">
         <KpiCard
-          label="Workbook Sheets Migrated"
+          label="Sheets Migrated"
           value="15 Sheets"
           subtext="100% Excel parity + zero #REF! errors"
           tone="gold"
@@ -311,12 +311,12 @@ export function ReadMeView({ state }: { state: NcsDatabaseState }) {
         <KpiCard
           label="Supabase Tables"
           value="14 Tables"
-          subtext="PostgreSQL with RLS & UUID primary keys"
+          subtext="PostgreSQL with strict admin RLS"
           tone="emerald"
           icon={<Database className="h-4 w-4" />}
         />
         <KpiCard
-          label="Live Records Loaded"
+          label="Live Records"
           value={totalRows.toLocaleString("en-IN")}
           subtext="Across sites, ledgers & attendance"
           tone="blue"
@@ -332,18 +332,18 @@ export function ReadMeView({ state }: { state: NcsDatabaseState }) {
       </div>
 
       {/* Why Cash Feels Stuck vs Profitable */}
-      <div className="grid gap-5 lg:grid-cols-2">
-        <div className="rounded-2xl border border-[#EAB308]/25 bg-[#141418] p-6">
-          <div className="flex items-center gap-2.5 text-[#EAB308]">
-            <Info className="h-5 w-5" />
-            <h3 className="font-display text-lg font-bold">
+      <div className="grid gap-4 sm:gap-5 lg:grid-cols-2">
+        <div className="min-w-0 rounded-2xl border border-[#EAB308]/25 bg-[#141418] p-4 sm:p-6">
+          <div className="flex items-start gap-2.5 text-[#EAB308]">
+            <Info className="mt-0.5 h-5 w-5 shrink-0" />
+            <h3 className="font-display text-base sm:text-lg font-bold">
               Cash Profit vs. Business Profit — Why Cash Can Feel &ldquo;Stuck&rdquo;
             </h3>
           </div>
-          <p className="mt-3 text-sm leading-relaxed text-zinc-300">
+          <p className="mt-3 text-xs sm:text-sm leading-relaxed text-zinc-300">
             Profit and cash are not the same thing in a shuttering & construction business:
           </p>
-          <ul className="mt-3 space-y-2.5 text-sm text-zinc-300">
+          <ul className="mt-3 space-y-2.5 text-xs sm:text-sm text-zinc-300">
             <li className="rounded-xl border border-white/[0.06] bg-[#0B0B0D] p-3">
               <strong className="text-emerald-400">1. Business Profit (Contract Basis):</strong>{" "}
               <code className="text-xs text-zinc-400">Agreed Contract Value − Total Expenses</code>.
@@ -368,25 +368,28 @@ export function ReadMeView({ state }: { state: NcsDatabaseState }) {
         </div>
 
         {/* Recommended Workflow */}
-        <div className="rounded-2xl border border-white/[0.08] bg-[#141418] p-6">
+        <div className="min-w-0 rounded-2xl border border-white/[0.08] bg-[#141418] p-4 sm:p-6">
           <div className="flex items-center gap-2.5 text-[#EAB308]">
-            <BookOpen className="h-5 w-5" />
-            <h3 className="font-display text-lg font-bold">
+            <BookOpen className="h-5 w-5 shrink-0" />
+            <h3 className="font-display text-base sm:text-lg font-bold">
               Recommended Daily Workflow
             </h3>
           </div>
-          <ol className="mt-3 space-y-2 text-sm text-zinc-300">
+          <ol className="mt-3 space-y-2 text-xs sm:text-sm text-zinc-300">
             {[
               ["1. Settings", "Review or add Expense Categories, Payment Modes, and Loan Types."],
               ["2. Sites", "Register every new site first — Site Name links Receipts, Expenses & Site P&L."],
               ["3. Receipts", "Log every client payment as soon as it is received (Cash or UPI)."],
               ["4. Expenses", "Log every rupee spent — tag to a site, or leave blank for Shared/General stock."],
-              ["5. Labour Wages", "Click any day in the monthly grid or use '+ Add Entry' to log hours & advances."],
-              ["6. Loans & Repayments", "Track borrowed funds and log EMI/principal repayments with one click."],
+              ["5. Labour Wages", "Tap any day in the monthly grid or use 'Add' to log hours & advances."],
+              ["6. Loans & Repayments", "Track borrowed funds and log EMI/principal repayments with one tap."],
               ["7. Partner Ledgers", "Track Capital Introduced, Drawings, and Investor ↔ Manager cash transfers."],
-              ["8. Export Backup", "Click 'Export .xlsx' in the top bar anytime for an offline 14-sheet Excel backup."],
+              ["8. Export Backup", "Tap the Export button in the top bar anytime for an offline 14-sheet Excel backup."],
             ].map(([step, desc]) => (
-              <li key={step} className="flex gap-3 rounded-xl bg-[#0B0B0D]/70 px-3.5 py-2">
+              <li
+                key={step}
+                className="flex flex-col sm:flex-row sm:gap-3 rounded-xl bg-[#0B0B0D]/70 px-3.5 py-2.5"
+              >
                 <span className="shrink-0 font-semibold text-[#EAB308]">{step}:</span>
                 <span className="text-zinc-400">{desc}</span>
               </li>
@@ -396,32 +399,33 @@ export function ReadMeView({ state }: { state: NcsDatabaseState }) {
       </div>
 
       {/* Supabase Setup & CLI Migration Guide */}
-      <div className="rounded-2xl border border-white/[0.08] bg-[#141418] p-6">
+      <div className="rounded-2xl border border-white/[0.08] bg-[#141418] p-4 sm:p-6">
         <h3 className="font-display text-base font-bold text-zinc-100">
           Supabase Database Setup & CLI Seeding Guide
         </h3>
-        <div className="mt-3 grid gap-4 md:grid-cols-3 text-xs text-zinc-300">
+        <div className="mt-3 grid gap-3 sm:gap-4 md:grid-cols-3 text-xs text-zinc-300">
           <div className="rounded-xl border border-white/[0.07] bg-[#0B0B0D] p-4">
-            <p className="font-bold text-[#EAB308]">Step 1 · Apply SQL Schema</p>
+            <p className="font-bold text-[#EAB308]">Step 1 · Apply SQL Schema & RLS</p>
             <p className="mt-1.5 text-zinc-400">
-              Open Supabase Dashboard → <strong>SQL Editor</strong>, paste the contents of{" "}
-              <code className="text-zinc-200">supabase/schema.sql</code>, and click{" "}
-              <strong>Run</strong> to create all 14 tables & RLS policies.
+              Open Supabase Dashboard → <strong>SQL Editor</strong> and run{" "}
+              <code className="text-zinc-200">supabase/schema.sql</code> followed by{" "}
+              <code className="text-zinc-200">supabase/lockdown_rls.sql</code>.
             </p>
           </div>
           <div className="rounded-xl border border-white/[0.07] bg-[#0B0B0D] p-4">
             <p className="font-bold text-[#EAB308]">Step 2 · Environment Keys</p>
             <p className="mt-1.5 text-zinc-400">
-              Ensure <code className="text-zinc-200">.env.local</code> contains{" "}
-              <code>NEXT_PUBLIC_SUPABASE_URL</code> and{" "}
-              <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code>.
+              Ensure Vercel & <code className="text-zinc-200">.env.local</code> contain{" "}
+              <code>NEXT_PUBLIC_SUPABASE_URL</code>,{" "}
+              <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code>, and <code>ADMIN_EMAILS</code>.
             </p>
           </div>
           <div className="rounded-xl border border-white/[0.07] bg-[#0B0B0D] p-4">
             <p className="font-bold text-[#EAB308]">Step 3 · Seed Excel Data</p>
             <p className="mt-1.5 text-zinc-400">
-              Run <code className="text-emerald-400">npx tsx scripts/seed-from-excel.ts</code>{" "}
-              (or click <strong>Re-Seed Supabase</strong> in the Settings tab) to import{" "}
+              Click <strong>Re-Seed Supabase</strong> in the Settings tab (or run{" "}
+              <code className="text-emerald-400">npx tsx scripts/seed-from-excel.ts</code>{" "}
+              with <code>SUPABASE_SERVICE_ROLE_KEY</code>) to import{" "}
               <code>NCS Account.xlsx</code>.
             </p>
           </div>

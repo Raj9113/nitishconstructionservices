@@ -43,6 +43,14 @@ import {
 
 type AnalyticsResult = ReturnType<typeof computeAnalytics>;
 
+const shortLabel = (val: unknown, max = 12) => {
+  const s = String(val ?? "");
+  return s.length > max ? `${s.slice(0, max - 1)}…` : s;
+};
+
+const FILTER_SELECT_CLS =
+  "min-h-10 w-full sm:w-auto rounded-xl border border-white/12 bg-[#0B0B0D] px-3 py-2 text-base sm:text-xs text-zinc-200 outline-none focus:border-[#EAB308]";
+
 // ============================================================================
 // 1. SITES VIEW
 // ============================================================================
@@ -90,10 +98,10 @@ export function SitesView({
   );
 
   return (
-    <div className="space-y-6">
-      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="space-y-5 sm:space-y-6">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:grid-cols-4">
         <KpiCard
-          label="Total Sites / Projects"
+          label="Total Sites"
           value={String(state.sites.length)}
           subtext={`${completedCount} Completed · ${ongoingCount} Ongoing`}
           tone="gold"
@@ -122,20 +130,23 @@ export function SitesView({
         title="Contract Value by Site"
         subtitle="Ranked project contract sizes across all NCS sites"
       >
-        <div className="h-64 w-full">
+        <div className="h-56 sm:h-64 w-full">
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={chartData}>
+            <BarChart data={chartData} margin={{ left: -8, right: 6 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
               <XAxis
                 dataKey="name"
                 stroke="#A1A1AA"
                 fontSize={10}
-                interval={0}
-                angle={-22}
-                textAnchor="end"
-                height={55}
+                minTickGap={14}
+                tickFormatter={(v) => shortLabel(v, 11)}
               />
-              <YAxis stroke="#A1A1AA" fontSize={11} tickFormatter={formatCompactINR} />
+              <YAxis
+                stroke="#A1A1AA"
+                fontSize={10}
+                width={52}
+                tickFormatter={formatCompactINR}
+              />
               <Tooltip content={<DarkChartTooltip />} />
               <Bar dataKey="value" name="Contract Value" fill="#EAB308" radius={[5, 5, 0, 0]} />
             </BarChart>
@@ -153,7 +164,7 @@ export function SitesView({
                 key={st}
                 type="button"
                 onClick={() => setStatusFilter(st)}
-                className={`rounded-full px-3 py-1 text-xs font-medium transition ${
+                className={`rounded-full px-3 py-1.5 text-xs font-medium transition touch-manipulation ${
                   statusFilter === st
                     ? "bg-[#EAB308] text-black font-semibold"
                     : "border border-white/10 bg-white/[0.03] text-zinc-300 hover:border-white/25"
@@ -163,6 +174,39 @@ export function SitesView({
               </button>
             ))}
           </div>
+        }
+        mobileCards={
+          filtered.length === 0 ? (
+            <p className="p-6 text-center text-xs text-zinc-500">No sites match.</p>
+          ) : (
+            filtered.map((s) => (
+              <div key={s.id} className="p-3.5 space-y-2">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="font-semibold text-sm text-zinc-100">{s.site_name}</p>
+                    <p className="text-xs text-zinc-400">
+                      {[s.client_name, s.location].filter(Boolean).join(" · ") || "—"}
+                    </p>
+                  </div>
+                  <StatusBadge status={s.status} />
+                </div>
+                <div className="flex items-center justify-between gap-2 pt-1">
+                  <div>
+                    <p className="font-bold tabular-nums text-sm text-[#EAB308]">
+                      {formatINR(s.contract_value)}
+                    </p>
+                    <p className="text-[11px] text-zinc-500">
+                      Start: {formatDateDisplay(s.start_date)}
+                    </p>
+                  </div>
+                  <RowActions
+                    onEdit={() => onOpenModal({ entity: "site", initialData: s })}
+                    onDelete={() => onDeleteRow("sites", s, `Site "${s.site_name}"`)}
+                  />
+                </div>
+              </div>
+            ))
+          )
         }
       >
         <table className="w-full text-left text-xs sm:text-sm">
@@ -183,17 +227,21 @@ export function SitesView({
           <tbody className="divide-y divide-white/[0.06]">
             {filtered.map((s) => (
               <tr key={s.id} className="hover:bg-white/[0.02]">
-                <td className="px-4 py-3 font-semibold text-zinc-100">{s.site_name}</td>
+                <td className="px-4 py-3 font-semibold text-zinc-100 whitespace-nowrap">
+                  {s.site_name}
+                </td>
                 <td className="px-4 py-3 text-zinc-300">{s.client_name || "—"}</td>
                 <td className="px-4 py-3 text-zinc-300">{s.location || "—"}</td>
                 <td className="px-4 py-3 text-right font-semibold tabular-nums text-[#EAB308]">
                   {formatINR(s.contract_value)}
                 </td>
-                <td className="px-4 py-3 text-zinc-300">{formatDateDisplay(s.start_date)}</td>
-                <td className="px-4 py-3 text-zinc-400">
+                <td className="px-4 py-3 text-zinc-300 whitespace-nowrap">
+                  {formatDateDisplay(s.start_date)}
+                </td>
+                <td className="px-4 py-3 text-zinc-400 whitespace-nowrap">
                   {formatDateDisplay(s.expected_completion)}
                 </td>
-                <td className="px-4 py-3 text-zinc-400">
+                <td className="px-4 py-3 text-zinc-400 whitespace-nowrap">
                   {formatDateDisplay(s.actual_completion)}
                 </td>
                 <td className="px-4 py-3">
@@ -276,10 +324,10 @@ export function ReceiptsView({
   }, [state.receipts]);
 
   return (
-    <div className="space-y-6">
-      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="space-y-5 sm:space-y-6">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:grid-cols-4">
         <KpiCard
-          label="Total Client Receipts"
+          label="Total Receipts"
           value={formatINR(totalReceived)}
           subtext={`${state.receipts.length} transactions`}
           tone="emerald"
@@ -287,30 +335,35 @@ export function ReceiptsView({
         <KpiCard
           label="Receipt Count"
           value={String(state.receipts.length)}
-          subtext={`Filtered total: ${formatINR(filtered.reduce((a, r) => a + r.amount, 0))}`}
+          subtext={`Filtered: ${formatINR(filtered.reduce((a, r) => a + r.amount, 0))}`}
           tone="gold"
         />
         <KpiCard
           label="Collected by Manager"
           value={formatINR(byManager)}
-          subtext={`Collected by Investor: ${formatINR(byInvestor)}`}
+          subtext={`Investor: ${formatINR(byInvestor)}`}
           tone="blue"
         />
         <KpiCard
           label="Cash vs. UPI / Bank"
           value={formatINR(byCash)}
-          subtext={`UPI / Digital: ${formatINR(byDigital)}`}
+          subtext={`Digital: ${formatINR(byDigital)}`}
           tone="neutral"
         />
       </div>
 
       <ChartCard title="Monthly Client Receipts" subtitle="Total collections grouped by month">
-        <div className="h-60 w-full">
+        <div className="h-56 sm:h-60 w-full">
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={monthlyChart}>
+            <BarChart data={monthlyChart} margin={{ left: -8, right: 6 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
-              <XAxis dataKey="month" stroke="#A1A1AA" fontSize={11} />
-              <YAxis stroke="#A1A1AA" fontSize={11} tickFormatter={formatCompactINR} />
+              <XAxis dataKey="month" stroke="#A1A1AA" fontSize={10} />
+              <YAxis
+                stroke="#A1A1AA"
+                fontSize={10}
+                width={52}
+                tickFormatter={formatCompactINR}
+              />
               <Tooltip content={<DarkChartTooltip />} />
               <Bar dataKey="amount" name="Receipts" fill="#10B981" radius={[5, 5, 0, 0]} />
             </BarChart>
@@ -322,11 +375,11 @@ export function ReceiptsView({
         title="Client Receipts Ledger"
         count={filtered.length}
         rightSlot={
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:items-center">
             <select
               value={receiverFilter}
               onChange={(e) => setReceiverFilter(e.target.value)}
-              className="rounded-xl border border-white/10 bg-[#0B0B0D] px-3 py-1.5 text-xs text-zinc-200 outline-none"
+              className={FILTER_SELECT_CLS}
             >
               <option value="ALL">All Receivers</option>
               <option value="Manager">Manager</option>
@@ -335,7 +388,7 @@ export function ReceiptsView({
             <select
               value={modeFilter}
               onChange={(e) => setModeFilter(e.target.value)}
-              className="rounded-xl border border-white/10 bg-[#0B0B0D] px-3 py-1.5 text-xs text-zinc-200 outline-none"
+              className={FILTER_SELECT_CLS}
             >
               <option value="ALL">All Modes</option>
               <option value="Cash">Cash</option>
@@ -344,6 +397,47 @@ export function ReceiptsView({
               <option value="Cheque">Cheque</option>
             </select>
           </div>
+        }
+        mobileCards={
+          filtered.length === 0 ? (
+            <p className="p-6 text-center text-xs text-zinc-500">No receipts match.</p>
+          ) : (
+            filtered.map((r) => (
+              <div key={r.id} className="p-3.5 space-y-2">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="font-semibold text-sm text-zinc-100">
+                      {r.site_name || "General"}
+                    </p>
+                    <p className="text-xs text-zinc-400">
+                      {formatDateDisplay(r.date)} · {r.payment_mode || "Cash"}
+                    </p>
+                  </div>
+                  <span className="font-bold tabular-nums text-sm text-emerald-400">
+                    {formatINR(r.amount)}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <PartnerBadge partner={r.received_by} />
+                    {r.notes && (
+                      <span className="truncate text-xs text-zinc-400">{r.notes}</span>
+                    )}
+                  </div>
+                  <RowActions
+                    onEdit={() => onOpenModal({ entity: "receipt", initialData: r })}
+                    onDelete={() =>
+                      onDeleteRow(
+                        "receipts",
+                        r,
+                        `Receipt of ${formatINR(r.amount)} from ${r.site_name || "Client"}`
+                      )
+                    }
+                  />
+                </div>
+              </div>
+            ))
+          )
         }
       >
         <table className="w-full text-left text-xs sm:text-sm">
@@ -365,7 +459,7 @@ export function ReceiptsView({
                 <td className="px-4 py-3 text-zinc-300 whitespace-nowrap">
                   {formatDateDisplay(r.date)}
                 </td>
-                <td className="px-4 py-3 font-medium text-zinc-100">
+                <td className="px-4 py-3 font-medium text-zinc-100 whitespace-nowrap">
                   {r.site_name || "General"}
                 </td>
                 <td className="px-4 py-3 text-right font-semibold tabular-nums text-emerald-400">
@@ -462,8 +556,8 @@ export function ExpensesView({
   );
 
   return (
-    <div className="space-y-6">
-      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="space-y-5 sm:space-y-6">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:grid-cols-4">
         <KpiCard
           label="Total Spent"
           value={formatINR(analytics.dashboard.totalExpenses)}
@@ -471,43 +565,46 @@ export function ExpensesView({
           tone="rose"
         />
         <KpiCard
-          label="Running vs. Asset Spend"
+          label="Running vs. Asset"
           value={formatINR(pt.runningExpensesTotal)}
-          subtext={`Material/Equipment Assets: ${formatINR(pt.assetMaterialExpensesTotal)}`}
+          subtext={`Assets: ${formatINR(pt.assetMaterialExpensesTotal)}`}
           tone="gold"
         />
         <KpiCard
-          label="Paid by Manager vs. Investor"
+          label="Paid by Manager"
           value={formatINR(pt.expensesPaidByManager)}
-          subtext={`Paid by Investor: ${formatINR(pt.expensesPaidByInvestor)}`}
+          subtext={`Investor: ${formatINR(pt.expensesPaidByInvestor)}`}
           tone="blue"
         />
         <KpiCard
-          label="Tagged vs. Shared Spend"
+          label="Tagged vs. Shared"
           value={formatINR(analytics.dashboard.siteTaggedExpenses)}
-          subtext={`Untagged/Shared: ${formatINR(analytics.dashboard.untaggedSharedExpenses)}`}
+          subtext={`Shared: ${formatINR(analytics.dashboard.untaggedSharedExpenses)}`}
           tone="neutral"
         />
       </div>
 
       <ChartCard
         title="Top Expense Categories"
-        subtitle="Click any filter chip below to drill into specific categories, sites, or months"
+        subtitle="Filter below by category, site, payer, or month"
       >
-        <div className="h-64 w-full">
+        <div className="h-56 sm:h-64 w-full">
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={topCategoriesChart}>
+            <BarChart data={topCategoriesChart} margin={{ left: -8, right: 6 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
               <XAxis
                 dataKey="category"
                 stroke="#A1A1AA"
                 fontSize={10}
-                interval={0}
-                angle={-18}
-                textAnchor="end"
-                height={55}
+                minTickGap={14}
+                tickFormatter={(v) => shortLabel(v, 11)}
               />
-              <YAxis stroke="#A1A1AA" fontSize={11} tickFormatter={formatCompactINR} />
+              <YAxis
+                stroke="#A1A1AA"
+                fontSize={10}
+                width={52}
+                tickFormatter={formatCompactINR}
+              />
               <Tooltip content={<DarkChartTooltip />} />
               <Bar dataKey="total" name="Total Spent" radius={[5, 5, 0, 0]}>
                 {topCategoriesChart.map((_, i) => (
@@ -519,12 +616,12 @@ export function ExpensesView({
         </div>
       </ChartCard>
 
-      {/* Filter Bar */}
-      <div className="flex flex-wrap items-center gap-2.5 rounded-2xl border border-white/[0.08] bg-[#141418] p-3.5">
+      {/* Filter Bar (2-col grid on mobile, inline flex on sm+) */}
+      <div className="grid grid-cols-2 gap-2 rounded-2xl border border-white/[0.08] bg-[#141418] p-3 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5 sm:p-3.5">
         <select
           value={catFilter}
           onChange={(e) => setCatFilter(e.target.value)}
-          className="rounded-xl border border-white/12 bg-[#0B0B0D] px-3 py-2 text-xs text-zinc-200 outline-none focus:border-[#EAB308]"
+          className={FILTER_SELECT_CLS}
         >
           <option value="ALL">All Categories</option>
           {pt.categoryBreakdown.map((c) => (
@@ -537,10 +634,10 @@ export function ExpensesView({
         <select
           value={siteFilter}
           onChange={(e) => setSiteFilter(e.target.value)}
-          className="rounded-xl border border-white/12 bg-[#0B0B0D] px-3 py-2 text-xs text-zinc-200 outline-none focus:border-[#EAB308]"
+          className={FILTER_SELECT_CLS}
         >
           <option value="ALL">All Sites + Shared</option>
-          <option value="__SHARED__">Shared / Untagged Only</option>
+          <option value="__SHARED__">Shared / Untagged</option>
           {state.sites.map((s) => (
             <option key={s.id} value={s.site_name}>
               {s.site_name}
@@ -551,9 +648,9 @@ export function ExpensesView({
         <select
           value={paidByFilter}
           onChange={(e) => setPaidByFilter(e.target.value)}
-          className="rounded-xl border border-white/12 bg-[#0B0B0D] px-3 py-2 text-xs text-zinc-200 outline-none focus:border-[#EAB308]"
+          className={FILTER_SELECT_CLS}
         >
-          <option value="ALL">Paid By: Everyone</option>
+          <option value="ALL">Paid By: All</option>
           <option value="Manager">Paid By: Manager</option>
           <option value="Investor">Paid By: Investor</option>
         </select>
@@ -561,7 +658,7 @@ export function ExpensesView({
         <select
           value={monthFilter}
           onChange={(e) => setMonthFilter(e.target.value)}
-          className="rounded-xl border border-white/12 bg-[#0B0B0D] px-3 py-2 text-xs text-zinc-200 outline-none focus:border-[#EAB308]"
+          className={FILTER_SELECT_CLS}
         >
           <option value="ALL">All Months</option>
           {availableMonths.map((mk) => (
@@ -583,14 +680,63 @@ export function ExpensesView({
               setPaidByFilter("ALL");
               setMonthFilter("ALL");
             }}
-            className="rounded-xl border border-[#EAB308]/30 bg-[#EAB308]/10 px-3 py-1.5 text-xs font-medium text-[#EAB308] hover:bg-[#EAB308]/20"
+            className="col-span-2 sm:col-span-1 min-h-10 rounded-xl border border-[#EAB308]/30 bg-[#EAB308]/10 px-3 py-1.5 text-xs font-medium text-[#EAB308] hover:bg-[#EAB308]/20 touch-manipulation"
           >
             Reset Filters
           </button>
         )}
       </div>
 
-      <TableShell title="Business Expenses Ledger" count={filtered.length}>
+      <TableShell
+        title="Business Expenses Ledger"
+        count={filtered.length}
+        mobileCards={
+          filtered.length === 0 ? (
+            <p className="p-6 text-center text-xs text-zinc-500">No expenses match.</p>
+          ) : (
+            filtered.map((e) => (
+              <div key={e.id} className="p-3.5 space-y-2">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="font-semibold text-sm text-zinc-100">{e.category}</p>
+                    <p className="text-xs text-zinc-400">
+                      {formatDateDisplay(e.date)} ·{" "}
+                      {e.site_name ? (
+                        <span className="text-zinc-200">{e.site_name}</span>
+                      ) : (
+                        "Shared / General"
+                      )}
+                    </p>
+                  </div>
+                  <span className="shrink-0 font-bold tabular-nums text-sm text-rose-400">
+                    {formatINR(e.amount)}
+                  </span>
+                </div>
+                {e.description && (
+                  <p className="text-xs leading-relaxed text-zinc-300">{e.description}</p>
+                )}
+                <div className="flex items-center justify-between gap-2 pt-0.5">
+                  <div className="flex flex-wrap items-center gap-1.5 text-xs text-zinc-400">
+                    <PartnerBadge partner={e.paid_by} />
+                    <span>{e.payment_mode || "Cash"}</span>
+                    {e.vendor_labour_name && <span>· {e.vendor_labour_name}</span>}
+                  </div>
+                  <RowActions
+                    onEdit={() => onOpenModal({ entity: "expense", initialData: e })}
+                    onDelete={() =>
+                      onDeleteRow(
+                        "expenses",
+                        e,
+                        `Expense ${formatINR(e.amount)} (${e.category})`
+                      )
+                    }
+                  />
+                </div>
+              </div>
+            ))
+          )
+        }
+      >
         <table className="w-full text-left text-xs sm:text-sm">
           <thead className="border-b border-white/[0.08] bg-[#0B0B0D]/60 text-xs text-zinc-400 uppercase">
             <tr>
@@ -611,7 +757,7 @@ export function ExpensesView({
                 <td className="px-4 py-3 text-zinc-300 whitespace-nowrap">
                   {formatDateDisplay(e.date)}
                 </td>
-                <td className="px-4 py-3">
+                <td className="px-4 py-3 whitespace-nowrap">
                   {e.site_name ? (
                     <span className="font-medium text-zinc-100">{e.site_name}</span>
                   ) : (
@@ -620,7 +766,7 @@ export function ExpensesView({
                     </span>
                   )}
                 </td>
-                <td className="px-4 py-3 text-zinc-200">{e.category}</td>
+                <td className="px-4 py-3 text-zinc-200 whitespace-nowrap">{e.category}</td>
                 <td className="px-4 py-3 text-zinc-300 max-w-xs">{e.description || "—"}</td>
                 <td className="px-4 py-3 text-right font-semibold tabular-nums text-rose-400 whitespace-nowrap">
                   {formatINR(e.amount)}
@@ -699,30 +845,30 @@ export function RambolView({
   );
 
   return (
-    <div className="space-y-6">
-      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="space-y-5 sm:space-y-6">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:grid-cols-4">
         <KpiCard
-          label="Total Rambol Receipts"
+          label="Rambol Receipts"
           value={formatINR(rb.totalReceipts)}
-          subtext={`${rb.rows.length} chronological entries`}
+          subtext={`${rb.rows.length} ledger entries`}
           tone="emerald"
         />
         <KpiCard
-          label="Total Rambol Expenses"
+          label="Rambol Expenses"
           value={formatINR(rb.totalExpenses)}
           subtext="Day-to-day rolling cash out"
           tone="rose"
         />
         <KpiCard
-          label="Current Rolling Balance"
+          label="Rolling Balance"
           value={formatINR(rb.currentRollingBalance)}
           subtext="Receipts minus Expenses"
           tone={rb.currentRollingBalance >= 0 ? "gold" : "rose"}
         />
         <KpiCard
-          label="Manager vs. Investor Out"
+          label="Manager vs. Investor"
           value={formatINR(managerExp)}
-          subtext={`Investor Expenses: ${formatINR(investorExp)}`}
+          subtext={`Investor: ${formatINR(investorExp)}`}
           tone="blue"
         />
       </div>
@@ -731,9 +877,9 @@ export function RambolView({
         title="Rambol Running Cash Rolling Balance"
         subtitle="Cumulative cash trajectory across every ledger entry"
       >
-        <div className="h-64 w-full">
+        <div className="h-56 sm:h-64 w-full">
           <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={chartData}>
+            <AreaChart data={chartData} margin={{ left: -8, right: 6 }}>
               <defs>
                 <linearGradient id="rambolGrad" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="5%" stopColor="#EAB308" stopOpacity={0.35} />
@@ -742,7 +888,12 @@ export function RambolView({
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
               <XAxis dataKey="label" stroke="#A1A1AA" fontSize={10} minTickGap={28} />
-              <YAxis stroke="#A1A1AA" fontSize={11} tickFormatter={formatCompactINR} />
+              <YAxis
+                stroke="#A1A1AA"
+                fontSize={10}
+                width={52}
+                tickFormatter={formatCompactINR}
+              />
               <Tooltip content={<DarkChartTooltip />} />
               <Area
                 type="monotone"
@@ -764,12 +915,64 @@ export function RambolView({
           <select
             value={whoFilter}
             onChange={(e) => setWhoFilter(e.target.value)}
-            className="rounded-xl border border-white/12 bg-[#0B0B0D] px-3 py-1.5 text-xs text-zinc-200 outline-none"
+            className={FILTER_SELECT_CLS}
           >
             <option value="ALL">By Whom: All</option>
             <option value="Manager">Manager</option>
             <option value="Investor">Investor</option>
           </select>
+        }
+        mobileCards={
+          filtered.length === 0 ? (
+            <p className="p-6 text-center text-xs text-zinc-500">No entries match.</p>
+          ) : (
+            filtered.map((r, i) => (
+              <div key={r.id} className="p-3.5 space-y-2">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="font-medium text-sm text-zinc-100">
+                      {r.description || "—"}
+                    </p>
+                    <p className="text-xs text-zinc-400">
+                      #{r.sort_order ?? i + 1} · {formatDateDisplay(r.date)}
+                    </p>
+                  </div>
+                  <div className="shrink-0 text-right">
+                    {r.receipts > 0 && (
+                      <p className="font-bold tabular-nums text-xs text-emerald-400">
+                        +{formatINR(r.receipts)}
+                      </p>
+                    )}
+                    {r.expenses > 0 && (
+                      <p className="font-bold tabular-nums text-xs text-rose-400">
+                        -{formatINR(r.expenses)}
+                      </p>
+                    )}
+                  </div>
+                </div>
+                <div className="flex items-center justify-between gap-2 pt-0.5">
+                  <div className="flex items-center gap-2 text-xs">
+                    <PartnerBadge partner={r.by_whom} />
+                    <span className="text-zinc-400">
+                      Bal: <CurrencyText amount={r.cashRolling} colored />
+                    </span>
+                  </div>
+                  <RowActions
+                    onEdit={() =>
+                      onOpenModal({ entity: "rambol_expense", initialData: r })
+                    }
+                    onDelete={() =>
+                      onDeleteRow(
+                        "rambol_expenses",
+                        r,
+                        `Rambol entry "${r.description || formatDateDisplay(r.date)}"`
+                      )
+                    }
+                  />
+                </div>
+              </div>
+            ))
+          )
         }
       >
         <table className="w-full text-left text-xs sm:text-sm">
