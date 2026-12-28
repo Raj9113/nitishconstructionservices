@@ -1,10 +1,8 @@
 import type { NextConfig } from "next";
 
-// Static export so the site can be hosted on Cloudflare Pages (output: ./out).
-// Note: cacheComponents / partialPrefetching are not supported with static export.
+// Full-stack server mode enabled so Next.js server-side Proxy/Middleware
+// and cookie-based @supabase/ssr authentication protect /dashboard and /api/*.
 const nextConfig: NextConfig = {
-  output: "export",
-  trailingSlash: true,
   images: {
     unoptimized: true,
   },

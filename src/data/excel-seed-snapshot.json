@@ -1,0 +1,5487 @@
+{
+  "sites": [
+    {
+      "site_name": "Kapil Dev Sah",
+      "client_name": "Kapil Dev Sah",
+      "location": "Kurhabasa",
+      "contract_value": 5280,
+      "start_date": "2026-05-24",
+      "expected_completion": "2026-05-26",
+      "actual_completion": "2026-05-26",
+      "status": "Completed",
+      "notes": null
+    },
+    {
+      "site_name": "Uday Sah",
+      "client_name": "Uday Sah",
+      "location": "Kurhabasa",
+      "contract_value": 21000,
+      "start_date": "2026-05-24",
+      "expected_completion": "2026-05-26",
+      "actual_completion": "2026-05-26",
+      "status": "Completed",
+      "notes": null
+    },
+    {
+      "site_name": "Sanjit Kurhabasa",
+      "client_name": "Sanjit Kurhabasa",
+      "location": "Kurhabasa",
+      "contract_value": 2400,
+      "start_date": "2026-06-30",
+      "expected_completion": "2026-06-30",
+      "actual_completion": "2026-06-30",
+      "status": "Completed",
+      "notes": null
+    },
+    {
+      "site_name": "Kheli Sah",
+      "client_name": "Kheli Sah",
+      "location": "Kurhabasa",
+      "contract_value": 250,
+      "start_date": "2026-07-01",
+      "expected_completion": "2026-07-02",
+      "actual_completion": "2026-07-03",
+      "status": "Completed",
+      "notes": null
+    },
+    {
+      "site_name": "Akhilesh Sakrohar",
+      "client_name": "Akhilesh Sakrohar",
+      "location": "Sakrohar",
+      "contract_value": 60666,
+      "start_date": "2026-06-30",
+      "expected_completion": "2026-07-10",
+      "actual_completion": "2026-07-10",
+      "status": "Completed",
+      "notes": null
+    },
+    {
+      "site_name": "Abhinandan Khapur",
+      "client_name": "Abhinandan Khapur",
+      "location": "Khapur",
+      "contract_value": 26000,
+      "start_date": "2026-06-30",
+      "expected_completion": "2026-07-10",
+      "actual_completion": "2026-07-10",
+      "status": "Completed",
+      "notes": null
+    },
+    {
+      "site_name": "Jiromile",
+      "client_name": "Jiromile",
+      "location": "Jiromile",
+      "contract_value": 58000,
+      "start_date": "2026-07-03",
+      "expected_completion": "2026-06-20",
+      "actual_completion": "2026-06-20",
+      "status": "Completed",
+      "notes": null
+    },
+    {
+      "site_name": "Pavan Sah",
+      "client_name": "Pavan Sah",
+      "location": "Kurhabasa",
+      "contract_value": 300,
+      "start_date": "2026-07-04",
+      "expected_completion": "2026-07-04",
+      "actual_completion": "2026-07-04",
+      "status": "Completed",
+      "notes": null
+    },
+    {
+      "site_name": "Lalan Singh",
+      "client_name": "Lalan Singh",
+      "location": "Shiv Nagar",
+      "contract_value": 65854,
+      "start_date": "2026-08-08",
+      "expected_completion": "2026-08-27",
+      "actual_completion": "2026-08-27",
+      "status": "Completed",
+      "notes": null
+    },
+    {
+      "site_name": "Mukun Sharma",
+      "client_name": "Mukun Sharma",
+      "location": "Shiv Nagar",
+      "contract_value": 63500,
+      "start_date": "2026-08-09",
+      "expected_completion": "2026-09-07",
+      "actual_completion": "2026-09-07",
+      "status": "Completed",
+      "notes": null
+    },
+    {
+      "site_name": "Rajkishor Gupta",
+      "client_name": "Rajkishor Gupta",
+      "location": "Beldaur",
+      "contract_value": 16100,
+      "start_date": "2026-09-13",
+      "expected_completion": "2026-09-16",
+      "actual_completion": "2026-09-18",
+      "status": "Completed",
+      "notes": null
+    },
+    {
+      "site_name": "Kopa Mandir",
+      "client_name": "Sanoj Singh",
+      "location": "Kopa",
+      "contract_value": 135828,
+      "start_date": "2026-10-03",
+      "expected_completion": "2026-10-15",
+      "actual_completion": "2026-10-16",
+      "status": "Completed",
+      "notes": null
+    },
+    {
+      "site_name": "Sanjay Master",
+      "client_name": "Sanjay Singh",
+      "location": "Kopa",
+      "contract_value": 0,
+      "start_date": "2026-11-12",
+      "expected_completion": null,
+      "actual_completion": null,
+      "status": "Ongoing",
+      "notes": null
+    }
+  ],
+  "receipts": [
+    {
+      "date": "2026-05-24",
+      "site_name": "Kapil Dev Sah",
+      "amount": 4500,
+      "payment_mode": "Cash",
+      "received_by": "Manager",
+      "reference_no": null,
+      "notes": null
+    },
+    {
+      "date": "2026-05-24",
+      "site_name": "Uday Sah",
+      "amount": 15000,
+      "payment_mode": "Cash",
+      "received_by": "Manager",
+      "reference_no": null,
+      "notes": null
+    },
+    {
+      "date": "2026-06-01",
+      "site_name": "Uday Sah",
+      "amount": 6000,
+      "payment_mode": "Cash",
+      "received_by": "Manager",
+      "reference_no": null,
+      "notes": null
+    },
+    {
+      "date": "2026-06-30",
+      "site_name": "Sanjit Kurhabasa",
+      "amount": 2400,
+      "payment_mode": "Cash",
+      "received_by": "Manager",
+      "reference_no": null,
+      "notes": null
+    },
+    {
+      "date": "2026-07-01",
+      "site_name": "Kheli Sah",
+      "amount": 250,
+      "payment_mode": "Cash",
+      "received_by": "Manager",
+      "reference_no": null,
+      "notes": null
+    },
+    {
+      "date": "2026-06-30",
+      "site_name": "Akhilesh Sakrohar",
+      "amount": 55666,
+      "payment_mode": "Cash",
+      "received_by": "Manager",
+      "reference_no": null,
+      "notes": null
+    },
+    {
+      "date": "2026-06-30",
+      "site_name": "Abhinandan Khapur",
+      "amount": 26000,
+      "payment_mode": "Cash",
+      "received_by": "Manager",
+      "reference_no": null,
+      "notes": null
+    },
+    {
+      "date": "2026-07-01",
+      "site_name": "Pavan Sah",
+      "amount": 300,
+      "payment_mode": "Cash",
+      "received_by": "Manager",
+      "reference_no": null,
+      "notes": null
+    },
+    {
+      "date": "2026-07-03",
+      "site_name": "Jiromile",
+      "amount": 58000,
+      "payment_mode": "Cash",
+      "received_by": "Manager",
+      "reference_no": null,
+      "notes": null
+    },
+    {
+      "date": "2026-06-30",
+      "site_name": "Kapil Dev Sah",
+      "amount": 100,
+      "payment_mode": "Cash",
+      "received_by": "Manager",
+      "reference_no": null,
+      "notes": null
+    },
+    {
+      "date": "2026-06-30",
+      "site_name": "Kapil Dev Sah",
+      "amount": 680,
+      "payment_mode": "Cash",
+      "received_by": "Manager",
+      "reference_no": null,
+      "notes": null
+    },
+    {
+      "date": "2026-09-09",
+      "site_name": "Lalan Singh",
+      "amount": 60400,
+      "payment_mode": "UPI",
+      "received_by": "Manager",
+      "reference_no": null,
+      "notes": null
+    },
+    {
+      "date": "2026-09-09",
+      "site_name": "Mukun Sharma",
+      "amount": 63500,
+      "payment_mode": "Cash",
+      "received_by": "Manager",
+      "reference_no": null,
+      "notes": null
+    },
+    {
+      "date": "2026-09-14",
+      "site_name": "Rajkishor Gupta",
+      "amount": 8000,
+      "payment_mode": "Cash",
+      "received_by": "Manager",
+      "reference_no": null,
+      "notes": null
+    },
+    {
+      "date": "2026-09-17",
+      "site_name": "Rajkishor Gupta",
+      "amount": 1000,
+      "payment_mode": "Cash",
+      "received_by": "Manager",
+      "reference_no": null,
+      "notes": null
+    },
+    {
+      "date": "2026-10-02",
+      "site_name": "Rajkishor Gupta",
+      "amount": 4000,
+      "payment_mode": "Cash",
+      "received_by": "Manager",
+      "reference_no": null,
+      "notes": null
+    },
+    {
+      "date": "2026-10-02",
+      "site_name": "Kopa Mandir",
+      "amount": 10000,
+      "payment_mode": "Cash",
+      "received_by": "Manager",
+      "reference_no": null,
+      "notes": null
+    },
+    {
+      "date": "2026-10-07",
+      "site_name": "Kopa Mandir",
+      "amount": 10000,
+      "payment_mode": "Cash",
+      "received_by": "Manager",
+      "reference_no": null,
+      "notes": null
+    },
+    {
+      "date": "2026-10-10",
+      "site_name": "Rajkishor Gupta",
+      "amount": 1000,
+      "payment_mode": "Cash",
+      "received_by": "Manager",
+      "reference_no": null,
+      "notes": null
+    },
+    {
+      "date": "2026-10-11",
+      "site_name": "Kopa Mandir",
+      "amount": 30000,
+      "payment_mode": "Cash",
+      "received_by": "Manager",
+      "reference_no": null,
+      "notes": null
+    },
+    {
+      "date": "2026-10-14",
+      "site_name": "Kopa Mandir",
+      "amount": 30000,
+      "payment_mode": "UPI",
+      "received_by": "Investor",
+      "reference_no": null,
+      "notes": null
+    },
+    {
+      "date": "2026-10-17",
+      "site_name": "Rajkishor Gupta",
+      "amount": 5000,
+      "payment_mode": "Cash",
+      "received_by": "Manager",
+      "reference_no": null,
+      "notes": null
+    },
+    {
+      "date": "2026-10-18",
+      "site_name": "Kopa Mandir",
+      "amount": 15000,
+      "payment_mode": "Cash",
+      "received_by": "Manager",
+      "reference_no": null,
+      "notes": null
+    },
+    {
+      "date": "2026-10-22",
+      "site_name": "Kopa Mandir",
+      "amount": 20000,
+      "payment_mode": "Cash",
+      "received_by": "Manager",
+      "reference_no": null,
+      "notes": null
+    },
+    {
+      "date": "2026-11-12",
+      "site_name": "Kopa Mandir",
+      "amount": 10000,
+      "payment_mode": "Cash",
+      "received_by": "Manager",
+      "reference_no": null,
+      "notes": null
+    },
+    {
+      "date": "2026-10-29",
+      "site_name": "Sanjay Master",
+      "amount": 3100,
+      "payment_mode": "UPI",
+      "received_by": "Manager",
+      "reference_no": null,
+      "notes": null
+    },
+    {
+      "date": "2026-11-06",
+      "site_name": "Sanjay Master",
+      "amount": 13000,
+      "payment_mode": "Cash",
+      "received_by": "Manager",
+      "reference_no": null,
+      "notes": null
+    },
+    {
+      "date": "2026-11-17",
+      "site_name": "Sanjay Master",
+      "amount": 1000,
+      "payment_mode": "Cash",
+      "received_by": "Manager",
+      "reference_no": null,
+      "notes": null
+    },
+    {
+      "date": "2026-11-24",
+      "site_name": "Sanjay Master",
+      "amount": 12000,
+      "payment_mode": "Cash",
+      "received_by": "Manager",
+      "reference_no": null,
+      "notes": null
+    },
+    {
+      "date": "2026-11-26",
+      "site_name": "Sanjay Master",
+      "amount": 20000,
+      "payment_mode": "UPI",
+      "received_by": "Manager",
+      "reference_no": null,
+      "notes": null
+    }
+  ],
+  "expenses": [
+    {
+      "date": "2026-05-05",
+      "site_name": null,
+      "category": "Equipment Purchase",
+      "description": "Machines",
+      "amount": 22000,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-05-07",
+      "site_name": null,
+      "category": "Shuttering Material - Purchase",
+      "description": "Plywood (50 nos @ Rs.1,750) and 5M measuring tape (2 nos @ Rs.125)",
+      "amount": 88050,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-05-07",
+      "site_name": null,
+      "category": "Shuttering Material - Purchase",
+      "description": "Pipes and Juck",
+      "amount": 173900,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "RENOVAZ INFRA PRIVATE LIMITED",
+      "notes": null
+    },
+    {
+      "date": "2026-05-07",
+      "site_name": null,
+      "category": "Shuttering Material - Purchase",
+      "description": "Advance for trees",
+      "amount": 2000,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-05-07",
+      "site_name": null,
+      "category": "Fuel & Diesel",
+      "description": "Petrol",
+      "amount": 1000,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-05-07",
+      "site_name": null,
+      "category": "Shuttering Material - Purchase",
+      "description": "Bari (10mm, 8mm, 12mm), Sahul",
+      "amount": 750,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-05-07",
+      "site_name": "Kapil Dev Sah",
+      "category": "Site Food & Misc",
+      "description": "Travel and food for Rana and Rambol",
+      "amount": 1370,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-05-07",
+      "site_name": null,
+      "category": "Transport & Loading",
+      "description": "Plywood transportation",
+      "amount": 2500,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-05-07",
+      "site_name": null,
+      "category": "Shuttering Material - Purchase",
+      "description": "Wood amount for 4 trees",
+      "amount": 8000,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-05-07",
+      "site_name": null,
+      "category": "Shuttering Material - Purchase",
+      "description": "Advance for trees",
+      "amount": 1000,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-05-07",
+      "site_name": null,
+      "category": "Shuttering Material - Purchase",
+      "description": "Advance for trees",
+      "amount": 1000,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-05-07",
+      "site_name": null,
+      "category": "Site Food & Misc",
+      "description": "Breakfast and coldrink while trees cutting",
+      "amount": 400,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-05-08",
+      "site_name": null,
+      "category": "Labour Wages",
+      "description": "Working charges for 2 days, 7th and 8th May",
+      "amount": 1200,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Rana",
+      "notes": null
+    },
+    {
+      "date": "2026-05-08",
+      "site_name": null,
+      "category": "Labour Wages",
+      "description": "Working charges for 1 day, 8th May",
+      "amount": 600,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Fudin",
+      "notes": null
+    },
+    {
+      "date": "2026-05-08",
+      "site_name": null,
+      "category": "Equipment Maintenance & Repair",
+      "description": "Wood cutting machine rent (Rs.1,000) and 2 labour charges (Rs.500)",
+      "amount": 2200,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-05-09",
+      "site_name": null,
+      "category": "Office & Admin",
+      "description": "Register and books",
+      "amount": 140,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-05-09",
+      "site_name": null,
+      "category": "Site Food & Misc",
+      "description": "Coldrink",
+      "amount": 110,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-05-09",
+      "site_name": null,
+      "category": "Labour Wages",
+      "description": "Wood cutting expenses",
+      "amount": 3500,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-05-09",
+      "site_name": null,
+      "category": "Transport & Loading",
+      "description": "Tractor charges for wood transportation",
+      "amount": 1900,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-05-10",
+      "site_name": null,
+      "category": "Transport & Loading",
+      "description": "Transportation for pipes and jack",
+      "amount": 6000,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-05-10",
+      "site_name": null,
+      "category": "Equipment Maintenance & Repair",
+      "description": "Switch board and wire",
+      "amount": 1620,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-05-10",
+      "site_name": null,
+      "category": "Other",
+      "description": "Handpump and pipes",
+      "amount": 3796,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-05-10",
+      "site_name": null,
+      "category": "Shuttering Material - Purchase",
+      "description": "Paint and primer",
+      "amount": 2140,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-05-10",
+      "site_name": null,
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 1000,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Rana",
+      "notes": null
+    },
+    {
+      "date": "2026-05-10",
+      "site_name": null,
+      "category": "Shuttering Material - Purchase",
+      "description": "Thinner (7 bottles @ Rs.65)",
+      "amount": 455,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-05-11",
+      "site_name": null,
+      "category": "Shuttering Material - Purchase",
+      "description": "Purchased bamboo (30 nos @ Rs.140)",
+      "amount": 4200,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-05-11",
+      "site_name": null,
+      "category": "Transport & Loading",
+      "description": "Bamboo transportation",
+      "amount": 60,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-05-12",
+      "site_name": null,
+      "category": "Site Food & Misc",
+      "description": "Breakfast and coldrink while trees cutting",
+      "amount": 225,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-05-12",
+      "site_name": null,
+      "category": "Shuttering Material - Purchase",
+      "description": "Purchased trees (1 no @ Rs.3,200)",
+      "amount": 2200,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-05-12",
+      "site_name": null,
+      "category": "Shuttering Material - Purchase",
+      "description": "Purchased trees (2 nos @ Rs.3,000)",
+      "amount": 5000,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-05-12",
+      "site_name": null,
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 500,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Rana",
+      "notes": null
+    },
+    {
+      "date": "2026-05-13",
+      "site_name": null,
+      "category": "Site Food & Misc",
+      "description": "Snacks and gutkha",
+      "amount": 45,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-05-13",
+      "site_name": null,
+      "category": "Labour Wages",
+      "description": "Wood cutting expenses (58 ft @ Rs.39.65)",
+      "amount": 2300,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-05-13",
+      "site_name": null,
+      "category": "Transport & Loading",
+      "description": "Tractor charges for wood transportation",
+      "amount": 1800,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-05-14",
+      "site_name": null,
+      "category": "Shuttering Material - Purchase",
+      "description": "Bari making charges (2 nos @ Rs.360)",
+      "amount": 720,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-05-14",
+      "site_name": null,
+      "category": "Shuttering Material - Purchase",
+      "description": "Tarpaulin (4.2 kg @ Rs.142.85)",
+      "amount": 600,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-05-14",
+      "site_name": null,
+      "category": "Shuttering Material - Purchase",
+      "description": "Rope (500g @ Rs.100)",
+      "amount": 100,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-05-14",
+      "site_name": null,
+      "category": "Other",
+      "description": "Handpump installation and prasad",
+      "amount": 1450,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-05-18",
+      "site_name": null,
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 3000,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Rana",
+      "notes": null
+    },
+    {
+      "date": "2026-05-19",
+      "site_name": null,
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 1430,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Rana",
+      "notes": null
+    },
+    {
+      "date": "2026-05-19",
+      "site_name": null,
+      "category": "Transport & Loading",
+      "description": "Thela",
+      "amount": 150,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-05-25",
+      "site_name": null,
+      "category": "Labour Wages",
+      "description": "Working charges for 11 days, minus advance (11x600=6,600-6,780)",
+      "amount": 530,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Rana",
+      "notes": null
+    },
+    {
+      "date": "2026-05-25",
+      "site_name": null,
+      "category": "Labour Wages",
+      "description": "Working charges for 3 days (3x550=1,650)",
+      "amount": 1650,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Ratan Sah",
+      "notes": null
+    },
+    {
+      "date": "2026-05-25",
+      "site_name": null,
+      "category": "Labour Wages",
+      "description": "Working charges for 11 days (11x600=6,600)",
+      "amount": 6600,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Fudin",
+      "notes": null
+    },
+    {
+      "date": "2026-05-27",
+      "site_name": null,
+      "category": "Equipment Maintenance & Repair",
+      "description": "Miller charges for concrete purpose",
+      "amount": 6500,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-06-04",
+      "site_name": null,
+      "category": "Transport & Loading",
+      "description": "Thela",
+      "amount": 300,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-06-04",
+      "site_name": null,
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 1000,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Rana",
+      "notes": null
+    },
+    {
+      "date": "2026-06-04",
+      "site_name": null,
+      "category": "Labour Wages",
+      "description": "Working for 1 day",
+      "amount": 500,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Sajit",
+      "notes": null
+    },
+    {
+      "date": "2026-06-04",
+      "site_name": null,
+      "category": "Other",
+      "description": "Water filter",
+      "amount": 280,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-06-08",
+      "site_name": null,
+      "category": "Shuttering Material - Purchase",
+      "description": "Bamboo (50 nos @ Rs.110)",
+      "amount": 5500,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-06-11",
+      "site_name": null,
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 2000,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Rana",
+      "notes": null
+    },
+    {
+      "date": "2026-06-24",
+      "site_name": null,
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 1000,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Fudin",
+      "notes": null
+    },
+    {
+      "date": "2026-06-26",
+      "site_name": null,
+      "category": "Transport & Loading",
+      "description": "Tractor charges for shuttering materials to Khapur",
+      "amount": 1800,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-06-28",
+      "site_name": null,
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 500,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Rana",
+      "notes": null
+    },
+    {
+      "date": "2026-06-30",
+      "site_name": null,
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 2000,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Rana",
+      "notes": null
+    },
+    {
+      "date": "2026-06-30",
+      "site_name": null,
+      "category": "Labour Wages",
+      "description": "Labour advance",
+      "amount": 1000,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Ajad",
+      "notes": null
+    },
+    {
+      "date": "2026-06-30",
+      "site_name": null,
+      "category": "Fuel & Diesel",
+      "description": "Petrol",
+      "amount": 1200,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-07-01",
+      "site_name": null,
+      "category": "Equipment Maintenance & Repair",
+      "description": "Miller charges for concrete purpose",
+      "amount": 5000,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-07-02",
+      "site_name": null,
+      "category": "Labour Wages",
+      "description": "3 days work @ Rs.600",
+      "amount": 1800,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Awadhesh",
+      "notes": null
+    },
+    {
+      "date": "2026-07-05",
+      "site_name": null,
+      "category": "Shuttering Material - Purchase",
+      "description": "Purchased 3.3 ton wood @ Rs.800 (quoted total Rs.26,400, partial payment)",
+      "amount": 15000,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-07-05",
+      "site_name": null,
+      "category": "Labour Wages",
+      "description": "Wood cutting expenses",
+      "amount": 4500,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-07-05",
+      "site_name": null,
+      "category": "Labour Wages",
+      "description": "Wood cutting expenses",
+      "amount": 400,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-07-06",
+      "site_name": null,
+      "category": "Shuttering Material - Purchase",
+      "description": "Material/rental payment",
+      "amount": 154000,
+      "payment_mode": "Cash",
+      "paid_by": "Investor",
+      "vendor_labour_name": "RENOVAZ INFRA PRIVATE LIMITED",
+      "notes": null
+    },
+    {
+      "date": "2026-07-06",
+      "site_name": null,
+      "category": "Transport & Loading",
+      "description": "Transportation for pipes and jack",
+      "amount": 6000,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-07-07",
+      "site_name": null,
+      "category": "Site Food & Misc",
+      "description": "Snacks and gutkha",
+      "amount": 170,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-07-08",
+      "site_name": null,
+      "category": "Shuttering Material - Purchase",
+      "description": "Purchased plywood (35 nos @ Rs.1,750)",
+      "amount": 61200,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-07-08",
+      "site_name": null,
+      "category": "Transport & Loading",
+      "description": "Transportation for pipes and jack",
+      "amount": 1700,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-07-08",
+      "site_name": null,
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 500,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Fudin",
+      "notes": null
+    },
+    {
+      "date": "2026-07-09",
+      "site_name": null,
+      "category": "Fuel & Diesel",
+      "description": "Petrol",
+      "amount": 1300,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-07-09",
+      "site_name": null,
+      "category": "Site Food & Misc",
+      "description": "Snacks and gutkha",
+      "amount": 150,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-07-09",
+      "site_name": null,
+      "category": "Shuttering Material - Purchase",
+      "description": "Reti (sand)",
+      "amount": 50,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-07-09",
+      "site_name": null,
+      "category": "Labour Wages",
+      "description": "Working till 08 July",
+      "amount": 2750,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Ajad",
+      "notes": null
+    },
+    {
+      "date": "2026-07-09",
+      "site_name": null,
+      "category": "Labour Wages",
+      "description": "Working till 08 July",
+      "amount": 7500,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Fudin",
+      "notes": null
+    },
+    {
+      "date": "2026-07-09",
+      "site_name": null,
+      "category": "Labour Wages",
+      "description": "Working till 08 July",
+      "amount": 600,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Awadhesh",
+      "notes": null
+    },
+    {
+      "date": "2026-07-09",
+      "site_name": null,
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 200,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Rana",
+      "notes": null
+    },
+    {
+      "date": "2026-07-09",
+      "site_name": null,
+      "category": "Site Food & Misc",
+      "description": "Snacks and gutkha",
+      "amount": 70,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Rana",
+      "notes": null
+    },
+    {
+      "date": "2026-07-11",
+      "site_name": null,
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 2760,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-07-11",
+      "site_name": null,
+      "category": "Site Food & Misc",
+      "description": "Snacks and gutkha",
+      "amount": 50,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-07-11",
+      "site_name": null,
+      "category": "Shuttering Material - Purchase",
+      "description": "Purchased 3.3 ton wood @ Rs.800 (quoted total Rs.26,400, partial payment)",
+      "amount": 11200,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-07-12",
+      "site_name": "Jiromile",
+      "category": "Labour Wages",
+      "description": "Advance for Petrol",
+      "amount": 500,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Rana",
+      "notes": null
+    },
+    {
+      "date": "2026-07-13",
+      "site_name": "Jiromile",
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 1000,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Awadhesh",
+      "notes": null
+    },
+    {
+      "date": "2026-07-15",
+      "site_name": "Jiromile",
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 100,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Awadhesh",
+      "notes": null
+    },
+    {
+      "date": "2026-07-15",
+      "site_name": "Jiromile",
+      "category": "Labour Wages",
+      "description": "Advance for Petrol",
+      "amount": 200,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Rana",
+      "notes": null
+    },
+    {
+      "date": "2026-07-15",
+      "site_name": "Jiromile",
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 6000,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Rudal",
+      "notes": null
+    },
+    {
+      "date": "2026-07-20",
+      "site_name": "Jiromile",
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 5000,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Rana",
+      "notes": null
+    },
+    {
+      "date": "2026-07-21",
+      "site_name": "Jiromile",
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 200,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Awadhesh",
+      "notes": null
+    },
+    {
+      "date": "2026-07-22",
+      "site_name": "Jiromile",
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 7800,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Fudin",
+      "notes": null
+    },
+    {
+      "date": "2026-07-22",
+      "site_name": "Jiromile",
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 1500,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Baudhu Sah",
+      "notes": null
+    },
+    {
+      "date": "2026-07-23",
+      "site_name": "Jiromile",
+      "category": "Labour Wages",
+      "description": "Advance for Petrol",
+      "amount": 200,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Rana",
+      "notes": null
+    },
+    {
+      "date": "2026-07-23",
+      "site_name": "Jiromile",
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 50,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Awadhesh",
+      "notes": null
+    },
+    {
+      "date": "2026-07-23",
+      "site_name": "Jiromile",
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 500,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Ajad",
+      "notes": null
+    },
+    {
+      "date": "2026-07-23",
+      "site_name": "Jiromile",
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 2000,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Dheeraj",
+      "notes": null
+    },
+    {
+      "date": "2026-07-25",
+      "site_name": "Jiromile",
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 100,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Awadhesh",
+      "notes": null
+    },
+    {
+      "date": "2026-07-30",
+      "site_name": "Jiromile",
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 1500,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Rana",
+      "notes": null
+    },
+    {
+      "date": "2026-07-31",
+      "site_name": "Jiromile",
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 2250,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Ajad",
+      "notes": null
+    },
+    {
+      "date": "2026-08-05",
+      "site_name": "Jiromile",
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 1000,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Fudin",
+      "notes": null
+    },
+    {
+      "date": "2026-08-05",
+      "site_name": "Jiromile",
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 500,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Awadhesh",
+      "notes": null
+    },
+    {
+      "date": "2026-08-05",
+      "site_name": "Jiromile",
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 1500,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Rana",
+      "notes": null
+    },
+    {
+      "date": "2026-08-05",
+      "site_name": "Mukun Sharma",
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 1500,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Ajad",
+      "notes": null
+    },
+    {
+      "date": "2026-08-06",
+      "site_name": "Jiromile",
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 1000,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Awadhesh",
+      "notes": null
+    },
+    {
+      "date": "2026-08-07",
+      "site_name": "Jiromile",
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 1500,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Rana",
+      "notes": null
+    },
+    {
+      "date": "2026-08-09",
+      "site_name": "Lalan Singh",
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 200,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Rana",
+      "notes": null
+    },
+    {
+      "date": "2026-08-15",
+      "site_name": "Lalan Singh",
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 2000,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Awadhesh",
+      "notes": null
+    },
+    {
+      "date": "2026-08-16",
+      "site_name": "Lalan Singh",
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 3140,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Rana",
+      "notes": null
+    },
+    {
+      "date": "2026-08-17",
+      "site_name": "Lalan Singh",
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 1000,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Awadhesh",
+      "notes": null
+    },
+    {
+      "date": "2026-08-17",
+      "site_name": "Lalan Singh",
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 1000,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Ajad",
+      "notes": null
+    },
+    {
+      "date": "2026-08-20",
+      "site_name": "Lalan Singh",
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 650,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Fudin",
+      "notes": null
+    },
+    {
+      "date": "2026-08-21",
+      "site_name": "Lalan Singh",
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 500,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Rana",
+      "notes": null
+    },
+    {
+      "date": "2026-08-23",
+      "site_name": "Lalan Singh",
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 1000,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Rana",
+      "notes": null
+    },
+    {
+      "date": "2026-08-17",
+      "site_name": "Lalan Singh",
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 4000,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Ajad",
+      "notes": null
+    },
+    {
+      "date": "2026-08-25",
+      "site_name": "Lalan Singh",
+      "category": "Labour Wages",
+      "description": "Advance for Petrol",
+      "amount": 100,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Rana",
+      "notes": null
+    },
+    {
+      "date": "2026-08-28",
+      "site_name": "Lalan Singh",
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 1000,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Rana",
+      "notes": null
+    },
+    {
+      "date": "2026-08-30",
+      "site_name": "Lalan Singh",
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 5000,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Rana",
+      "notes": null
+    },
+    {
+      "date": "2026-09-01",
+      "site_name": "Mukun Sharma",
+      "category": "Site Food & Misc",
+      "description": "Travel and food",
+      "amount": 150,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-09-02",
+      "site_name": "Mukun Sharma",
+      "category": "Site Food & Misc",
+      "description": "Travel and food",
+      "amount": 150,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-09-03",
+      "site_name": "Mukun Sharma",
+      "category": "Site Food & Misc",
+      "description": "Travel and food",
+      "amount": 150,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-09-05",
+      "site_name": "Mukun Sharma",
+      "category": "Site Food & Misc",
+      "description": "Travel and food",
+      "amount": 120,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-09-05",
+      "site_name": "Mukun Sharma",
+      "category": "Site Food & Misc",
+      "description": "Food for Rambol & Atal",
+      "amount": 100,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-09-06",
+      "site_name": "Mukun Sharma",
+      "category": "Site Food & Misc",
+      "description": "Travel and food",
+      "amount": 150,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-08-07",
+      "site_name": "Mukun Sharma",
+      "category": "Labour Wages",
+      "description": "Advance",
+      "amount": 150,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Ranjan",
+      "notes": null
+    },
+    {
+      "date": "2026-09-07",
+      "site_name": "Mukun Sharma",
+      "category": "Site Food & Misc",
+      "description": "Travel and food",
+      "amount": 210,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-09-08",
+      "site_name": "Mukun Sharma",
+      "category": "Fuel & Diesel",
+      "description": "Petrol Apache",
+      "amount": 1240,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-09-10",
+      "site_name": "Mukun Sharma",
+      "category": "Equipment Maintenance & Repair",
+      "description": "Cutting Blade",
+      "amount": 220,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-09-10",
+      "site_name": "Mukun Sharma",
+      "category": "Equipment Maintenance & Repair",
+      "description": "Socket Plug",
+      "amount": 30,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-09-10",
+      "site_name": "Mukun Sharma",
+      "category": "Labour Wages",
+      "description": "Working till 08 Sept",
+      "amount": 11665,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Awadhesh",
+      "notes": null
+    },
+    {
+      "date": "2026-09-10",
+      "site_name": "Mukun Sharma",
+      "category": "Labour Wages",
+      "description": "Working till 08 Sept",
+      "amount": 12905,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Fudin",
+      "notes": null
+    },
+    {
+      "date": "2026-09-10",
+      "site_name": "Mukun Sharma",
+      "category": "Labour Wages",
+      "description": "Working till 08 Sept",
+      "amount": 8000,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Fudin",
+      "notes": null
+    },
+    {
+      "date": "2026-09-10",
+      "site_name": "Mukun Sharma",
+      "category": "Labour Wages",
+      "description": "Working till 08 Sept",
+      "amount": 2500,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Dheeraj",
+      "notes": null
+    },
+    {
+      "date": "2026-09-10",
+      "site_name": "Mukun Sharma",
+      "category": "Labour Wages",
+      "description": "Working till 08 Sept",
+      "amount": 400,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Ranjan",
+      "notes": null
+    },
+    {
+      "date": "2026-09-13",
+      "site_name": "Lalan Singh",
+      "category": "Transport & Loading",
+      "description": "Shuttering Material transportation from Lalan Singh",
+      "amount": 1300,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-09-13",
+      "site_name": "Lalan Singh",
+      "category": "Labour Wages",
+      "description": "Working till 08 Sept",
+      "amount": 24000,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": "Nitish Kumar",
+      "notes": null
+    },
+    {
+      "date": "2026-09-17",
+      "site_name": "Lalan Singh",
+      "category": "Site Food & Misc",
+      "description": "Lunch at Lalan Singh While Removing Shuttering",
+      "amount": 200,
+      "payment_mode": "Cash",
+      "paid_by": "Investor",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-09-18",
+      "site_name": "Lalan Singh",
+      "category": "Fuel & Diesel",
+      "description": "Petrol Apache",
+      "amount": 1200,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-09-20",
+      "site_name": "Lalan Singh",
+      "category": "Transport & Loading",
+      "description": "Shuttering Material transportation from Lalan Singh",
+      "amount": 1800,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-09-21",
+      "site_name": "Mukun Sharma",
+      "category": "Site Food & Misc",
+      "description": "Lunch at Lalan Singh While Removing Shuttering",
+      "amount": 240,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-09-22",
+      "site_name": "Mukun Sharma",
+      "category": "Site Food & Misc",
+      "description": "Lunch at Lalan Singh While Removing Shuttering",
+      "amount": 240,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-09-22",
+      "site_name": "Mukun Sharma",
+      "category": "Transport & Loading",
+      "description": "Shuttering Material transportation from Lalan Singh",
+      "amount": 1700,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-10-01",
+      "site_name": "Kopa Mandir",
+      "category": "Fuel & Diesel",
+      "description": "Petrol Rana bike during site inspection",
+      "amount": 50,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-10-02",
+      "site_name": "Kopa Mandir",
+      "category": "Fuel & Diesel",
+      "description": "Petrol Apache",
+      "amount": 1300,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-10-02",
+      "site_name": "Kopa Mandir",
+      "category": "Office & Admin",
+      "description": "Recharge 7618740846",
+      "amount": 979,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-10-04",
+      "site_name": "Kopa Mandir",
+      "category": "Transport & Loading",
+      "description": "Shuttering Material transportation to Kopa (3Trip)",
+      "amount": 5100,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-10-07",
+      "site_name": "Kopa Mandir",
+      "category": "Shuttering Material - Purchase",
+      "description": "Purchased Bamboo (54No's @ 150Rs/-)",
+      "amount": 8100,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-10-07",
+      "site_name": "Kopa Mandir",
+      "category": "Transport & Loading",
+      "description": "Bamboo Transportation to Kopa",
+      "amount": 1200,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-10-07",
+      "site_name": "Kopa Mandir",
+      "category": "Labour Wages",
+      "description": "Bamboo Cutting",
+      "amount": 1250,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-10-11",
+      "site_name": "Kopa Mandir",
+      "category": "Site Food & Misc",
+      "description": "Rambol lunch",
+      "amount": 70,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-10-12",
+      "site_name": "Kopa Mandir",
+      "category": "Site Food & Misc",
+      "description": "Rambol lunch",
+      "amount": 20,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-10-12",
+      "site_name": "Kopa Mandir",
+      "category": "Shuttering Material - Purchase",
+      "description": "Purchased Plywood (60No's @ 1680Rs/-)",
+      "amount": 25000,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-10-12",
+      "site_name": "Kopa Mandir",
+      "category": "Shuttering Material - Purchase",
+      "description": "Purchased Plywood (60No's @ 1680Rs/-)",
+      "amount": 75800,
+      "payment_mode": "UPI",
+      "paid_by": "Investor",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-10-12",
+      "site_name": "Kopa Mandir",
+      "category": "Transport & Loading",
+      "description": "Plywood transportation from Beldaur to Kopa",
+      "amount": 1500,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-10-12",
+      "site_name": "Kopa Mandir",
+      "category": "Labour Wages",
+      "description": "Bhola Sah working for (3Days @ 500Rs/-)",
+      "amount": 1500,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-10-15",
+      "site_name": "Kopa Mandir",
+      "category": "Labour Wages",
+      "description": "Rashon Sah working from 01-07Sep (6Days)",
+      "amount": 5000,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-11-10",
+      "site_name": "Kopa Mandir",
+      "category": "Site Food & Misc",
+      "description": "Lunch at Kopa Mandin While Removing Shuttering",
+      "amount": 200,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-11-11",
+      "site_name": "Kopa Mandir",
+      "category": "Site Food & Misc",
+      "description": "Lunch at Kopa Mandin While Removing Shuttering",
+      "amount": 200,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-11-11",
+      "site_name": "Kopa Mandir",
+      "category": "Fuel & Diesel",
+      "description": "Petrol Awadhesh",
+      "amount": 200,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-11-13",
+      "site_name": "Kopa Mandir",
+      "category": "Site Food & Misc",
+      "description": "Lunch at Kopa Mandin While Removing Shuttering",
+      "amount": 150,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-11-14",
+      "site_name": "Kopa Mandir",
+      "category": "Fuel & Diesel",
+      "description": "Petrol Awadhesh",
+      "amount": 100,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-11-14",
+      "site_name": "Kopa Mandir",
+      "category": "Site Food & Misc",
+      "description": "Lunch at Kopa Mandin While Removing Shuttering",
+      "amount": 115,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-11-15",
+      "site_name": "Sanjay Master",
+      "category": "Shuttering Material - Purchase",
+      "description": "Shuttering Material transportation from Lalan Singh",
+      "amount": 2400,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-11-18",
+      "site_name": "Sanjay Master",
+      "category": "Fuel & Diesel",
+      "description": "Petrol Apache",
+      "amount": 500,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-11-26",
+      "site_name": "Sanjay Master",
+      "category": "Site Food & Misc",
+      "description": "Petrol Apache",
+      "amount": 120,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-11-26",
+      "site_name": "Sanjay Master",
+      "category": "Fuel & Diesel",
+      "description": "Petrol Apache",
+      "amount": 1300,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    },
+    {
+      "date": "2026-11-26",
+      "site_name": "Sanjay Master",
+      "category": "Fuel & Diesel",
+      "description": "Petrol",
+      "amount": 180,
+      "payment_mode": "Cash",
+      "paid_by": "Manager",
+      "vendor_labour_name": null,
+      "notes": null
+    }
+  ],
+  "loans": [
+    {
+      "loan_id": "L001",
+      "lender": "Sakrohar",
+      "loan_type": "Bank Loan",
+      "amount_taken": 150036,
+      "date_taken": "2026-04-30",
+      "interest_rate": 0,
+      "notes": "EMI of Rs.8,274/month agreed"
+    },
+    {
+      "loan_id": "L002",
+      "lender": "Satish Chemist",
+      "loan_type": "Private Loan",
+      "amount_taken": 16000,
+      "date_taken": "2026-05-05",
+      "interest_rate": 0,
+      "notes": null
+    },
+    {
+      "loan_id": "L003",
+      "lender": "Ravi",
+      "loan_type": "Private Loan",
+      "amount_taken": 10000,
+      "date_taken": "2026-05-05",
+      "interest_rate": 0,
+      "notes": null
+    },
+    {
+      "loan_id": "L004",
+      "lender": "Sudhanshu Cha",
+      "loan_type": "Private Loan",
+      "amount_taken": 25000,
+      "date_taken": "2026-05-05",
+      "interest_rate": 0,
+      "notes": null
+    },
+    {
+      "loan_id": "L005",
+      "lender": "Beldaur Master",
+      "loan_type": "Private Loan",
+      "amount_taken": 150000,
+      "date_taken": "2026-07-05",
+      "interest_rate": 3,
+      "notes": null
+    },
+    {
+      "loan_id": "L006",
+      "lender": "Ranjit Sharma",
+      "loan_type": "Private Loan",
+      "amount_taken": 100000,
+      "date_taken": "2026-07-05",
+      "interest_rate": 4,
+      "notes": null
+    },
+    {
+      "loan_id": "L007",
+      "lender": "Rambharosh",
+      "loan_type": "Private Loan",
+      "amount_taken": 19000,
+      "date_taken": "2026-07-05",
+      "interest_rate": 0,
+      "notes": null
+    },
+    {
+      "loan_id": "L008",
+      "lender": "Santosh",
+      "loan_type": "Private Loan",
+      "amount_taken": 35000,
+      "date_taken": "2026-07-05",
+      "interest_rate": 0,
+      "notes": null
+    },
+    {
+      "loan_id": "L009",
+      "lender": "Vishal Baliya",
+      "loan_type": "Private Loan",
+      "amount_taken": 10000,
+      "date_taken": "2026-07-05",
+      "interest_rate": 0,
+      "notes": null
+    },
+    {
+      "loan_id": "L010",
+      "lender": "Home",
+      "loan_type": "Other",
+      "amount_taken": 100000,
+      "date_taken": "2026-05-05",
+      "interest_rate": 0,
+      "notes": null
+    }
+  ],
+  "loan_repayments": [
+    {
+      "date": "2026-06-03",
+      "loan_id": "L001",
+      "amount_paid": 8274,
+      "paid_by": "Investor",
+      "payment_mode": "UPI",
+      "notes": null
+    },
+    {
+      "date": "2026-06-03",
+      "loan_id": "L002",
+      "amount_paid": 16000,
+      "paid_by": "Investor",
+      "payment_mode": "UPI",
+      "notes": "Closed"
+    },
+    {
+      "date": "2026-07-14",
+      "loan_id": "L004",
+      "amount_paid": 5000,
+      "paid_by": "Investor",
+      "payment_mode": "UPI",
+      "notes": null
+    },
+    {
+      "date": "2026-07-15",
+      "loan_id": "L008",
+      "amount_paid": 35000,
+      "paid_by": "Investor",
+      "payment_mode": "UPI",
+      "notes": "Closed"
+    },
+    {
+      "date": "2026-07-03",
+      "loan_id": "L001",
+      "amount_paid": 8274,
+      "paid_by": "Investor",
+      "payment_mode": "UPI",
+      "notes": null
+    },
+    {
+      "date": "2026-08-03",
+      "loan_id": "L001",
+      "amount_paid": 8274,
+      "paid_by": "Investor",
+      "payment_mode": "UPI",
+      "notes": null
+    },
+    {
+      "date": "2026-09-03",
+      "loan_id": "L001",
+      "amount_paid": 10000,
+      "paid_by": "Investor",
+      "payment_mode": "UPI",
+      "notes": null
+    },
+    {
+      "date": "2026-09-16",
+      "loan_id": "L004",
+      "amount_paid": 6000,
+      "paid_by": "Investor",
+      "payment_mode": "UPI",
+      "notes": null
+    },
+    {
+      "date": "2026-10-06",
+      "loan_id": "L005",
+      "amount_paid": 50000,
+      "paid_by": "Investor",
+      "payment_mode": "UPI",
+      "notes": null
+    },
+    {
+      "date": "2026-10-07",
+      "loan_id": "L001",
+      "amount_paid": 8274,
+      "paid_by": "Investor",
+      "payment_mode": "UPI",
+      "notes": null
+    }
+  ],
+  "partner_ledger": [
+    {
+      "date": "2026-05-05",
+      "partner": "Investor",
+      "transaction_type": "Capital Introduced",
+      "amount": 100000,
+      "payment_mode": "Cash",
+      "notes": "Mummy account"
+    },
+    {
+      "date": "2026-05-05",
+      "partner": "Investor",
+      "transaction_type": "Capital Introduced",
+      "amount": 44950,
+      "payment_mode": "Cash",
+      "notes": "Self"
+    }
+  ],
+  "fund_transfers": [
+    {
+      "date": null,
+      "from_partner": "Investor",
+      "to_partner": "Manager",
+      "amount": 5000,
+      "payment_mode": null,
+      "notes": null
+    }
+  ],
+  "rambol_expenses": [
+    {
+      "date": "2026-04-30",
+      "description": "Sakrohar",
+      "by_whom": null,
+      "receipts": 150036,
+      "expenses": 0,
+      "sort_order": 1
+    },
+    {
+      "date": "2026-05-05",
+      "description": "Satish Chemist",
+      "by_whom": null,
+      "receipts": 16000,
+      "expenses": 0,
+      "sort_order": 2
+    },
+    {
+      "date": "2026-05-05",
+      "description": "Ravi",
+      "by_whom": null,
+      "receipts": 10000,
+      "expenses": 0,
+      "sort_order": 3
+    },
+    {
+      "date": "2026-05-05",
+      "description": "Sudhanshu Cha",
+      "by_whom": null,
+      "receipts": 25000,
+      "expenses": 0,
+      "sort_order": 4
+    },
+    {
+      "date": "2026-05-05",
+      "description": "Home",
+      "by_whom": null,
+      "receipts": 100000,
+      "expenses": 0,
+      "sort_order": 5
+    },
+    {
+      "date": "2026-05-05",
+      "description": "Machines",
+      "by_whom": "Investor",
+      "receipts": 22000,
+      "expenses": 22000,
+      "sort_order": 6
+    },
+    {
+      "date": "2026-05-07",
+      "description": "Plywood (50 nos @ Rs.1,750) and 5M measuring tape (2 nos @ Rs.125)",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 88050,
+      "sort_order": 7
+    },
+    {
+      "date": "2026-05-07",
+      "description": "Pipes and Juck",
+      "by_whom": "Investor",
+      "receipts": 0,
+      "expenses": 173900,
+      "sort_order": 8
+    },
+    {
+      "date": "2026-05-07",
+      "description": "Advance for trees",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 2000,
+      "sort_order": 9
+    },
+    {
+      "date": "2026-05-07",
+      "description": "Petrol",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1000,
+      "sort_order": 10
+    },
+    {
+      "date": "2026-05-07",
+      "description": "Bari (10mm, 8mm, 12mm), Sahul",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 750,
+      "sort_order": 11
+    },
+    {
+      "date": "2026-05-07",
+      "description": "Travel and food for Rana and Rambol",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1370,
+      "sort_order": 12
+    },
+    {
+      "date": "2026-05-07",
+      "description": "Plywood transportation",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 2500,
+      "sort_order": 13
+    },
+    {
+      "date": "2026-05-07",
+      "description": "Wood amount for 4 trees",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 8000,
+      "sort_order": 14
+    },
+    {
+      "date": "2026-05-07",
+      "description": "Advance for trees",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1000,
+      "sort_order": 15
+    },
+    {
+      "date": "2026-05-07",
+      "description": "Advance for trees",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1000,
+      "sort_order": 16
+    },
+    {
+      "date": "2026-05-07",
+      "description": "Breakfast and coldrink while trees cutting",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 400,
+      "sort_order": 17
+    },
+    {
+      "date": "2026-05-08",
+      "description": "Working charges for 2 days, 7th and 8th May",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1200,
+      "sort_order": 18
+    },
+    {
+      "date": "2026-05-08",
+      "description": "Working charges for 1 day, 8th May",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 600,
+      "sort_order": 19
+    },
+    {
+      "date": "2026-05-08",
+      "description": "Wood cutting machine rent (Rs.1,000) and 2 labour charges (Rs.500)",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 2200,
+      "sort_order": 20
+    },
+    {
+      "date": "2026-05-09",
+      "description": "Register and books",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 140,
+      "sort_order": 21
+    },
+    {
+      "date": "2026-05-09",
+      "description": "Coldrink",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 110,
+      "sort_order": 22
+    },
+    {
+      "date": "2026-05-09",
+      "description": "Wood cutting expenses",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 3500,
+      "sort_order": 23
+    },
+    {
+      "date": "2026-05-09",
+      "description": "Tractor charges for wood transportation",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1900,
+      "sort_order": 24
+    },
+    {
+      "date": "2026-05-10",
+      "description": "Transportation for pipes and jack",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 6000,
+      "sort_order": 25
+    },
+    {
+      "date": "2026-05-10",
+      "description": "Switch board and wire",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1620,
+      "sort_order": 26
+    },
+    {
+      "date": "2026-05-10",
+      "description": "Handpump and pipes",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 3796,
+      "sort_order": 27
+    },
+    {
+      "date": "2026-05-10",
+      "description": "Paint and primer",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 2140,
+      "sort_order": 28
+    },
+    {
+      "date": "2026-05-10",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1000,
+      "sort_order": 29
+    },
+    {
+      "date": "2026-05-10",
+      "description": "Thinner (7 bottles @ Rs.65)",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 455,
+      "sort_order": 30
+    },
+    {
+      "date": "2026-05-11",
+      "description": "Purchased bamboo (30 nos @ Rs.140)",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 4200,
+      "sort_order": 31
+    },
+    {
+      "date": "2026-05-11",
+      "description": "Bamboo transportation",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 60,
+      "sort_order": 32
+    },
+    {
+      "date": "2026-05-12",
+      "description": "Breakfast and coldrink while trees cutting",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 225,
+      "sort_order": 33
+    },
+    {
+      "date": "2026-05-12",
+      "description": "Purchased trees (1 no @ Rs.3,200)",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 2200,
+      "sort_order": 34
+    },
+    {
+      "date": "2026-05-12",
+      "description": "Purchased trees (2 nos @ Rs.3,000)",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 5000,
+      "sort_order": 35
+    },
+    {
+      "date": "2026-05-12",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 500,
+      "sort_order": 36
+    },
+    {
+      "date": "2026-05-13",
+      "description": "Snacks and gutkha",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 45,
+      "sort_order": 37
+    },
+    {
+      "date": "2026-05-13",
+      "description": "Wood cutting expenses (58 ft @ Rs.39.65)",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 2300,
+      "sort_order": 38
+    },
+    {
+      "date": "2026-05-13",
+      "description": "Tractor charges for wood transportation",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1800,
+      "sort_order": 39
+    },
+    {
+      "date": "2026-05-14",
+      "description": "Bari making charges (2 nos @ Rs.360)",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 720,
+      "sort_order": 40
+    },
+    {
+      "date": "2026-05-14",
+      "description": "Tarpaulin (4.2 kg @ Rs.142.85)",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 600,
+      "sort_order": 41
+    },
+    {
+      "date": "2026-05-14",
+      "description": "Rope (500g @ Rs.100)",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 100,
+      "sort_order": 42
+    },
+    {
+      "date": "2026-05-14",
+      "description": "Handpump installation and prasad",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1450,
+      "sort_order": 43
+    },
+    {
+      "date": "2026-05-18",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 3000,
+      "sort_order": 44
+    },
+    {
+      "date": "2026-05-19",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1430,
+      "sort_order": 45
+    },
+    {
+      "date": "2026-05-19",
+      "description": "Thela",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 150,
+      "sort_order": 46
+    },
+    {
+      "date": "2026-05-24",
+      "description": "Kapil Dev Sah",
+      "by_whom": "Manager",
+      "receipts": 4500,
+      "expenses": 0,
+      "sort_order": 47
+    },
+    {
+      "date": "2026-05-24",
+      "description": "Uday Sah",
+      "by_whom": "Manager",
+      "receipts": 15000,
+      "expenses": 0,
+      "sort_order": 48
+    },
+    {
+      "date": "2026-05-25",
+      "description": "Working charges for 11 days, minus advance (11x600=6,600-6,780)",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 530,
+      "sort_order": 49
+    },
+    {
+      "date": "2026-05-25",
+      "description": "Working charges for 3 days (3x550=1,650)",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1650,
+      "sort_order": 50
+    },
+    {
+      "date": "2026-05-25",
+      "description": "Working charges for 11 days (11x600=6,600)",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 6600,
+      "sort_order": 51
+    },
+    {
+      "date": "2026-05-27",
+      "description": "Miller charges for concrete purpose",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 6500,
+      "sort_order": 52
+    },
+    {
+      "date": "2026-06-01",
+      "description": "Uday Sah",
+      "by_whom": "Manager",
+      "receipts": 6000,
+      "expenses": 0,
+      "sort_order": 53
+    },
+    {
+      "date": "2026-06-04",
+      "description": "Thela",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 300,
+      "sort_order": 54
+    },
+    {
+      "date": "2026-06-04",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1000,
+      "sort_order": 55
+    },
+    {
+      "date": "2026-06-04",
+      "description": "Working for 1 day",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 500,
+      "sort_order": 56
+    },
+    {
+      "date": "2026-06-04",
+      "description": "Water filter",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 280,
+      "sort_order": 57
+    },
+    {
+      "date": "2026-06-08",
+      "description": "Bamboo (50 nos @ Rs.110)",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 5500,
+      "sort_order": 58
+    },
+    {
+      "date": "2026-06-11",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 2000,
+      "sort_order": 59
+    },
+    {
+      "date": "2026-06-24",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1000,
+      "sort_order": 60
+    },
+    {
+      "date": "2026-06-26",
+      "description": "Tractor charges for shuttering materials to Khapur",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1800,
+      "sort_order": 61
+    },
+    {
+      "date": "2026-06-28",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 500,
+      "sort_order": 62
+    },
+    {
+      "date": "2026-06-30",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 2000,
+      "sort_order": 63
+    },
+    {
+      "date": "2026-06-30",
+      "description": "Labour advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1000,
+      "sort_order": 64
+    },
+    {
+      "date": "2026-06-30",
+      "description": "Petrol",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1200,
+      "sort_order": 65
+    },
+    {
+      "date": "2026-06-30",
+      "description": "Sanjit Kurhabasa",
+      "by_whom": "Manager",
+      "receipts": 2400,
+      "expenses": 0,
+      "sort_order": 66
+    },
+    {
+      "date": "2026-06-30",
+      "description": "Akhilesh Sakrohar",
+      "by_whom": "Manager",
+      "receipts": 55666,
+      "expenses": 0,
+      "sort_order": 67
+    },
+    {
+      "date": "2026-06-30",
+      "description": "Abhinandan Khapur",
+      "by_whom": "Manager",
+      "receipts": 26000,
+      "expenses": 0,
+      "sort_order": 68
+    },
+    {
+      "date": "2026-06-30",
+      "description": "Kapil Dev Sah",
+      "by_whom": "Manager",
+      "receipts": 100,
+      "expenses": 0,
+      "sort_order": 69
+    },
+    {
+      "date": "2026-06-30",
+      "description": "Kapil Dev Sah",
+      "by_whom": "Manager",
+      "receipts": 680,
+      "expenses": 0,
+      "sort_order": 70
+    },
+    {
+      "date": "2026-07-01",
+      "description": "Miller charges for concrete purpose",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 5000,
+      "sort_order": 71
+    },
+    {
+      "date": "2026-07-01",
+      "description": "Kheli Sah",
+      "by_whom": "Manager",
+      "receipts": 250,
+      "expenses": 0,
+      "sort_order": 72
+    },
+    {
+      "date": "2026-07-01",
+      "description": "Pavan Sah",
+      "by_whom": "Manager",
+      "receipts": 300,
+      "expenses": 0,
+      "sort_order": 73
+    },
+    {
+      "date": "2026-07-02",
+      "description": "3 days work @ Rs.600",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1800,
+      "sort_order": 74
+    },
+    {
+      "date": "2026-07-03",
+      "description": "Jiromile",
+      "by_whom": "Manager",
+      "receipts": 58000,
+      "expenses": 0,
+      "sort_order": 75
+    },
+    {
+      "date": "2026-07-05",
+      "description": "Beldaur Master",
+      "by_whom": "Manager",
+      "receipts": 150000,
+      "expenses": 0,
+      "sort_order": 76
+    },
+    {
+      "date": "2026-07-05",
+      "description": "Ranjit Sharma",
+      "by_whom": "Manager",
+      "receipts": 100000,
+      "expenses": 0,
+      "sort_order": 77
+    },
+    {
+      "date": "2026-07-05",
+      "description": "Rambharosh",
+      "by_whom": "Manager",
+      "receipts": 19000,
+      "expenses": 0,
+      "sort_order": 78
+    },
+    {
+      "date": "2026-07-05",
+      "description": "Santosh",
+      "by_whom": "Manager",
+      "receipts": 35000,
+      "expenses": 0,
+      "sort_order": 79
+    },
+    {
+      "date": "2026-07-05",
+      "description": "Vishal Baliya",
+      "by_whom": "Manager",
+      "receipts": 10000,
+      "expenses": 0,
+      "sort_order": 80
+    },
+    {
+      "date": "2026-07-05",
+      "description": "Purchased 3.3 ton wood @ Rs.800 (quoted total Rs.26,400, partial payment)",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 15000,
+      "sort_order": 81
+    },
+    {
+      "date": "2026-07-05",
+      "description": "Wood cutting expenses",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 4500,
+      "sort_order": 82
+    },
+    {
+      "date": "2026-07-05",
+      "description": "Wood cutting expenses",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 400,
+      "sort_order": 83
+    },
+    {
+      "date": "2026-07-06",
+      "description": "Material/rental payment",
+      "by_whom": "Investor",
+      "receipts": 0,
+      "expenses": 154000,
+      "sort_order": 84
+    },
+    {
+      "date": "2026-07-06",
+      "description": "Transportation for pipes and jack",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 6000,
+      "sort_order": 85
+    },
+    {
+      "date": "2026-07-07",
+      "description": "Snacks and gutkha",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 170,
+      "sort_order": 86
+    },
+    {
+      "date": "2026-07-08",
+      "description": "Purchased plywood (35 nos @ Rs.1,750)",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 61200,
+      "sort_order": 87
+    },
+    {
+      "date": "2026-07-08",
+      "description": "Transportation for pipes and jack",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1700,
+      "sort_order": 88
+    },
+    {
+      "date": "2026-07-08",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 500,
+      "sort_order": 89
+    },
+    {
+      "date": "2026-07-09",
+      "description": "Petrol",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1300,
+      "sort_order": 90
+    },
+    {
+      "date": "2026-07-09",
+      "description": "Snacks and gutkha",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 150,
+      "sort_order": 91
+    },
+    {
+      "date": "2026-07-09",
+      "description": "Reti (sand)",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 50,
+      "sort_order": 92
+    },
+    {
+      "date": "2026-07-09",
+      "description": "Working till 08 July",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 2750,
+      "sort_order": 93
+    },
+    {
+      "date": "2026-07-09",
+      "description": "Working till 08 July",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 7500,
+      "sort_order": 94
+    },
+    {
+      "date": "2026-07-09",
+      "description": "Working till 08 July",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 600,
+      "sort_order": 95
+    },
+    {
+      "date": "2026-07-09",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 200,
+      "sort_order": 96
+    },
+    {
+      "date": "2026-07-09",
+      "description": "Snacks and gutkha",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 70,
+      "sort_order": 97
+    },
+    {
+      "date": "2026-07-11",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 2760,
+      "sort_order": 98
+    },
+    {
+      "date": "2026-07-11",
+      "description": "Snacks and gutkha",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 50,
+      "sort_order": 99
+    },
+    {
+      "date": "2026-07-11",
+      "description": "Purchased 3.3 ton wood @ Rs.800 (quoted total Rs.26,400, partial payment)",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 11200,
+      "sort_order": 100
+    },
+    {
+      "date": "2026-07-12",
+      "description": "Advance for Petrol",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 500,
+      "sort_order": 101
+    },
+    {
+      "date": "2026-07-13",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1000,
+      "sort_order": 102
+    },
+    {
+      "date": "2026-07-15",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 100,
+      "sort_order": 103
+    },
+    {
+      "date": "2026-07-15",
+      "description": "Advance for Petrol",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 200,
+      "sort_order": 104
+    },
+    {
+      "date": "2026-07-15",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 6000,
+      "sort_order": 105
+    },
+    {
+      "date": "2026-07-20",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 5000,
+      "sort_order": 106
+    },
+    {
+      "date": "2026-07-21",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 200,
+      "sort_order": 107
+    },
+    {
+      "date": "2026-07-22",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 7800,
+      "sort_order": 108
+    },
+    {
+      "date": "2026-07-22",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1500,
+      "sort_order": 109
+    },
+    {
+      "date": "2026-07-23",
+      "description": "Advance for Petrol",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 200,
+      "sort_order": 110
+    },
+    {
+      "date": "2026-07-23",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 50,
+      "sort_order": 111
+    },
+    {
+      "date": "2026-07-23",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 500,
+      "sort_order": 112
+    },
+    {
+      "date": "2026-07-23",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 2000,
+      "sort_order": 113
+    },
+    {
+      "date": "2026-07-25",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 100,
+      "sort_order": 114
+    },
+    {
+      "date": "2026-07-30",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1500,
+      "sort_order": 115
+    },
+    {
+      "date": "2026-07-31",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 2250,
+      "sort_order": 116
+    },
+    {
+      "date": "2026-08-05",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1000,
+      "sort_order": 117
+    },
+    {
+      "date": "2026-08-05",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 500,
+      "sort_order": 118
+    },
+    {
+      "date": "2026-08-05",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1500,
+      "sort_order": 119
+    },
+    {
+      "date": "2026-08-05",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1500,
+      "sort_order": 120
+    },
+    {
+      "date": "2026-08-06",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1000,
+      "sort_order": 121
+    },
+    {
+      "date": "2026-08-07",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1500,
+      "sort_order": 122
+    },
+    {
+      "date": "2026-08-07",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 150,
+      "sort_order": 123
+    },
+    {
+      "date": "2026-08-09",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 200,
+      "sort_order": 124
+    },
+    {
+      "date": "2026-08-15",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 2000,
+      "sort_order": 125
+    },
+    {
+      "date": "2026-08-16",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 3140,
+      "sort_order": 126
+    },
+    {
+      "date": "2026-08-17",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1000,
+      "sort_order": 127
+    },
+    {
+      "date": "2026-08-17",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1000,
+      "sort_order": 128
+    },
+    {
+      "date": "2026-08-17",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 4000,
+      "sort_order": 129
+    },
+    {
+      "date": "2026-08-20",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 650,
+      "sort_order": 130
+    },
+    {
+      "date": "2026-08-21",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 500,
+      "sort_order": 131
+    },
+    {
+      "date": "2026-08-23",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1000,
+      "sort_order": 132
+    },
+    {
+      "date": "2026-08-25",
+      "description": "Advance for Petrol",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 100,
+      "sort_order": 133
+    },
+    {
+      "date": "2026-08-28",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1000,
+      "sort_order": 134
+    },
+    {
+      "date": "2026-08-30",
+      "description": "Advance",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 5000,
+      "sort_order": 135
+    },
+    {
+      "date": "2026-09-01",
+      "description": "Travel and food",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 150,
+      "sort_order": 136
+    },
+    {
+      "date": "2026-09-02",
+      "description": "Travel and food",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 150,
+      "sort_order": 137
+    },
+    {
+      "date": "2026-09-03",
+      "description": "Travel and food",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 150,
+      "sort_order": 138
+    },
+    {
+      "date": "2026-09-05",
+      "description": "Travel and food",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 120,
+      "sort_order": 139
+    },
+    {
+      "date": "2026-09-05",
+      "description": "Food for Rambol & Atal",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 100,
+      "sort_order": 140
+    },
+    {
+      "date": "2026-09-06",
+      "description": "Travel and food",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 150,
+      "sort_order": 141
+    },
+    {
+      "date": "2026-09-07",
+      "description": "Travel and food",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 210,
+      "sort_order": 142
+    },
+    {
+      "date": "2026-09-08",
+      "description": "Petrol Apache",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1240,
+      "sort_order": 143
+    },
+    {
+      "date": "2026-09-09",
+      "description": "Lalan Singh",
+      "by_whom": "Manager",
+      "receipts": 60400,
+      "expenses": 0,
+      "sort_order": 144
+    },
+    {
+      "date": "2026-09-09",
+      "description": "Mukun Sharma",
+      "by_whom": "Manager",
+      "receipts": 63500,
+      "expenses": 0,
+      "sort_order": 145
+    },
+    {
+      "date": "2026-09-10",
+      "description": "Cutting Blade",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 220,
+      "sort_order": 146
+    },
+    {
+      "date": "2026-09-10",
+      "description": "Socket Plug",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 30,
+      "sort_order": 147
+    },
+    {
+      "date": "2026-09-10",
+      "description": "Working till 08 Sept",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 11665,
+      "sort_order": 148
+    },
+    {
+      "date": "2026-09-10",
+      "description": "Working till 08 Sept",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 12905,
+      "sort_order": 149
+    },
+    {
+      "date": "2026-09-10",
+      "description": "Working till 08 Sept",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 8000,
+      "sort_order": 150
+    },
+    {
+      "date": "2026-09-10",
+      "description": "Working till 08 Sept",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 2500,
+      "sort_order": 151
+    },
+    {
+      "date": "2026-09-10",
+      "description": "Working till 08 Sept",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 400,
+      "sort_order": 152
+    },
+    {
+      "date": "2026-09-13",
+      "description": "Shuttering Material transportation from Lalan Singh",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1300,
+      "sort_order": 153
+    },
+    {
+      "date": "2026-09-13",
+      "description": "Working till 08 Sept",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 24000,
+      "sort_order": 154
+    },
+    {
+      "date": "2026-09-14",
+      "description": "Rajkishor Gupta",
+      "by_whom": "Manager",
+      "receipts": 8000,
+      "expenses": 0,
+      "sort_order": 155
+    },
+    {
+      "date": "2026-09-17",
+      "description": "Lunch at Lalan Singh While Removing Shuttering",
+      "by_whom": "Investor",
+      "receipts": 0,
+      "expenses": 200,
+      "sort_order": 156
+    },
+    {
+      "date": "2026-09-17",
+      "description": "Rajkishor Gupta",
+      "by_whom": "Manager",
+      "receipts": 1000,
+      "expenses": 0,
+      "sort_order": 157
+    },
+    {
+      "date": "2026-09-18",
+      "description": "Petrol Apache",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1200,
+      "sort_order": 158
+    },
+    {
+      "date": "2026-09-20",
+      "description": "Shuttering Material transportation from Lalan Singh",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1800,
+      "sort_order": 159
+    },
+    {
+      "date": "2026-09-21",
+      "description": "Lunch at Lalan Singh While Removing Shuttering",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 240,
+      "sort_order": 160
+    },
+    {
+      "date": "2026-09-22",
+      "description": "Lunch at Lalan Singh While Removing Shuttering",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 240,
+      "sort_order": 161
+    },
+    {
+      "date": "2026-09-22",
+      "description": "Shuttering Material transportation from Lalan Singh",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1700,
+      "sort_order": 162
+    },
+    {
+      "date": "2026-10-01",
+      "description": "Petrol Rana bike during site inspection",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 50,
+      "sort_order": 163
+    },
+    {
+      "date": "2026-10-02",
+      "description": "Petrol Apache",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1300,
+      "sort_order": 164
+    },
+    {
+      "date": "2026-10-02",
+      "description": "Recharge 7618740846",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 979,
+      "sort_order": 165
+    },
+    {
+      "date": "2026-10-02",
+      "description": "Rajkishor Gupta",
+      "by_whom": "Manager",
+      "receipts": 4000,
+      "expenses": 0,
+      "sort_order": 166
+    },
+    {
+      "date": "2026-10-02",
+      "description": "Kopa Mandir",
+      "by_whom": "Manager",
+      "receipts": 10000,
+      "expenses": 0,
+      "sort_order": 167
+    },
+    {
+      "date": "2026-10-04",
+      "description": "Shuttering Material transportation to Kopa (3Trip)",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 5100,
+      "sort_order": 168
+    },
+    {
+      "date": "2026-10-07",
+      "description": "Purchased Bamboo (54No's @ 150Rs/-)",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 8100,
+      "sort_order": 169
+    },
+    {
+      "date": "2026-10-07",
+      "description": "Bamboo Transportation to Kopa",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1200,
+      "sort_order": 170
+    },
+    {
+      "date": "2026-10-07",
+      "description": "Bamboo Cutting",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1250,
+      "sort_order": 171
+    },
+    {
+      "date": "2026-10-07",
+      "description": "Kopa Mandir",
+      "by_whom": "Manager",
+      "receipts": 10000,
+      "expenses": 0,
+      "sort_order": 172
+    },
+    {
+      "date": "2026-10-10",
+      "description": "Rajkishor Gupta",
+      "by_whom": "Manager",
+      "receipts": 1000,
+      "expenses": 0,
+      "sort_order": 173
+    },
+    {
+      "date": "2026-10-11",
+      "description": "Rambol lunch",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 70,
+      "sort_order": 174
+    },
+    {
+      "date": "2026-10-11",
+      "description": "Kopa Mandir",
+      "by_whom": "Manager",
+      "receipts": 30000,
+      "expenses": 0,
+      "sort_order": 175
+    },
+    {
+      "date": "2026-10-12",
+      "description": "Rambol lunch",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 20,
+      "sort_order": 176
+    },
+    {
+      "date": "2026-10-12",
+      "description": "Purchased Plywood (60No's @ 1680Rs/-)",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 25000,
+      "sort_order": 177
+    },
+    {
+      "date": "2026-10-12",
+      "description": "Purchased Plywood (60No's @ 1680Rs/-)",
+      "by_whom": "Investor",
+      "receipts": 0,
+      "expenses": 75800,
+      "sort_order": 178
+    },
+    {
+      "date": "2026-10-12",
+      "description": "Plywood transportation from Beldaur to Kopa",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1500,
+      "sort_order": 179
+    },
+    {
+      "date": "2026-10-12",
+      "description": "Bhola Sah working for (3Days @ 500Rs/-)",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1500,
+      "sort_order": 180
+    },
+    {
+      "date": "2026-10-14",
+      "description": "Kopa Mandir",
+      "by_whom": "Investor",
+      "receipts": 30000,
+      "expenses": 0,
+      "sort_order": 181
+    },
+    {
+      "date": "2026-10-15",
+      "description": "Rashon Sah working from 01-07Sep (6Days)",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 5000,
+      "sort_order": 182
+    },
+    {
+      "date": "2026-10-17",
+      "description": "Rajkishor Gupta",
+      "by_whom": "Manager",
+      "receipts": 5000,
+      "expenses": 0,
+      "sort_order": 183
+    },
+    {
+      "date": "2026-10-18",
+      "description": "Kopa Mandir",
+      "by_whom": "Manager",
+      "receipts": 15000,
+      "expenses": 0,
+      "sort_order": 184
+    },
+    {
+      "date": "2026-10-22",
+      "description": "Kopa Mandir",
+      "by_whom": "Manager",
+      "receipts": 20000,
+      "expenses": 0,
+      "sort_order": 185
+    },
+    {
+      "date": "2026-10-29",
+      "description": "Sanjay Master",
+      "by_whom": "Manager",
+      "receipts": 3100,
+      "expenses": 0,
+      "sort_order": 186
+    },
+    {
+      "date": "2026-11-06",
+      "description": "Sanjay Master",
+      "by_whom": "Manager",
+      "receipts": 13000,
+      "expenses": 0,
+      "sort_order": 187
+    },
+    {
+      "date": "2026-11-10",
+      "description": "Lunch at Kopa Mandir While Removing Shuttering",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 200,
+      "sort_order": 188
+    },
+    {
+      "date": "2026-11-11",
+      "description": "Lunch at Kopa Mandir While Removing Shuttering",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 200,
+      "sort_order": 189
+    },
+    {
+      "date": "2026-11-11",
+      "description": "Petrol Awadhesh",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 200,
+      "sort_order": 190
+    },
+    {
+      "date": "2026-11-12",
+      "description": "Kopa Mandir",
+      "by_whom": "Manager",
+      "receipts": 10000,
+      "expenses": 0,
+      "sort_order": 191
+    },
+    {
+      "date": "2026-11-13",
+      "description": "Lunch at Kopa Mandir While Removing Shuttering",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 150,
+      "sort_order": 192
+    },
+    {
+      "date": "2026-11-14",
+      "description": "Petrol Awadhesh",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 100,
+      "sort_order": 193
+    },
+    {
+      "date": "2026-11-14",
+      "description": "Lunch at Kopa Mandir While Removing Shuttering",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 115,
+      "sort_order": 194
+    },
+    {
+      "date": "2026-11-15",
+      "description": "Shuttering Material transportation from Lalan Singh",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 2400,
+      "sort_order": 195
+    },
+    {
+      "date": "2026-11-17",
+      "description": "Sanjay Master",
+      "by_whom": "Manager",
+      "receipts": 1000,
+      "expenses": 0,
+      "sort_order": 196
+    },
+    {
+      "date": "2026-11-18",
+      "description": "Petrol Apache",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 500,
+      "sort_order": 197
+    },
+    {
+      "date": "2026-11-24",
+      "description": "Sanjay Master",
+      "by_whom": "Manager",
+      "receipts": 12000,
+      "expenses": 0,
+      "sort_order": 198
+    },
+    {
+      "date": "2026-11-26",
+      "description": "Petrol Apache",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 1300,
+      "sort_order": 199
+    },
+    {
+      "date": "2026-11-26",
+      "description": "Petrol",
+      "by_whom": "Manager",
+      "receipts": 0,
+      "expenses": 180,
+      "sort_order": 200
+    },
+    {
+      "date": "2026-11-26",
+      "description": "Sanjay Master",
+      "by_whom": "Manager",
+      "receipts": 20000,
+      "expenses": 0,
+      "sort_order": 201
+    }
+  ],
+  "labour_workers": [
+    {
+      "s_no": 1,
+      "name": "Nitish Kumar",
+      "designation": "Mistri",
+      "daily_rate": 600
+    },
+    {
+      "s_no": 2,
+      "name": "Fudin Sharma",
+      "designation": "Mistri",
+      "daily_rate": 600
+    },
+    {
+      "s_no": 3,
+      "name": "Awadhesh Sah",
+      "designation": "Mistri",
+      "daily_rate": 600
+    },
+    {
+      "s_no": 4,
+      "name": "Rana Sah",
+      "designation": "Mistri",
+      "daily_rate": 600
+    },
+    {
+      "s_no": 5,
+      "name": "Roshan Kumar",
+      "designation": "Helper",
+      "daily_rate": 500
+    },
+    {
+      "s_no": 6,
+      "name": "Ranjan Kumar",
+      "designation": "Helper",
+      "daily_rate": 500
+    },
+    {
+      "s_no": 7,
+      "name": "Dheeraj Kumar",
+      "designation": "Helper",
+      "daily_rate": 500
+    },
+    {
+      "s_no": 8,
+      "name": "Bhola Sah",
+      "designation": "Helper",
+      "daily_rate": 500
+    },
+    {
+      "s_no": 9,
+      "name": "Bablu Bhagat",
+      "designation": "Mistri",
+      "daily_rate": 600
+    },
+    {
+      "s_no": 10,
+      "name": "Mithu Kumar Sah",
+      "designation": "Helper",
+      "daily_rate": 500
+    },
+    {
+      "s_no": 11,
+      "name": "Santosh Kumar",
+      "designation": "Mistri",
+      "daily_rate": 600
+    }
+  ],
+  "labour_attendance": [
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-09-12",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-09-13",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-09-16",
+      "hours_worked": 12,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-09-18",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-09-19",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-09-20",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-09-22",
+      "hours_worked": 12,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-09-28",
+      "hours_worked": 0,
+      "advance_taken": 400
+    },
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-09-30",
+      "hours_worked": 0,
+      "advance_taken": 4400
+    },
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-10-05",
+      "hours_worked": 8,
+      "advance_taken": 360
+    },
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-10-06",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-10-07",
+      "hours_worked": 8,
+      "advance_taken": 50
+    },
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-10-08",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-10-09",
+      "hours_worked": 8,
+      "advance_taken": 380
+    },
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-10-10",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-10-11",
+      "hours_worked": 12,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-10-12",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-10-13",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-10-14",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-10-15",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-10-16",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-10-17",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-11-10",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-11-11",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-11-12",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-11-13",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-11-14",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-11-17",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-11-18",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-11-19",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-11-20",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-11-23",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-11-24",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-11-25",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-11-26",
+      "hours_worked": 8,
+      "advance_taken": 380
+    },
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-11-27",
+      "hours_worked": 12,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-11-30",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Nitish Kumar",
+      "work_date": "2026-12-01",
+      "hours_worked": 16,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-09-12",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-09-13",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-09-16",
+      "hours_worked": 12,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-09-18",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-09-19",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-09-20",
+      "hours_worked": 8,
+      "advance_taken": 480
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-09-21",
+      "hours_worked": 0,
+      "advance_taken": 510
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-09-22",
+      "hours_worked": 12,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-09-23",
+      "hours_worked": 0,
+      "advance_taken": 150
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-09-30",
+      "hours_worked": 0,
+      "advance_taken": 2355
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-10-05",
+      "hours_worked": 8,
+      "advance_taken": 240
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-10-06",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-10-07",
+      "hours_worked": 8,
+      "advance_taken": 50
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-10-08",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-10-09",
+      "hours_worked": 8,
+      "advance_taken": 260
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-10-10",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-10-11",
+      "hours_worked": 10,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-10-12",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-10-13",
+      "hours_worked": 8,
+      "advance_taken": 300
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-10-14",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-10-15",
+      "hours_worked": 8,
+      "advance_taken": 500
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-10-16",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-10-17",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-10-20",
+      "hours_worked": 0,
+      "advance_taken": 2000
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-11-10",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-11-11",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-11-12",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-11-13",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-11-14",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-11-18",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-11-19",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-11-23",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-11-24",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-11-25",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-11-26",
+      "hours_worked": 12,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-11-28",
+      "hours_worked": 0,
+      "advance_taken": 5000
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-11-30",
+      "hours_worked": 8,
+      "advance_taken": 300
+    },
+    {
+      "worker_name": "Fudin Sharma",
+      "work_date": "2026-12-01",
+      "hours_worked": 16,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Awadhesh Sah",
+      "work_date": "2026-09-12",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Awadhesh Sah",
+      "work_date": "2026-09-13",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Awadhesh Sah",
+      "work_date": "2026-09-16",
+      "hours_worked": 12,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Awadhesh Sah",
+      "work_date": "2026-09-18",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Awadhesh Sah",
+      "work_date": "2026-09-19",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Awadhesh Sah",
+      "work_date": "2026-09-20",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Awadhesh Sah",
+      "work_date": "2026-09-21",
+      "hours_worked": 0,
+      "advance_taken": 1000
+    },
+    {
+      "worker_name": "Awadhesh Sah",
+      "work_date": "2026-09-22",
+      "hours_worked": 12,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Awadhesh Sah",
+      "work_date": "2026-09-30",
+      "hours_worked": 0,
+      "advance_taken": 3800
+    },
+    {
+      "worker_name": "Awadhesh Sah",
+      "work_date": "2026-10-06",
+      "hours_worked": 8,
+      "advance_taken": 160
+    },
+    {
+      "worker_name": "Awadhesh Sah",
+      "work_date": "2026-10-07",
+      "hours_worked": 8,
+      "advance_taken": 170
+    },
+    {
+      "worker_name": "Awadhesh Sah",
+      "work_date": "2026-10-08",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Awadhesh Sah",
+      "work_date": "2026-10-09",
+      "hours_worked": 8,
+      "advance_taken": 360
+    },
+    {
+      "worker_name": "Awadhesh Sah",
+      "work_date": "2026-10-10",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Awadhesh Sah",
+      "work_date": "2026-10-11",
+      "hours_worked": 12,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Awadhesh Sah",
+      "work_date": "2026-10-12",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Awadhesh Sah",
+      "work_date": "2026-10-13",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Awadhesh Sah",
+      "work_date": "2026-10-14",
+      "hours_worked": 8,
+      "advance_taken": 2630
+    },
+    {
+      "worker_name": "Awadhesh Sah",
+      "work_date": "2026-10-16",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Awadhesh Sah",
+      "work_date": "2026-10-17",
+      "hours_worked": 8,
+      "advance_taken": 1800
+    },
+    {
+      "worker_name": "Awadhesh Sah",
+      "work_date": "2026-10-22",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Awadhesh Sah",
+      "work_date": "2026-11-10",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Awadhesh Sah",
+      "work_date": "2026-11-11",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Awadhesh Sah",
+      "work_date": "2026-11-12",
+      "hours_worked": 8,
+      "advance_taken": 200
+    },
+    {
+      "worker_name": "Awadhesh Sah",
+      "work_date": "2026-11-14",
+      "hours_worked": 8,
+      "advance_taken": 1000
+    },
+    {
+      "worker_name": "Awadhesh Sah",
+      "work_date": "2026-11-17",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Awadhesh Sah",
+      "work_date": "2026-11-18",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Awadhesh Sah",
+      "work_date": "2026-11-19",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Awadhesh Sah",
+      "work_date": "2026-11-20",
+      "hours_worked": 0,
+      "advance_taken": 100
+    },
+    {
+      "worker_name": "Awadhesh Sah",
+      "work_date": "2026-11-23",
+      "hours_worked": 12,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Awadhesh Sah",
+      "work_date": "2026-11-24",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Awadhesh Sah",
+      "work_date": "2026-11-25",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Awadhesh Sah",
+      "work_date": "2026-11-26",
+      "hours_worked": 8,
+      "advance_taken": 2000
+    },
+    {
+      "worker_name": "Awadhesh Sah",
+      "work_date": "2026-11-27",
+      "hours_worked": 12,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Awadhesh Sah",
+      "work_date": "2026-11-28",
+      "hours_worked": 0,
+      "advance_taken": 750
+    },
+    {
+      "worker_name": "Awadhesh Sah",
+      "work_date": "2026-11-30",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Awadhesh Sah",
+      "work_date": "2026-12-01",
+      "hours_worked": 16,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Rana Sah",
+      "work_date": "2026-09-22",
+      "hours_worked": 12,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Rana Sah",
+      "work_date": "2026-09-30",
+      "hours_worked": 0,
+      "advance_taken": 900
+    },
+    {
+      "worker_name": "Rana Sah",
+      "work_date": "2026-10-03",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Rana Sah",
+      "work_date": "2026-10-04",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Rana Sah",
+      "work_date": "2026-10-05",
+      "hours_worked": 8,
+      "advance_taken": 2040
+    },
+    {
+      "worker_name": "Rana Sah",
+      "work_date": "2026-10-06",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Rana Sah",
+      "work_date": "2026-10-07",
+      "hours_worked": 8,
+      "advance_taken": 200
+    },
+    {
+      "worker_name": "Rana Sah",
+      "work_date": "2026-10-08",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Rana Sah",
+      "work_date": "2026-10-11",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Rana Sah",
+      "work_date": "2026-10-12",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Rana Sah",
+      "work_date": "2026-10-13",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Rana Sah",
+      "work_date": "2026-10-14",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Rana Sah",
+      "work_date": "2026-10-15",
+      "hours_worked": 8,
+      "advance_taken": 3000
+    },
+    {
+      "worker_name": "Rana Sah",
+      "work_date": "2026-10-16",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Rana Sah",
+      "work_date": "2026-10-17",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Rana Sah",
+      "work_date": "2026-10-22",
+      "hours_worked": 0,
+      "advance_taken": 2560
+    },
+    {
+      "worker_name": "Roshan Kumar",
+      "work_date": "2026-09-01",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Roshan Kumar",
+      "work_date": "2026-09-02",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Roshan Kumar",
+      "work_date": "2026-09-03",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Roshan Kumar",
+      "work_date": "2026-09-05",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Roshan Kumar",
+      "work_date": "2026-09-06",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Roshan Kumar",
+      "work_date": "2026-09-07",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Roshan Kumar",
+      "work_date": "2026-09-30",
+      "hours_worked": 0,
+      "advance_taken": 3000
+    },
+    {
+      "worker_name": "Roshan Kumar",
+      "work_date": "2026-10-08",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Roshan Kumar",
+      "work_date": "2026-10-09",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Roshan Kumar",
+      "work_date": "2026-10-10",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Roshan Kumar",
+      "work_date": "2026-10-11",
+      "hours_worked": 10,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Roshan Kumar",
+      "work_date": "2026-10-12",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Roshan Kumar",
+      "work_date": "2026-10-13",
+      "hours_worked": 8,
+      "advance_taken": 100
+    },
+    {
+      "worker_name": "Roshan Kumar",
+      "work_date": "2026-10-14",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Roshan Kumar",
+      "work_date": "2026-10-15",
+      "hours_worked": 8,
+      "advance_taken": 2000
+    },
+    {
+      "worker_name": "Roshan Kumar",
+      "work_date": "2026-10-16",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Roshan Kumar",
+      "work_date": "2026-10-17",
+      "hours_worked": 8,
+      "advance_taken": 500
+    },
+    {
+      "worker_name": "Roshan Kumar",
+      "work_date": "2026-10-22",
+      "hours_worked": 0,
+      "advance_taken": 2525
+    },
+    {
+      "worker_name": "Ranjan Kumar",
+      "work_date": "2026-09-02",
+      "hours_worked": 0,
+      "advance_taken": 500
+    },
+    {
+      "worker_name": "Ranjan Kumar",
+      "work_date": "2026-09-13",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Ranjan Kumar",
+      "work_date": "2026-09-16",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Ranjan Kumar",
+      "work_date": "2026-09-18",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Ranjan Kumar",
+      "work_date": "2026-09-19",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Ranjan Kumar",
+      "work_date": "2026-09-20",
+      "hours_worked": 0,
+      "advance_taken": 100
+    },
+    {
+      "worker_name": "Ranjan Kumar",
+      "work_date": "2026-09-22",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Ranjan Kumar",
+      "work_date": "2026-09-23",
+      "hours_worked": 0,
+      "advance_taken": 100
+    },
+    {
+      "worker_name": "Ranjan Kumar",
+      "work_date": "2026-09-30",
+      "hours_worked": 0,
+      "advance_taken": 1800
+    },
+    {
+      "worker_name": "Dheeraj Kumar",
+      "work_date": "2026-09-19",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Dheeraj Kumar",
+      "work_date": "2026-09-20",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Dheeraj Kumar",
+      "work_date": "2026-09-22",
+      "hours_worked": 12,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Dheeraj Kumar",
+      "work_date": "2026-09-23",
+      "hours_worked": 0,
+      "advance_taken": 100
+    },
+    {
+      "worker_name": "Dheeraj Kumar",
+      "work_date": "2026-09-30",
+      "hours_worked": 0,
+      "advance_taken": 1650
+    },
+    {
+      "worker_name": "Dheeraj Kumar",
+      "work_date": "2026-11-14",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Dheeraj Kumar",
+      "work_date": "2026-11-16",
+      "hours_worked": 0,
+      "advance_taken": 200
+    },
+    {
+      "worker_name": "Bhola Sah",
+      "work_date": "2026-10-05",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Bhola Sah",
+      "work_date": "2026-10-06",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Bhola Sah",
+      "work_date": "2026-10-07",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Bhola Sah",
+      "work_date": "2026-10-12",
+      "hours_worked": 0,
+      "advance_taken": 1500
+    },
+    {
+      "worker_name": "Bablu Bhagat",
+      "work_date": "2026-10-16",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Bablu Bhagat",
+      "work_date": "2026-10-17",
+      "hours_worked": 8,
+      "advance_taken": 20
+    },
+    {
+      "worker_name": "Bablu Bhagat",
+      "work_date": "2026-10-18",
+      "hours_worked": 0,
+      "advance_taken": 1180
+    },
+    {
+      "worker_name": "Bablu Bhagat",
+      "work_date": "2026-11-14",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Bablu Bhagat",
+      "work_date": "2026-11-15",
+      "hours_worked": 8,
+      "advance_taken": 1200
+    },
+    {
+      "worker_name": "Mithu Kumar Sah",
+      "work_date": "2026-11-18",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Mithu Kumar Sah",
+      "work_date": "2026-11-19",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Mithu Kumar Sah",
+      "work_date": "2026-11-20",
+      "hours_worked": 12,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Mithu Kumar Sah",
+      "work_date": "2026-11-23",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Mithu Kumar Sah",
+      "work_date": "2026-11-24",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Mithu Kumar Sah",
+      "work_date": "2026-11-25",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Mithu Kumar Sah",
+      "work_date": "2026-11-26",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Mithu Kumar Sah",
+      "work_date": "2026-11-27",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Mithu Kumar Sah",
+      "work_date": "2026-11-28",
+      "hours_worked": 0,
+      "advance_taken": 4250
+    },
+    {
+      "worker_name": "Santosh Kumar",
+      "work_date": "2026-11-10",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Santosh Kumar",
+      "work_date": "2026-11-11",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Santosh Kumar",
+      "work_date": "2026-11-12",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Santosh Kumar",
+      "work_date": "2026-11-13",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Santosh Kumar",
+      "work_date": "2026-11-14",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Santosh Kumar",
+      "work_date": "2026-11-17",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Santosh Kumar",
+      "work_date": "2026-11-18",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Santosh Kumar",
+      "work_date": "2026-11-19",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Santosh Kumar",
+      "work_date": "2026-11-20",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Santosh Kumar",
+      "work_date": "2026-11-23",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Santosh Kumar",
+      "work_date": "2026-11-24",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Santosh Kumar",
+      "work_date": "2026-11-25",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Santosh Kumar",
+      "work_date": "2026-11-26",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Santosh Kumar",
+      "work_date": "2026-11-27",
+      "hours_worked": 12,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Santosh Kumar",
+      "work_date": "2026-11-30",
+      "hours_worked": 8,
+      "advance_taken": 0
+    },
+    {
+      "worker_name": "Santosh Kumar",
+      "work_date": "2026-12-01",
+      "hours_worked": 8,
+      "advance_taken": 0
+    }
+  ],
+  "other_received": [
+    {
+      "date": "2025-10-01",
+      "source": "Home",
+      "amount": 119000
+    },
+    {
+      "date": null,
+      "source": "Rambol",
+      "amount": 8000
+    },
+    {
+      "date": "2026-09-16",
+      "source": "Rambol",
+      "amount": 5300
+    }
+  ],
+  "party_balances": [
+    {
+      "name": "Receivable",
+      "amount": 62174,
+      "notes": "Excel formula: =26220+25954+10000"
+    },
+    {
+      "name": "Awadhesh",
+      "amount": 11665,
+      "notes": "Excel formula: =7375+4800-510"
+    },
+    {
+      "name": "Fudin",
+      "amount": 12905,
+      "notes": "Excel formula: =8425+4800-320"
+    },
+    {
+      "name": "Fudin",
+      "amount": 8000,
+      "notes": null
+    },
+    {
+      "name": "Rana",
+      "amount": -1840,
+      "notes": "Excel formula: =-3040+1200"
+    },
+    {
+      "name": "Dheeraj",
+      "amount": 2500,
+      "notes": null
+    },
+    {
+      "name": "Roshan",
+      "amount": 3000,
+      "notes": null
+    },
+    {
+      "name": "Ranjan",
+      "amount": 850,
+      "notes": "Excel formula: =1000-150"
+    },
+    {
+      "name": "Nitish",
+      "amount": 24900,
+      "notes": "Excel formula: =7800+4800+12300"
+    }
+  ],
+  "settings_options": [
+    {
+      "list_type": "expense_category",
+      "value": "Labour Wages",
+      "deduct_from_profit": true
+    },
+    {
+      "list_type": "payment_mode",
+      "value": "Cash",
+      "deduct_from_profit": true
+    },
+    {
+      "list_type": "partner",
+      "value": "Investor",
+      "deduct_from_profit": true
+    },
+    {
+      "list_type": "site_status",
+      "value": "Ongoing",
+      "deduct_from_profit": true
+    },
+    {
+      "list_type": "loan_type",
+      "value": "Bank Loan",
+      "deduct_from_profit": true
+    },
+    {
+      "list_type": "ledger_txn_type",
+      "value": "Capital Introduced",
+      "deduct_from_profit": true
+    },
+    {
+      "list_type": "expense_category",
+      "value": "Shuttering Material - Purchase",
+      "deduct_from_profit": false
+    },
+    {
+      "list_type": "payment_mode",
+      "value": "Bank Transfer",
+      "deduct_from_profit": true
+    },
+    {
+      "list_type": "partner",
+      "value": "Manager",
+      "deduct_from_profit": true
+    },
+    {
+      "list_type": "site_status",
+      "value": "Completed",
+      "deduct_from_profit": true
+    },
+    {
+      "list_type": "loan_type",
+      "value": "Private Loan",
+      "deduct_from_profit": true
+    },
+    {
+      "list_type": "ledger_txn_type",
+      "value": "Drawing",
+      "deduct_from_profit": true
+    },
+    {
+      "list_type": "expense_category",
+      "value": "Shuttering Material - Rental",
+      "deduct_from_profit": true
+    },
+    {
+      "list_type": "payment_mode",
+      "value": "UPI",
+      "deduct_from_profit": true
+    },
+    {
+      "list_type": "site_status",
+      "value": "On Hold",
+      "deduct_from_profit": true
+    },
+    {
+      "list_type": "loan_type",
+      "value": "Supplier Credit",
+      "deduct_from_profit": true
+    },
+    {
+      "list_type": "ledger_txn_type",
+      "value": "Other",
+      "deduct_from_profit": true
+    },
+    {
+      "list_type": "expense_category",
+      "value": "Transport & Loading",
+      "deduct_from_profit": true
+    },
+    {
+      "list_type": "payment_mode",
+      "value": "Cheque",
+      "deduct_from_profit": true
+    },
+    {
+      "list_type": "loan_type",
+      "value": "Other",
+      "deduct_from_profit": true
+    },
+    {
+      "list_type": "expense_category",
+      "value": "Site Rent",
+      "deduct_from_profit": true
+    },
+    {
+      "list_type": "payment_mode",
+      "value": "Other",
+      "deduct_from_profit": true
+    },
+    {
+      "list_type": "expense_category",
+      "value": "Equipment Purchase",
+      "deduct_from_profit": false
+    },
+    {
+      "list_type": "expense_category",
+      "value": "Fuel & Diesel",
+      "deduct_from_profit": true
+    },
+    {
+      "list_type": "expense_category",
+      "value": "Site Food & Misc",
+      "deduct_from_profit": true
+    },
+    {
+      "list_type": "expense_category",
+      "value": "Office & Admin",
+      "deduct_from_profit": true
+    },
+    {
+      "list_type": "expense_category",
+      "value": "Other",
+      "deduct_from_profit": true
+    },
+    {
+      "list_type": "expense_category",
+      "value": "Equipment Maintenance & Repair",
+      "deduct_from_profit": true
+    }
+  ],
+  "app_config": [
+    {
+      "key": "cash_flow_start_month",
+      "value": "2026-04-01"
+    },
+    {
+      "key": "opening_cash_balance",
+      "value": "0"
+    },
+    {
+      "key": "manager_profit_share_pct",
+      "value": "50"
+    }
+  ]
+}
